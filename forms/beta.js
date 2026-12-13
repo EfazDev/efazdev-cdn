@@ -117,20 +117,38 @@ EfazForms = {};
         specific_settings = system_json["specific_settings"];
     }
 
+    function reset_captchas() {
+        if (cloudflare_captcha_enabled && cloudflare_widget_id !== null) {
+            try { turnstile.reset(cloudflare_widget_id); } catch(e) {}
+            if (ui_elements["question:" + cloudflare_captcha["jsonName"]]) {
+                ui_elements["question:" + cloudflare_captcha["jsonName"]].value = "";
+            }
+            if (ui_elements.submit_button) ui_elements.submit_button.disabled = true;
+        }
+        if (google_captcha_enabled && google_captcha["mode"] === "visible") {
+            try { grecaptcha.reset(); } catch(e) {}
+            if (ui_elements["question:" + google_captcha["jsonName"]]) {
+                ui_elements["question:" + google_captcha["jsonName"]].value = "";
+            }
+            if (ui_elements.submit_button) ui_elements.submit_button.disabled = true;
+        }
+        if (cap_captcha_enabled && cap_captcha["mode"] === "visible") {
+            try { 
+                if (typeof cap_captcha_object.reset === 'function') cap_captcha_object.reset(); 
+            } catch(e) {}
+            if (ui_elements["question:" + cap_captcha["jsonName"]]) {
+                ui_elements["question:" + cap_captcha["jsonName"]].value = "";
+            }
+            if (ui_elements.submit_button) ui_elements.submit_button.disabled = true;
+        }
+    }
+
     function view_main_menu() {
         ui_elements.main_menu.style.display = "initial";
         ui_elements.success.style.display = "none";
         ui_elements.failed.style.display = "none";
         ui_elements.awaiting.style.display = "none";
-        if (cloudflare_captcha_enabled && cloudflare_widget_id !== null) {
-            turnstile.reset(cloudflare_widget_id);
-            if (ui_elements["question:" + cloudflare_captcha["jsonName"]]) {
-                ui_elements["question:" + cloudflare_captcha["jsonName"]].value = "";
-            }
-            if (ui_elements.submit_button) {
-                ui_elements.submit_button.disabled = true;
-            }
-        }
+        reset_captchas();
     }
 
     function returnFromMessageAndClear() {
@@ -307,13 +325,7 @@ EfazForms = {};
                     let new_string_g = listOfEmptyRequiredVariables.map(val => val || "null").join(", ");
                     view_error_menu("The following questions were filled empty: " + new_string_g);
                     make_log(console.log, "The following questions were filled empty: " + new_string_g);
-                    if (cloudflare_captcha_enabled && cloudflare_widget_id !== null) {
-                        turnstile.reset(cloudflare_widget_id);
-                        ui_elements["question:" + cloudflare_captcha["jsonName"]].value = "";
-                        if (ui_elements.submit_button) {
-                            ui_elements.submit_button.disabled = true;
-                        }
-                    }
+                    reset_captchas();
                     return;
                 }
                 get_captcha(async (captcha_key) => {
@@ -362,13 +374,7 @@ EfazForms = {};
                         if (!form_res.ok) {
                             view_error_menu(form_json["message"]);
                             make_log(console.log, "Unable to submit form: " + form_json["message"]);
-                            if (cloudflare_captcha_enabled && cloudflare_widget_id !== null) {
-                                turnstile.reset(cloudflare_widget_id);
-                                ui_elements["question:" + cloudflare_captcha["jsonName"]].value = "";
-                                if (ui_elements.submit_button) {
-                                    ui_elements.submit_button.disabled = true;
-                                }
-                            }
+                            reset_captchas();
                             return;
                         }
                         values["fetch_response"] = form_json;
@@ -399,16 +405,24 @@ EfazForms = {};
     function get_captcha(callback_a, token) {
         if (task.validateToken(token)) {
             if (google_captcha_enabled) {
-                return grecaptcha.execute(google_captcha["siteKey"], { action: 'validate_captcha' })
-                    .then(function (token) {
-                        callback_a(["Google", token]);
-                    });
+                if (google_captcha["mode"] === "visible") {
+                    return callback_a(["Google", ui_elements["question:" + google_captcha["jsonName"]].value]);
+                } else {
+                    return grecaptcha.execute(google_captcha["siteKey"], { action: 'validate_captcha' })
+                        .then(function (token) {
+                            callback_a(["Google", token]);
+                        });
+                }
             } else if (cloudflare_captcha_enabled) {
                 return callback_a(["Cloudflare", ui_elements["question:" + cloudflare_captcha["jsonName"]].value]);
             } else if (cap_captcha_enabled) {
-                return cap_captcha_object.solve().then(solution => {
-                    callback_a(["Cap", solution.token]);
-                });
+                if (cap_captcha["mode"] === "visible") {
+                    return callback_a(["Cap", ui_elements["question:" + cap_captcha["jsonName"]].value]);
+                } else {
+                    return cap_captcha_object.solve().then(solution => {
+                        callback_a(["Cap", solution.token]);
+                    });
+                }
             } else {
                 return callback_a(["None", ""]);
             }
@@ -512,18 +526,39 @@ EfazForms = {};
                 if ((google_captcha && google_captcha["enabled"]) + (cloudflare_captcha && cloudflare_captcha["enabled"]) + (cap_captcha && cap_captcha["enabled"]) > 1) {
                     make_log(console.warn, "You can't have multiple CAPTCHAs enabled at once. Enable only one in your JSON settings!");
                 } else if (google_captcha && google_captcha["enabled"]) {
+                    let isVisible = google_captcha["mode"] === "visible";
                     let captchaInput = document.createElement("input");
                     captchaInput.type = "hidden";
                     captchaInput.id = google_captcha["jsonName"] + "_input";
                     captchaInput.name = google_captcha["jsonName"] + "_input";
+                    ui_elements["question:" + google_captcha["jsonName"]] = captchaInput;
+                    let captchaContainer = document.createElement("div");
+                    captchaContainer.id = google_captcha["jsonName"] + "_container";
+                    if (isVisible) {
+                        captchaContainer.className = "center g-recaptcha-container";
+                        fragment.appendChild(captchaContainer);
+                    }
                     fragment.appendChild(captchaInput);
-                    ui_elements["question:" + google_captcha["jsonName"]] = captchaInput; 
                     wait_till_end.push(function () {
                         try {
                             grecaptcha.ready(function () {
-                                grecaptcha.execute(google_captcha["siteKey"], { action: 'validate_captcha' }).then(function (token) {
-                                    ui_elements["question:" + google_captcha["jsonName"]].value = token;
-                                });
+                                if (isVisible) {
+                                    grecaptcha.render(captchaContainer.id, {
+                                        'sitekey': google_captcha["siteKey"],
+                                        'callback': function(token) {
+                                            ui_elements["question:" + google_captcha["jsonName"]].value = token;
+                                            if (ui_elements.submit_button) ui_elements.submit_button.disabled = false;
+                                        },
+                                        'expired-callback': function() {
+                                            ui_elements["question:" + google_captcha["jsonName"]].value = "";
+                                            if (ui_elements.submit_button) ui_elements.submit_button.disabled = true;
+                                        }
+                                    });
+                                } else {
+                                    grecaptcha.execute(google_captcha["siteKey"], { action: 'validate_captcha' }).then(function (token) {
+                                        ui_elements["question:" + google_captcha["jsonName"]].value = token;
+                                    });
+                                }
                                 google_captcha_enabled = true;
                                 let footer = document.createElement("p");
                                 footer.className = "footer";
@@ -531,9 +566,8 @@ EfazForms = {};
                                 ui_elements.main_menu.appendChild(footer);
                                 make_log(console.log, "Google Captcha is ready to be used!");
                             });
-                            make_log(console.log, "Ran ready for Google!");
                         } catch (err) {
-                            make_log(console.warn, "Google Captcha failed to load due to an error. Please make sure to use Google Captcha v3 and is in your head object!");
+                            make_log(console.warn, "Google Captcha failed to load: " + err.stack);
                         }
                     });
                 } else if (cloudflare_captcha && cloudflare_captcha["enabled"]) {
@@ -541,43 +575,71 @@ EfazForms = {};
                     captchaInput.type = "hidden";
                     captchaInput.id = cloudflare_captcha["jsonName"] + "_input";
                     captchaInput.name = cloudflare_captcha["jsonName"] + "_input";
-                    fragment.appendChild(captchaInput);
                     ui_elements["question:" + cloudflare_captcha["jsonName"]] = captchaInput;
+                    let captchaContainer = document.createElement("div");
+                    captchaContainer.id = cloudflare_captcha["jsonName"] + "_container";
+                    if (cloudflare_captcha["mode"] !== "invisible") {
+                        captchaContainer.className = "center cf-turnstile-container";
+                    }
+                    fragment.appendChild(captchaContainer);
+                    fragment.appendChild(captchaInput);
                     wait_till_end.push(function () {
                         try {
-                            cloudflare_widget_id = turnstile.render('#' + cloudflare_captcha["jsonName"] + '_input', {
+                            let renderOptions = {
                                 sitekey: cloudflare_captcha["siteKey"],
                                 callback: function (token) {
                                     ui_elements["question:" + cloudflare_captcha["jsonName"]].value = token;
-                                    if (ui_elements.submit_button) {
-                                        ui_elements.submit_button.disabled = false;
-                                    }
+                                    if (ui_elements.submit_button) ui_elements.submit_button.disabled = false;
                                 },
                                 'expired-callback': function () {
-                                    turnstile.reset(cloudflare_widget_id);
-                                    ui_elements["question:" + cloudflare_captcha["jsonName"]].value = "";
-                                    if (ui_elements.submit_button) {
-                                        ui_elements.submit_button.disabled = true;
-                                    }
+                                    reset_captchas();
                                     make_log(console.log, "Captcha expired and was automatically reset.");
                                 }
-                            });
+                            };
+                            if (cloudflare_captcha["theme"]) renderOptions.theme = cloudflare_captcha["theme"];
+                            if (cloudflare_captcha["size"]) renderOptions.size = cloudflare_captcha["size"];
+                            cloudflare_widget_id = turnstile.render('#' + captchaContainer.id, renderOptions);
                             cloudflare_captcha_enabled = true;
                             make_log(console.log, "Cloudflare Captcha is ready to be used!");
                         } catch (err) {
-                            make_log(console.warn, "Cloudflare Captcha failed to load due to an error. Please make sure to use the module and is in your head object!");
+                            make_log(console.warn, "Cloudflare Captcha failed to load: " + err.stack);
                         }
                     });
                 } else if (cap_captcha && cap_captcha["enabled"]) {
+                    let captchaInput = document.createElement("input");
+                    captchaInput.type = "hidden";
+                    captchaInput.id = cap_captcha["jsonName"] + "_input";
+                    captchaInput.name = cap_captcha["jsonName"] + "_input";
+                    ui_elements["question:" + cap_captcha["jsonName"]] = captchaInput;
+                    let isVisible = cap_captcha["mode"] === "visible";
+                    let captchaContainer = document.createElement("div");
+                    captchaContainer.id = cap_captcha["jsonName"] + "_container";
+                    if (isVisible) {
+                        captchaContainer.className = "center cap-captcha-container";
+                        fragment.appendChild(captchaContainer);
+                    }
+                    fragment.appendChild(captchaInput);
                     wait_till_end.push(function () {
                         try {
-                            cap_captcha_object = new Cap({
-                                apiEndpoint: cap_captcha["apiEndpoint"],
-                            });
+                            let capOptions = { apiEndpoint: cap_captcha["apiEndpoint"] };
+                            if (isVisible) {
+                                capOptions.containerId = captchaContainer.id;
+                                capOptions.onSuccess = function(token) {
+                                    ui_elements["question:" + cap_captcha["jsonName"]].value = token;
+                                    if (ui_elements.submit_button) ui_elements.submit_button.disabled = false;
+                                };
+                            }
+                            
+                            cap_captcha_object = new Cap(capOptions);
+                            
+                            if (isVisible && typeof cap_captcha_object.render === 'function') {
+                                cap_captcha_object.render();
+                            }
+                            
                             cap_captcha_enabled = true;
                             make_log(console.log, "Cap Captcha is ready to be used!");
                         } catch (err) {
-                            make_log(console.warn, "Cap Captcha failed to load due to an error. Please make sure to use the module and is in your head object!");
+                            make_log(console.warn, "Cap Captcha failed to load: " + err.stack);
                         }
                     });
                 };
@@ -683,9 +745,11 @@ EfazForms = {};
             submitBtn.id = "submit_button";
             submitBtn.className = "center";
             submitBtn.disabled = true;
-            if (!cloudflare_captcha?.enabled) {
-                submitBtn.disabled = false;
-            }
+            let requireCaptchaInteraction = false;
+            if (cloudflare_captcha?.enabled) requireCaptchaInteraction = true;
+            if (google_captcha?.enabled && google_captcha["mode"] === "visible") requireCaptchaInteraction = true;
+            if (cap_captcha?.enabled && cap_captcha["mode"] === "visible") requireCaptchaInteraction = true;
+            submitBtn.disabled = requireCaptchaInteraction;
             let buttonText = "Send Form!";
             if (system_json["showCurrentMode"] && specific_settings["showModeInButtonText"]) {
                 buttonText = "Send " + selected_mode + "!";

@@ -103,7 +103,7 @@ for a, v in mans.items():
 se["extensions"] = extensions_added
 ma["content_scripts"] = [
     {
-        "all_frames": True,
+        "all_frames": False,
         "js": content_scripts,
         "css": content_css,
         "matches": ["*://*.roblox.com/*"],

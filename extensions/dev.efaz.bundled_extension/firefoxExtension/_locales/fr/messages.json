@@ -642,5 +642,13 @@
     "dev_efaz_verified_badge_add_on_badgeIdentification3": {
         "message": "Ce badge indique que cet utilisateur est approuvé selon le JSON d'approbation que vous avez sélectionné! Veuillez noter que le badge vérifié n'a pas été attribué par Roblox et qu'il est ajouté visuellement.",
         "description": "Identification du badge 3"
+    },
+    "twitter": {
+        "message": "Twitter",
+        "description": "Titre du lien Twitter"
+    },
+    "dev_efaz_verified_badge_add_on_settingsExEnable": {
+        "message": "Activer l'Checkmark",
+        "description": "Activer le texte de l'Extension"
     }
 }

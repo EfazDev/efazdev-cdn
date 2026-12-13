@@ -140,29 +140,45 @@ var changes_made = {};
             } else {
                 const beforeElement = document.getElementById("reviewDetails");
                 for (const [key, val] of settingsKeys) {
-                    if (!document.getElementById(key)) {
-                        let extraArgs = val.extraArguments 
-                            ? Object.entries(val.extraArguments).map(([i, v]) => ` ${i}="${v}"`).join('') 
-                            : "";
-                        let html = "";
+                    if (!document.getElementById(key) && beforeElement) {
                         const isHidden = val.hidden === true && !window.location.href.includes("resize=true");
-                        const displayStyle = isHidden ? 'style="display: none;"' : '';
-                        html += `<label ${displayStyle} for="${key}" id="${key}_label">${getTran(key + "_mes")}: `;
+                        const labelEl = document.createElement("label");
+                        if (isHidden) { labelEl.style.display = "none"; }
+                        labelEl.setAttribute("for", key);
+                        labelEl.id = `${key}_label`;
+                        labelEl.appendChild(document.createTextNode(`${getTran(key + "_mes")}: `));
+
+                        const inputEl = document.createElement("input");
+                        inputEl.type = val.type;
+                        inputEl.id = key;
+                        inputEl.name = key;
+                        if (val.extraArguments) {
+                            for (const [argKey, argVal] of Object.entries(val.extraArguments)) {
+                                inputEl.setAttribute(argKey, argVal);
+                            }
+                        }
                         if (!isHidden && val.alternateFileInput && val.type === "file") {
-                            html += `<input type="${val.type}" style="display: none;" id="${key}" name="${key}"${extraArgs}>`;
-                            html += `<button id="${key}_triggerButton">${getTran("settingsNoFileSelected")}</button>`;
+                            inputEl.style.display = "none";
+                            labelEl.appendChild(inputEl);
+                            const triggerBtn = document.createElement("button");
+                            triggerBtn.id = `${key}_triggerButton`;
+                            triggerBtn.textContent = getTran("settingsNoFileSelected");
+                            labelEl.appendChild(triggerBtn);
                         } else {
-                            html += `<input type="${val.type}" id="${key}" name="${key}"${extraArgs}>`;
+                            labelEl.appendChild(inputEl);
                         }
                         if (!isHidden && val.reset) {
-                            html += ` <button id="reset_${key}">${getTran("settingsReset")}</button>`;
+                            labelEl.appendChild(document.createTextNode(" "));
+                            const resetBtnEl = document.createElement("button");
+                            resetBtnEl.id = `reset_${key}`;
+                            resetBtnEl.textContent = getTran("settingsReset");
+                            labelEl.appendChild(resetBtnEl);
                         }
-                        html += `</label>`;
-                        if (beforeElement) beforeElement.insertAdjacentHTML('beforebegin', html);
+                        beforeElement.parentNode.insertBefore(labelEl, beforeElement);
                     }
                     const main_selection = document.getElementById(key);
                     if (!main_selection) continue;
-                    let selected = storedConfig[key] ?? getTran(key + "_default") ?? val.default;
+                    let selected = storedConfig[key] ?? (getTran(key + "_default") || val.default);
                     if (val.type === "checkbox") {
                         main_selection.checked = selected;
                     } else if (val.type === "file") {
@@ -217,7 +233,7 @@ var changes_made = {};
                                     main_selection.setAttribute("file_url", val.default);
                                     main_selection.dispatchEvent(new Event("change"));
                                 } else {
-                                    main_selection.value = getTran(key + "_default") ?? val.default;
+                                    main_selection.value = getTran(key + "_default") || val.default;
                                 }
                                 changes_made[key] = (val.type === "checkbox") ? main_selection.checked !== selected : main_selection.value !== selected;
                             });
@@ -241,7 +257,15 @@ var changes_made = {};
             const extension_icon = man_json.icons?.["32"] || "";
 
             const extensNameEl = document.getElementById("extens_name");
-            if (extensNameEl) extensNameEl.innerHTML = `${getTran("settingsExName")} ${extension_name} <img src="${document.extensionName}/${extension_icon}" height="16" width="16" style="vertical-align: middle;">`;
+            if (extensNameEl) {
+                extensNameEl.textContent = `${getTran("settingsExName")} ${extension_name} `;
+                const iconImg = document.createElement("img");
+                iconImg.src = `${document.extensionName}/${extension_icon}`;
+                iconImg.height = 16;
+                iconImg.width = 16;
+                iconImg.style.verticalAlign = "middle";
+                extensNameEl.appendChild(iconImg);
+            }
             const extensVersEl = document.getElementById("extens_vers");
             if (extensVersEl) extensVersEl.innerText = `v${extension_version}`;
             const windowTitleEl = document.getElementById("window_title");
@@ -282,8 +306,11 @@ var changes_made = {};
                     const targetVersion = system_settings.isVersionServer ? j[system_settings.name] : j.version;
                     const compared = compareVersions(extension_version, targetVersion);
                     if (compared === -1 && extensVersEl) {
-                        extensVersEl.innerHTML += ` | <button id="openChromeExtensionSettings">${getTran("settingsUpdateAvailable")} v${targetVersion}!</button>`;
-                        document.getElementById("openChromeExtensionSettings").addEventListener("click", () => {
+                        extensVersEl.appendChild(document.createTextNode(" | "));
+                        const updateBtn = document.createElement("button");
+                        updateBtn.id = "openChromeExtensionSettings";
+                        updateBtn.textContent = `${getTran("settingsUpdateAvailable")} v${targetVersion}!`;
+                        updateBtn.addEventListener("click", () => {
                             const mode = system_settings.browserMode;
                             if (mode === "chrome") {
                                 const url = (system_settings.chromeWebstoreLinkEnabled && chrome.runtime.id !== system_settings.uploadedChromeExtensionID)
@@ -297,6 +324,7 @@ var changes_made = {};
                                 chrome.tabs.create({ url });
                             }
                         });
+                        extensVersEl.appendChild(updateBtn);
                     } else if (compared === 1 && extensVersEl) {
                         extensVersEl.innerText += ` ${getTran("settingsBeta")}`;
                     }

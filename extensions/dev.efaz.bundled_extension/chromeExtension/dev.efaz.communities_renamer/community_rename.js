@@ -73,7 +73,7 @@ inject.js:
                 await loopThroughArrayAsync(jso["settings"], async (i, v) => {
                     if (typeof (user_settings[storage_key][i]) == "undefined") {
                         if (!(typeof (v["default"]) == "undefined")) {
-                            if (!(getTran(i + "_default") == null)) {
+                            if (getTran(i + "_default")) {
                                 user_settings[storage_key][i] = (getTran(i + "_default"));
                             } else {
                                 user_settings[storage_key][i] = (v["default"]);
@@ -163,7 +163,11 @@ inject.js:
                             ".btn-secondary-md.create-group-button.ng-binding",
                             ".small.text.create-group-text.ng-binding.ng-scope",
                             ".rbx-selection-label",
-                            ".groups-list-search-input"
+                            ".groups-list-search-input",
+                            "#left-navigation-container a[href*='/communities'] > span",
+                            ".btn-secondary-sm.create-group-button.ng-binding",
+                            ".section-content > p.ng-binding",
+                            ".foundation-web-menu-item-title"
                         ];
                         let custom_renames = [
                             "title",
@@ -190,21 +194,27 @@ inject.js:
                         }
                         function addRename(header, k) {
                             function m(a) {
-                                if (!header[a]) { return; }
                                 if (header.nodeType === Node.ELEMENT_NODE) {
                                     if (blacklisted(header, a)) { return; }
-                                    if (a == "innerHTML") {  
-                                        loopThroughArray(header.children, (_, v) => {
-                                            addRename(v, a);
-                                        });
-                                        header.childNodes.forEach(node => {
-                                            if (node.nodeType === Node.TEXT_NODE) {
+                                    if (a == "innerHTML") {
+                                        if (header.childNodes.length === 0) { return; }
+                                        let txt = header.textContent;
+                                        if (!txt) { return; }
+                                        let low = txt.toLowerCase();
+                                        if (!low.includes(localeSet[0].toLowerCase()) && !low.includes(localeSet[1].toLowerCase())) { return; }
+                                        let nodes = header.childNodes;
+                                        for (let i = 0; i < nodes.length; i++) {
+                                            let node = nodes[i];
+                                            if (node.nodeType === Node.ELEMENT_NODE) {
+                                                addRename(node, "innerHTML");
+                                            } else if (node.nodeType === Node.TEXT_NODE) {
                                                 addRename(node, "textContent");
                                             }
-                                        });
+                                        }
                                         return;
                                     }
                                 }
+                                if (!header[a]) { return; }
                                 let val = header[a];
                                 let changed = false;
                                 if (val.includes(localeSet[0])) {
@@ -237,12 +247,12 @@ inject.js:
                             }
                         }
                         function setLanguage() {
-                            clear_local_set = false;
-                            if (!(localeSet)) {
+                            if (!(localeSet) || clear_local_set == true) {
+                                clear_local_set = false;
                                 let meta_tag = document.querySelector('meta[name="locale-data"]');
                                 if (meta_tag) { localeSet = localeSets[meta_tag.getAttribute("data-language-name")]; }
                                 if (!(localeSet)) {
-                                    localeSet = localeSets["English"];
+                                    localeSet = localeSets["English (United States)"];
                                     clear_local_set = true;
                                 }
                                 meta_tag = null;
@@ -273,13 +283,16 @@ inject.js:
                         function init() {
                             clear_local_set = setLanguage();
                             observer = new MutationObserver((mutations) => {
+                                if (!localeSet || clear_local_set == true) { setLanguage(); }
                                 mutations.forEach(m => {
                                     m.addedNodes.forEach(node => {
                                         if (node.nodeType === Node.ELEMENT_NODE) {
                                             if (node.matches(query_names)) { addRename(node); }
                                             if (node.matches(custom_renames)) { handleCustomRename(node); }
-                                            node.querySelectorAll(query_names).forEach(desc => { addRename(desc); });
-                                            node.querySelectorAll(custom_renames).forEach(desc => { handleCustomRename(desc); });
+                                            if (node.childElementCount > 0) {
+                                                node.querySelectorAll(query_names).forEach(desc => { addRename(desc); });
+                                                node.querySelectorAll(custom_renames).forEach(desc => { handleCustomRename(desc); });
+                                            }
                                         }
                                     });
                                     if (m.target instanceof Element) {
@@ -315,7 +328,6 @@ inject.js:
                             }
                             query_selectors = null;
                             custom_renaming = null;
-                            if (clear_local_set == true) { localeSet = null; }
                         }
                         if (document.readyState === "loading") {
                             document.addEventListener("DOMContentLoaded", () => {

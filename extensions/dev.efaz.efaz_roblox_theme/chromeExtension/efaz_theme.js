@@ -64,7 +64,7 @@ inject.js:
                 await loopThroughArrayAsync(jso["settings"], async (i, v) => {
                     if (typeof (user_settings[storage_key][i]) == "undefined") {
                         if (!(typeof (v["default"]) == "undefined")) {
-                            if (!(getTran(i + "_default") == null)) {
+                            if (getTran(i + "_default")) {
                                 user_settings[storage_key][i] = (getTran(i + "_default"));
                             } else {
                                 user_settings[storage_key][i] = (v["default"]);
@@ -132,8 +132,8 @@ inject.js:
                                 injectCSS(stored_css);
                             } else {
                                 fetch(getChromeURL("theme.css")).then(res => { return res.text(); }).then(fetched => {
-                                    stored_css = fetched;
                                     injectCSS(fetched);
+                                    stored_css = "";
                                 });
                             }
                         }

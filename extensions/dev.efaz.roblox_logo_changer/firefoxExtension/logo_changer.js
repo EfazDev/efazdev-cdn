@@ -62,7 +62,7 @@ inject.js:
                 await loopThroughArrayAsync(jso["settings"], async (i, v) => {
                     if (typeof (user_settings[storage_key][i]) == "undefined") {
                         if (!(typeof (v["default"]) == "undefined")) {
-                            if (!(getTran(i + "_default") == null)) {
+                            if (getTran(i + "_default")) {
                                 user_settings[storage_key][i] = (getTran(i + "_default"));
                             } else {
                                 user_settings[storage_key][i] = (v["default"]);
@@ -84,21 +84,24 @@ inject.js:
                 let tab = window.location;
                 if (tab.href) {
                     if (tab.hostname == "www.roblox.com") {
-                        let amountOfSecondsBeforeLoop = (typeof (settings["loopSeconds"]) == "string" && Number(settings["loopSeconds"])) ? Number(settings["loopSeconds"]) : 100;
                         let rbx_icon_sector = ".app-icon-mac { background-image: url(rbx_icon) !important; } .app-icon-windows { background-image: url(rbx_icon) !important; } .app-icon-ios { background-image: url(rbx_icon) !important; } .app-icon-android { background-image: url(rbx_icon) !important; }";
                         let rbx_studio_icon_sector = ".studio-icon-mac { background-image: url(rbx_studio_icon) !important; } .studio-icon-windows { background-image: url(rbx_studio_icon) !important; }";
-                        let rbx_top_left_icon_sector = ".icon-logo-r { background-image: url(top_left_icon) !important; } .game-social-links>.btn-secondary-lg .icon-social-media-roblox { background-position: 0 0px !important; background-image: url(top_left_icon); }";
+                        let rbx_top_left_icon_sector = ".icon-logo-r, .icon-default-logo-r { background-image: url(top_left_icon) !important; } .game-social-links>.btn-secondary-lg .icon-social-media-roblox { background-position: 0 0px !important; background-image: url(top_left_icon); }";
                         let rbx_top_left_name_sector = ".icon-logo { background-image: url(top_left_name) !important; background-size: contain !important; background-position: center, center !important; } .icon-default-logo { background-image: url(top_left_name) !important; height:70px !important; }";
-                        async function injectCSS() {
+                        function updateFavicon() {
                             if (settings["projectedImage"] && settings["projectedImage"].startsWith("data")) {
-                                let all_links = document.querySelectorAll("link");
-                                await loopThroughArrayAsync(all_links, async (_, header) => {
+                                let all_links = document.querySelectorAll("link[rel*='icon']");
+                                for (let i = 0; i < all_links.length; i++) {
+                                    let header = all_links[i];
                                     if (header.rel && header.rel == "icon" && header.href && !(header.href == settings["projectedImage"])) {
                                         header.setAttribute("href", settings["projectedImage"]);
                                     }
-                                });
+                                }
                                 all_links = null;
                             }
+                        }
+                        function injectCSS() {
+                            updateFavicon();
                             if (settings["rbxIcon"] && settings["rbxIcon"].startsWith("data")) {
                                 if (!(document.getElementById("rbx_icon"))) {
                                     let d = document.createElement("style");
@@ -135,18 +138,41 @@ inject.js:
                                     document.head.append(d);
                                 }
                             }
-                            timeout(() => { injectCSS(); }, amountOfSecondsBeforeLoop);
                         }
-                        injectCSS();
+                        if (document.head) {
+                            injectCSS();
+                        } else {
+                            document.addEventListener("DOMContentLoaded", injectCSS, { once: true });
+                        }
+                        if (settings["projectedImage"] && settings["projectedImage"].startsWith("data")) {
+                            let observeHead = () => {
+                                if (!document.head) { return; }
+                                let head_observer = new MutationObserver(() => {
+                                    updateFavicon();
+                                });
+                                head_observer.observe(document.head, {
+                                    childList: true,
+                                    attributes: true,
+                                    attributeFilter: ["href", "rel"],
+                                    subtree: false
+                                });
+                            };
+                            if (document.head) {
+                                observeHead();
+                            } else {
+                                document.addEventListener("DOMContentLoaded", observeHead, { once: true });
+                            }
+                        }
                     } else if (tab.hostname == "create.roblox.com") {
                         let amountOfSecondsBeforeLoop = (typeof (settings["loopSeconds"]) == "string" && Number(settings["loopSeconds"])) ? Number(settings["loopSeconds"]) : 100;
                         let path_str = "path[d='M3.38116 0L0 12.6188L12.6188 16L16 3.38116L3.38116 0ZM9.291 10.2363L5.76484 9.291L6.71013 5.76484L10.2377 6.71013L9.291 10.2363Z']"
-                        async function injectCSS() {
+                        function injectCSS() {
                             if (settings["projectedImage2"] && settings["projectedImage2"].startsWith("data")) {
-                                let all_svgs = document.querySelectorAll("a[href='/'] > span > svg > " + path_str + ", a[href='https://create.roblox.com/'] > span > svg > " + path_str);
-                                await loopThroughArrayAsync(all_svgs, async (_, header) => {
+                                let all_svgs = document.querySelectorAll("a[href='/'] svg > " + path_str + ", a[href='https://create.roblox.com/'] svg > " + path_str + ", a[href='https://create.roblox.com'] svg > " + path_str);
+                                for (let i = 0; i < all_svgs.length; i++) {
+                                    let header = all_svgs[i];
                                     header.parentElement.outerHTML = '<img class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium" width="30" height="30" src="' + settings["projectedImage2"] + '">';
-                                });
+                                }
                                 all_svgs = null;
                                 let creator_hub_icon = document.querySelectorAll(".web-blox-css-tss-nvpyzg-logo");
                                 for (let i = 0; i < creator_hub_icon.length; i++) {
@@ -156,39 +182,68 @@ inject.js:
                                     }
                                 }
                                 creator_hub_icon = null;
-                                let all_links = document.querySelectorAll("link");
-                                await loopThroughArrayAsync(all_links, async (_, header) => {
+                                let all_links = document.querySelectorAll("link[rel*='icon']");
+                                for (let i = 0; i < all_links.length; i++) {
+                                    let header = all_links[i];
                                     if (header.rel && header.rel == "icon" && header.href && !(header.href == settings["projectedImage2"])) {
                                         header.setAttribute("href", settings["projectedImage2"]);
                                     }
-                                });
+                                }
                                 all_links = null;
                             }
                             if (settings["rbxStudioIcon"] && settings["rbxStudioIcon"].startsWith("data")) {
                                 let all_icons = document.querySelectorAll(".web-blox-css-tss-1hgd7ws-studioIcon");
-                                await loopThroughArrayAsync(all_icons, async (_, header) => {
+                                for (let i = 0; i < all_icons.length; i++) {
+                                    let header = all_icons[i];
                                     if (header.getAttribute("width") == "64") {
                                         header.setAttribute("src", settings["rbxStudioIcon"]);
                                     }
-                                });
+                                }
                                 all_icons = null;
                             }
-                            timeout(() => { injectCSS(); }, amountOfSecondsBeforeLoop);
                         }
                         injectCSS();
+                        if ((settings["projectedImage2"] && settings["projectedImage2"].startsWith("data")) || (settings["rbxStudioIcon"] && settings["rbxStudioIcon"].startsWith("data"))) {
+                            let scheduled = false;
+                            let observer = new MutationObserver((mutations) => {
+                                if (scheduled) { return; }
+                                for (let i = 0; i < mutations.length; i++) {
+                                    let added = mutations[i].addedNodes;
+                                    for (let j = 0; j < added.length; j++) {
+                                        if (added[j].nodeType === Node.ELEMENT_NODE) {
+                                            scheduled = true;
+                                            timeout(() => { scheduled = false; injectCSS(); }, amountOfSecondsBeforeLoop);
+                                            return;
+                                        }
+                                    }
+                                }
+                            });
+                            observer.observe(document.documentElement, {
+                                childList: true,
+                                subtree: true
+                            });
+                        }
                     } else if (tab.hostname == "devforum.roblox.com") {
                         let amountOfSecondsBeforeLoop = (typeof (settings["loopSeconds"]) == "string" && Number(settings["loopSeconds"])) ? Number(settings["loopSeconds"]) : 100;
-                        async function injectCSS() {
+                        function injectCSS() {
                             if (settings["projectedImage3"] && settings["projectedImage3"].startsWith("data")) {
-                                let all_links = document.querySelectorAll("link");
-                                await loopThroughArrayAsync(all_links, async (_, header) => {
+                                let all_links = document.querySelectorAll("link[rel*='icon']");
+                                for (let i = 0; i < all_links.length; i++) {
+                                    let header = all_links[i];
                                     if (header.rel && header.rel == "icon" && header.href && !(header.href == settings["projectedImage3"])) {
                                         header.setAttribute("href", settings["projectedImage3"]);
                                     }
-                                });
+                                }
                                 all_links = null;
                             }
                             if (settings["projectedImage2"] && settings["projectedImage2"].startsWith("data")) {
+                                let path_str = "path[d='M3.38116 0L0 12.6188L12.6188 16L16 3.38116L3.38116 0ZM9.291 10.2363L5.76484 9.291L6.71013 5.76484L10.2377 6.71013L9.291 10.2363Z']";
+                                let all_svgs = document.querySelectorAll("a[href='https://create.roblox.com'] svg > " + path_str + ", a[href='https://create.roblox.com/'] svg > " + path_str);
+                                for (let i = 0; i < all_svgs.length; i++) {
+                                    let header = all_svgs[i];
+                                    header.parentElement.outerHTML = '<img class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium" width="30" height="30" src="' + settings["projectedImage2"] + '">';
+                                }
+                                all_svgs = null;
                                 let creator_hub_icon = document.querySelectorAll(".css-nvpyzg-logo");
                                 for (let i = 0; i < creator_hub_icon.length; i++) {
                                     let header = creator_hub_icon[i];
@@ -198,19 +253,39 @@ inject.js:
                                 }
                                 creator_hub_icon = null;
                             }
-                            timeout(() => { injectCSS(); }, amountOfSecondsBeforeLoop);
                         }
                         injectCSS();
+                        if ((settings["projectedImage3"] && settings["projectedImage3"].startsWith("data")) || (settings["projectedImage2"] && settings["projectedImage2"].startsWith("data"))) {
+                            let scheduled = false;
+                            let observer = new MutationObserver((mutations) => {
+                                if (scheduled) { return; }
+                                for (let i = 0; i < mutations.length; i++) {
+                                    let added = mutations[i].addedNodes;
+                                    for (let j = 0; j < added.length; j++) {
+                                        if (added[j].nodeType === Node.ELEMENT_NODE) {
+                                            scheduled = true;
+                                            timeout(() => { scheduled = false; injectCSS(); }, amountOfSecondsBeforeLoop);
+                                            return;
+                                        }
+                                    }
+                                }
+                            });
+                            observer.observe(document.documentElement, {
+                                childList: true,
+                                subtree: true
+                            });
+                        }
                     } else if (tab.hostname.endsWith(".roblox.com")) {
                         let amountOfSecondsBeforeLoop = (typeof (settings["loopSeconds"]) == "string" && Number(settings["loopSeconds"])) ? Number(settings["loopSeconds"]) : 100;
-                        async function injectCSS() {
+                        function injectCSS() {
                             if (settings["projectedImage4"] && settings["projectedImage4"].startsWith("data")) {
-                                let all_links = document.querySelectorAll("link");
-                                await loopThroughArrayAsync(all_links, async (_, header) => {
+                                let all_links = document.querySelectorAll("link[rel*='icon']");
+                                for (let i = 0; i < all_links.length; i++) {
+                                    let header = all_links[i];
                                     if (header.rel && header.rel == "icon" && header.href && !(header.href == settings["projectedImage4"])) {
                                         header.setAttribute("href", settings["projectedImage4"]);
                                     }
-                                });
+                                }
                                 all_links = null;
                             }
                             if (settings["projectedImage2"] && settings["projectedImage2"].startsWith("data")) {
@@ -231,9 +306,38 @@ inject.js:
                                 }
                                 creator_hub_icon2 = null;
                             }
-                            timeout(() => { injectCSS(); }, amountOfSecondsBeforeLoop);
+                            if (settings["topLeftName"] && settings["topLeftName"].startsWith("data")) {
+                                let auth_logos = document.querySelectorAll("img[src*='global_logo_white.svg']");
+                                for (let i = 0; i < auth_logos.length; i++) {
+                                    let header = auth_logos[i];
+                                    if (header.tagName.toLowerCase() == "img" && !(header.src == settings["topLeftName"])) {
+                                        header.src = settings["topLeftName"];
+                                    }
+                                }
+                                auth_logos = null;
+                            }
                         }
                         injectCSS();
+                        if ((settings["projectedImage4"] && settings["projectedImage4"].startsWith("data")) || (settings["projectedImage2"] && settings["projectedImage2"].startsWith("data")) || (settings["topLeftName"] && settings["topLeftName"].startsWith("data"))) {
+                            let scheduled = false;
+                            let observer = new MutationObserver((mutations) => {
+                                if (scheduled) { return; }
+                                for (let i = 0; i < mutations.length; i++) {
+                                    let added = mutations[i].addedNodes;
+                                    for (let j = 0; j < added.length; j++) {
+                                        if (added[j].nodeType === Node.ELEMENT_NODE) {
+                                            scheduled = true;
+                                            timeout(() => { scheduled = false; injectCSS(); }, amountOfSecondsBeforeLoop);
+                                            return;
+                                        }
+                                    }
+                                }
+                            });
+                            observer.observe(document.documentElement, {
+                                childList: true,
+                                subtree: true
+                            });
+                        }
                     }
                 }
             }

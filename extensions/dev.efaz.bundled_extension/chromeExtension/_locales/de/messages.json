@@ -642,5 +642,13 @@
     "dev_efaz_verified_badge_add_on_badgeIdentification3": {
         "message": "Dieses Abzeichen zeigt an, dass dieser Nutzer gemäß der von dir ausgewählten Genehmigungs-JSON vertraut wird! Bitte beachte, dass das verifizierte Abzeichen nicht von Roblox vergeben wurde und visuell hinzugefügt wird.",
         "description": "Abzeichen-Identifikation 3"
+    },
+    "twitter": {
+        "message": "Twitter",
+        "description": "Titel des Twitter-Links"
+    },
+    "dev_efaz_verified_badge_add_on_settingsExEnable": {
+        "message": "Häkchen aktivieren",
+        "description": "Text zum Aktivieren der Erweiterung"
     }
 }

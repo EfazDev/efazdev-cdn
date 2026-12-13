@@ -75,7 +75,7 @@ inject.js:
                     await loopThroughArrayAsync(jso["settings"], async (i, v) => {
                         if (typeof (user_settings[storage_key][i]) == "undefined") {
                             if (!(typeof (v["default"]) == "undefined")) {
-                                if (!(getTran(i + "_default") == null)) {
+                                if (getTran(i + "_default")) {
                                     user_settings[storage_key][i] = (getTran(i + "_default"));
                                 } else {
                                     user_settings[storage_key][i] = (v["default"]);
@@ -176,7 +176,9 @@ inject.js:
                             '.font-body',
                             '.text-emphasis',
                             '.keyword-block-list-section-header > div',
-                            '.text-content'
+                            '.text-content',
+                            '.foundation-web-menu-item-title',
+                            '.foundation-web-input > span'
                         ];
                         let custom_renames = [
                             ".rbx-selection-label"
@@ -201,37 +203,27 @@ inject.js:
                         }
                         function addRename(header, k) {
                             function m(a) {
-                                if (!header[a]) { return; }
-                                if (blacklisted(header, a)) { return; }
-                                if (a == "innerHTML") {  
-                                    loopThroughArray(header.children, (_, v) => {
-                                        addRename(v, a);
-                                    });
-                                    header.childNodes.forEach(node => {
-                                        if (node.nodeType === Node.TEXT_NODE) {
-                                            let val = node.textContent;
-                                            let changed = false;
-                                            if (val.includes(localeSet[0])) {
-                                                val = val.replaceAll(localeSet[0], newName);
-                                                changed = true;
+                                if (header.nodeType === Node.ELEMENT_NODE) {
+                                    if (blacklisted(header, a)) { return; }
+                                    if (a == "innerHTML") {
+                                        if (header.childNodes.length === 0) { return; }
+                                        let txt = header.textContent;
+                                        if (!txt) { return; }
+                                        let low = txt.toLowerCase();
+                                        if (!low.includes(localeSet[0].toLowerCase()) && !low.includes(localeSet[1].toLowerCase())) { return; }
+                                        let nodes = header.childNodes;
+                                        for (let i = 0; i < nodes.length; i++) {
+                                            let node = nodes[i];
+                                            if (node.nodeType === Node.ELEMENT_NODE) {
+                                                addRename(node, "innerHTML");
+                                            } else if (node.nodeType === Node.TEXT_NODE) {
+                                                addRename(node, "textContent");
                                             }
-                                            if (val.includes(localeSet[0].toLowerCase())) {
-                                                val = val.replaceAll(localeSet[0].toLowerCase(), newName.toLowerCase());
-                                                changed = true;
-                                            }
-                                            if (val.includes(localeSet[1])) {
-                                                val = val.replaceAll(localeSet[1], newNameWithoutEndingS);
-                                                changed = true;
-                                            }
-                                            if (val.includes(localeSet[1].toLowerCase())) {
-                                                val = val.replaceAll(localeSet[1].toLowerCase(), newNameWithoutEndingS.toLowerCase());
-                                                changed = true;
-                                            }
-                                            if (changed == true) { node.textContent = val; }
                                         }
-                                    });
-                                    return;
+                                        return;
+                                    }
                                 }
+                                if (!header[a]) { return; }
                                 let val = header[a];
                                 let changed = false;
                                 if (val.includes(localeSet[0])) {
@@ -261,8 +253,8 @@ inject.js:
                             }
                         }
                         function setLanguage() {
-                            clear_local_set = false;
-                            if (!(localeSet)) {
+                            if (!(localeSet) || clear_local_set == true) {
+                                clear_local_set = false;
                                 let meta_tag = document.querySelector('meta[name="locale-data"]');
                                 if (meta_tag) { localeSet = localeSets[meta_tag.getAttribute("data-language-name")]; }
                                 if (!(localeSet)) {
@@ -282,13 +274,16 @@ inject.js:
                         function init() {
                             clear_local_set = setLanguage();
                             observer = new MutationObserver((mutations) => {
+                                if (!localeSet || clear_local_set == true) { setLanguage(); }
                                 mutations.forEach(m => {
                                     m.addedNodes.forEach(node => {
                                         if (node.nodeType === Node.ELEMENT_NODE) {
                                             if (node.matches(query_names)) { addRename(node); }
                                             if (node.matches(custom_renames)) { handleCustomRename(node); }
-                                            node.querySelectorAll(query_names).forEach(desc => { addRename(desc); });
-                                            node.querySelectorAll(custom_renames).forEach(desc => { handleCustomRename(desc); });
+                                            if (node.childElementCount > 0) {
+                                                node.querySelectorAll(query_names).forEach(desc => { addRename(desc); });
+                                                node.querySelectorAll(custom_renames).forEach(desc => { handleCustomRename(desc); });
+                                            }
                                         }
                                     });
                                     if (m.target instanceof Element) {
@@ -324,7 +319,6 @@ inject.js:
                             }
                             query_selectors = null;
                             custom_renaming = null;
-                            if (clear_local_set == true) { localeSet = null; }
                         }
                         if (document.readyState === "loading") {
                             document.addEventListener("DOMContentLoaded", () => {
@@ -369,7 +363,11 @@ inject.js:
                             ".web-blox-css-mui-1rj7vct-Typography-caption",
                             ".web-blox-css-tss-5nnsl2-Typography-body1-Typography-colorSecondary-Typography-root-titleDescription",
                             ".web-blox-css-tss-1optsd1-Typography-largeLabel2-Typography-largeLabel1-TreeItem-content-Typography-body2-treeItemContent > .MuiTreeItem-label",
-                            "title"
+                            "title",
+                            "h1.text-heading-large",
+                            "span.text-no-wrap.text-truncate-end",
+                            "[class*='Typography-h4']",
+                            "[class*='Typography-body1']"
                         ];
                         let custom_renames = [
                             ".web-blox-css-mui-dsncs0-Typography-button"
@@ -393,21 +391,27 @@ inject.js:
                         }
                         function addRename(header, k) {
                             function m(a) {
-                                if (!header[a]) { return; }
                                 if (header.nodeType === Node.ELEMENT_NODE) {
                                     if (blacklisted(header, a)) { return; }
-                                    if (a == "innerHTML") {  
-                                        loopThroughArray(header.children, (_, v) => {
-                                            addRename(v, a);
-                                        });
-                                        header.childNodes.forEach(node => {
-                                            if (node.nodeType === Node.TEXT_NODE) {
+                                    if (a == "innerHTML") {
+                                        if (header.childNodes.length === 0) { return; }
+                                        let txt = header.textContent;
+                                        if (!txt) { return; }
+                                        let low = txt.toLowerCase();
+                                        if (!low.includes(localeSet[0].toLowerCase()) && !low.includes(localeSet[1].toLowerCase())) { return; }
+                                        let nodes = header.childNodes;
+                                        for (let i = 0; i < nodes.length; i++) {
+                                            let node = nodes[i];
+                                            if (node.nodeType === Node.ELEMENT_NODE) {
+                                                addRename(node, "innerHTML");
+                                            } else if (node.nodeType === Node.TEXT_NODE) {
                                                 addRename(node, "textContent");
                                             }
-                                        });
+                                        }
                                         return;
                                     }
                                 }
+                                if (!header[a]) { return; }
                                 let val = header[a];
                                 let changed = false;
                                 if (val.includes(localeSet[0])) {
@@ -441,27 +445,37 @@ inject.js:
                                 if (header.matches("button[aria-selected='false']")) {
                                     addRename(header, "textContent");
                                 } else if (header.href && header.href.includes("/docs")) {
+                                    if (header.getAttribute("ng-renamed4-polling") == "true") { return; }
+                                    header.setAttribute("ng-renamed4-polling", "true");
+                                    let tries = 0;
                                     let check = setInterval(() => {
                                         let btn = document.querySelector(".web-blox-css-mui-1ydy1fg");
                                         if (btn) {
                                             clearInterval(check);
                                             addRename(header, "textContent");
+                                        } else if (!header.isConnected || ++tries >= 100) {
+                                            clearInterval(check);
                                         }
                                     }, 50);
                                 } else {
+                                    if (header.getAttribute("ng-renamed4-polling") == "true") { return; }
+                                    header.setAttribute("ng-renamed4-polling", "true");
+                                    let tries = 0;
                                     let check = setInterval(() => {
                                         let btn = document.querySelector("button[data-testid='create-experiences-button']");
                                         if (btn) {
                                             clearInterval(check);
                                             addRename(header, "textContent");
+                                        } else if (!header.isConnected || ++tries >= 100) {
+                                            clearInterval(check);
                                         }
                                     }, 50);
                                 }
                             }
                         }
                         function setLanguage() {
-                            clear_local_set = false;
-                            if (!(localeSet)) {
+                            if (!(localeSet) || clear_local_set == true) {
+                                clear_local_set = false;
                                 let meta_tag = document.querySelector("div > div > .MuiChip-labelMedium.web-blox-css-mui-11lqbxm");
                                 if (meta_tag) { localeSet = localeSets[meta_tag.textContent]; }
                                 if (!(localeSet)) {
@@ -476,13 +490,16 @@ inject.js:
                             function init() {
                                 clear_local_set = setLanguage();
                                 observer = new MutationObserver((mutations) => {
+                                    if (!localeSet || clear_local_set == true) { setLanguage(); }
                                     mutations.forEach(m => {
                                         m.addedNodes.forEach(node => {
                                             if (node.nodeType === Node.ELEMENT_NODE) {
                                                 if (node.matches(query_names)) { addRename(node); }
                                                 if (node.matches(custom_renames)) { handleCustomRename(node); }
-                                                node.querySelectorAll(query_names).forEach(desc => { addRename(desc); });
-                                                node.querySelectorAll(custom_renames).forEach(desc => { handleCustomRename(desc); });
+                                                if (node.childElementCount > 0) {
+                                                    node.querySelectorAll(query_names).forEach(desc => { addRename(desc); });
+                                                    node.querySelectorAll(custom_renames).forEach(desc => { handleCustomRename(desc); });
+                                                }
                                             }
                                         });
                                         if (m.target instanceof Element) {

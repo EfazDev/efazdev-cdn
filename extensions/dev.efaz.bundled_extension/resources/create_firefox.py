@@ -42,10 +42,13 @@ for i in os.listdir(extensions_folder):
             man["browser_specific_settings"] = {
                 "gecko": {
                     "id": f"{i.split('.')[-1]}@efaz.dev",
-                    "strict_min_version": "113.0"
+                    "strict_min_version": "140.0",
+                    "data_collection_permissions": {
+                        "required": ["none"]
+                    }
                 },
                 "gecko_android": {
-                    "strict_min_version": "113.0"
+                    "strict_min_version": "142.0"
                 }
             }
             if i == "dev.efaz.foundation_color_accents": man["browser_specific_settings"]["gecko"]["id"] = "roblox_foundation_color_accents@efaz.dev"

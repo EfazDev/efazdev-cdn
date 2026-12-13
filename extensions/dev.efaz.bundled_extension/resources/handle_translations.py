@@ -45,8 +45,8 @@ for i, v in locales.items():
         for e, k in v.items():
             if not translations[s].get(e): translations[s][e] = k
 for i, v in translations.items():
-    if os.path.exists(f"{extensions_folder}/{i}/chromeExtension/messages.json"):
-        with open(f"{extensions_folder}/{i}/chromeExtension/messages.json", "w") as f: json.dump(v, f, indent=4, ensure_ascii=False)
+    if os.path.exists(f"{extension_path}/_locales/{i}/messages.json"):
+        with open(f"{extension_path}/_locales/{i}/messages.json", "w") as f: json.dump(v, f, indent=4, ensure_ascii=False)
 for i, v in locales.items():
     s = i.split("|")
     if s[0] == "dev.efaz.bundled_extension": continue

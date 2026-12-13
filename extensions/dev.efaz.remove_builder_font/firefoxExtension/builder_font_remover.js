@@ -217,7 +217,7 @@ inject.js:
                 await loopThroughArrayAsync(jso["settings"], async (i, v) => {
                     if (typeof (user_settings[storage_key][i]) == "undefined") {
                         if (!(typeof (v["default"]) == "undefined")) {
-                            if (!(getTran(i + "_default") == null)) {
+                            if (getTran(i + "_default")) {
                                 user_settings[storage_key][i] = (getTran(i + "_default"));
                             } else {
                                 user_settings[storage_key][i] = (v["default"]);
@@ -270,9 +270,9 @@ inject.js:
                                     let sheet_text = sheetToString(selector.sheet);
                                     if (sheet_text.includes("@font-face")) {
                                         if (selector_val == "") {
-                                            selector.textContent = `${sheet_text.replaceAll("Builder Sans", "BuilderRemove").replaceAll("Builder Mono", "BuilderMono")} \n\n${css}`;
+                                            selector.textContent = `${sheet_text.replaceAll("Builder Sans", "BuilderRemove").replaceAll("Builder Mono", "BuilderMono")}\n/* Efaz's Builder Font Remover */`;
                                         } else if (selector_val.includes("/fonts/builder-sans/")) {
-                                            selector.textContent = `${sheet_text.replaceAll("Builder Sans", "BuilderRemove").replaceAll("Builder Mono", "BuilderMono")} \n\n${css}`;
+                                            selector.textContent = `${sheet_text.replaceAll("Builder Sans", "BuilderRemove").replaceAll("Builder Mono", "BuilderMono")}\n/* Efaz's Builder Font Remover */`;
                                         }
                                     }
                                 } else if (selector.getAttribute("data-emotion") == "web-blox-css-tss" || selector.getAttribute("data-emotion") == "web-blox-css-mui") {
@@ -282,7 +282,7 @@ inject.js:
                                         selector.setAttribute("scanned-builder-font-remove", "true");
                                     }
                                     if (!(selector_val.includes("Efaz's Builder Font Remover")) && selector_val.includes("Builder Sans")) {
-                                        selector.textContent = `${selector_val.replaceAll("Builder Sans", "BuilderRemove").replaceAll("Builder Mono", "BuilderMono")} \n\n${css}`;
+                                        selector.textContent = `${selector_val.replaceAll("Builder Sans", "BuilderRemove").replaceAll("Builder Mono", "BuilderMono")}\n/* Efaz's Builder Font Remover */`;
                                     }
                                 }
                             } else if (selector.nodeName.toLowerCase() == "link" && selector.rel && selector.rel == "stylesheet" && selector.getAttribute("data-bundlename") == "Builder" && selector.href) {
@@ -304,49 +304,43 @@ inject.js:
                                     mutations.forEach(m => {
                                         m.addedNodes.forEach(node => {
                                             if (node.nodeType === Node.ELEMENT_NODE) {
-                                                if (node.matches(query_names)) { applyCSS(node, css); }
-                                                node.querySelectorAll(query_names).forEach(desc => applyCSS(desc, css));
+                                                if (node.tagName === "STYLE" || node.tagName === "LINK") { applyCSS(node, css); }
+                                                if (node.childElementCount > 0) { node.querySelectorAll(query_names).forEach(desc => applyCSS(desc, css)); }
                                             }
                                         });
-                                        if (m.target instanceof Element && m.target.matches(query_names)) {
+                                        if (m.target instanceof Element && m.target.nodeName === "STYLE") {
                                             applyCSS(m.target, css);
-                                        } else if (m.target.nodeType === Node.TEXT_NODE) {
-                                            let parent = m.target.parentElement;
-                                            if (parent && parent.matches(query_names)) {
-                                                applyCSS(parent, css);
-                                            }
                                         }
                                     })
                                 });
                                 observer.observe(document.documentElement, {
                                     childList: true,
-                                    subtree: true,
-                                    characterData: true
+                                    subtree: true
                                 });
 
                                 let all_styles = document.querySelectorAll("style, link");
-                                await loopThroughArrayAsync(all_styles, async (_, header) => {
-                                    applyCSS(header, css)
-                                });
+                                for (let i = 0; i < all_styles.length; i++) {
+                                    applyCSS(all_styles[i], css);
+                                }
                                 all_styles = null;
                             }
                         }
                         function init() {
                             if (stored_css) {
-                                overwriteResourcesUrl(stored_css, trusted_source, 1, oldFontOnOtherSub).then(a => {
+                                let cached = stored_css;
+                                stored_css = "";
+                                overwriteResourcesUrl(cached, trusted_source, 1, oldFontOnOtherSub).then(a => {
                                     injectCSS(a);
                                 });
                             } else {
                                 if (remoteStyles == true) {
                                     fetch("https://cdn.efaz.dev/extensions/dev.efaz.remove_builder_font/chromeExtension/change_font.css").then(res => { return res.text(); }).then(fetched => {
-                                        stored_css = fetched;
                                         overwriteResourcesUrl(fetched, trusted_source, 1, oldFontOnOtherSub).then(a => {
                                             injectCSS(a);
                                         });
                                     });
                                 } else {
                                     fetch(getChromeURL("change_font.css")).then(res => { return res.text(); }).then(fetched => {
-                                        stored_css = fetched;
                                         overwriteResourcesUrl(fetched, trusted_source, 1, oldFontOnOtherSub).then(a => {
                                             injectCSS(a);
                                         });
@@ -354,20 +348,20 @@ inject.js:
                                 }
                             }
                             if (stored_css2) {
-                                overwriteResourcesUrl(stored_css2, trusted_source, 1, oldFontOnOtherSub).then(a => {
+                                let cached2 = stored_css2;
+                                stored_css2 = "";
+                                overwriteResourcesUrl(cached2, trusted_source, 1, oldFontOnOtherSub).then(a => {
                                     injectCSS2(a);
                                 });
                             } else {
                                 if (remoteStyles == true) {
                                     fetch("https://cdn.efaz.dev/extensions/dev.efaz.remove_builder_font/chromeExtension/change_font2.css").then(res => { return res.text(); }).then(fetched => {
-                                        stored_css2 = fetched;
                                         overwriteResourcesUrl(fetched, trusted_source, 1, oldFontOnOtherSub).then(a => {
                                             injectCSS2(a);
                                         });
                                     });
                                 } else {
                                     fetch(getChromeURL("change_font2.css")).then(res => { return res.text(); }).then(fetched => {
-                                        stored_css2 = fetched;
                                         overwriteResourcesUrl(fetched, trusted_source, 1, oldFontOnOtherSub).then(a => {
                                             injectCSS2(a);
                                         });
@@ -405,34 +399,66 @@ inject.js:
                                                     found = true;
                                                 }
                                             });
-                                            if (found == false) {
+                                            if (found == false && new_tries < 100) {
                                                 timeout(() => { injectCSS(css, new_tries + 1); }, settings["startTime"]);
                                             }
                                         } else {
-                                            timeout(() => { injectCSS(css, new_tries + 1); }, settings["startTime"]);
+                                            let theme_links = document.querySelectorAll("link[rel='stylesheet'][data-theme-name]");
+                                            await loopThroughArrayAsync(theme_links, async (_, selector) => {
+                                                if (selector && (selector.getAttribute("data-theme-name") == "light" || selector.getAttribute("data-theme-name") == "dark" || selector.getAttribute("data-theme-name") == "roblox dark" || selector.getAttribute("data-theme-name") == "grey amber")) {
+                                                    if (css && !(document.getElementById("remove-builder-font"))) {
+                                                        const style = document.createElement("style");
+                                                        style.id = "remove-builder-font";
+                                                        style.media = "all";
+                                                        style.textContent = css;
+                                                        document.head.append(style);
+                                                    }
+                                                    found = true;
+                                                }
+                                            });
+                                            theme_links = null;
+                                            if (found == false && new_tries < 100) {
+                                                timeout(() => { injectCSS(css, new_tries + 1); }, settings["startTime"]);
+                                            }
                                         }
                                     } else {
-                                        timeout(() => { injectCSS(css, new_tries + 1); }, settings["startTime"]);
+                                        let theme_links = document.querySelectorAll("link[rel='stylesheet'][data-theme-name]");
+                                        await loopThroughArrayAsync(theme_links, async (_, selector) => {
+                                            if (selector && (selector.getAttribute("data-theme-name") == "light" || selector.getAttribute("data-theme-name") == "dark" || selector.getAttribute("data-theme-name") == "roblox dark" || selector.getAttribute("data-theme-name") == "grey amber")) {
+                                                if (css && !(document.getElementById("remove-builder-font"))) {
+                                                    const style = document.createElement("style");
+                                                    style.id = "remove-builder-font";
+                                                    style.media = "all";
+                                                    style.textContent = css;
+                                                    document.head.append(style);
+                                                }
+                                                found = true;
+                                            }
+                                        });
+                                        theme_links = null;
+                                        if (found == false && new_tries < 100) {
+                                            timeout(() => { injectCSS(css, new_tries + 1); }, settings["startTime"]);
+                                        }
                                     }
                                     roblox_provided_stylesheets = null;
                                 }
                             }
                             function init() {
                                 if (stored_devforum_css) {
-                                    overwriteResourcesUrl(stored_devforum_css, trusted_source, 2, oldFontOnOtherSub).then(a => {
+                                    let cached_df = stored_devforum_css;
+                                    stored_devforum_css = "";
+                                    overwriteResourcesUrl(cached_df, trusted_source, 2, oldFontOnOtherSub).then(a => {
                                         injectCSS(a, 0);
                                     });
                                 } else {
                                     if (remoteStyles == true) {
                                         fetch("https://cdn.efaz.dev/extensions/dev.efaz.remove_builder_font/chromeExtension/devforum_font.css").then(res => { return res.text(); }).then(fetched => {
-                                            stored_devforum_css = fetched;
                                             overwriteResourcesUrl(fetched, trusted_source, 2, oldFontOnOtherSub).then(a => {
                                                 injectCSS(a, 0);
                                             });
                                         });
                                     } else {
                                         fetch(getChromeURL("devforum_font.css")).then(res => { return res.text(); }).then(fetched => {
-                                            stored_devforum_css = fetched;
                                             overwriteResourcesUrl(fetched, trusted_source, 2, oldFontOnOtherSub).then(a => {
                                                 injectCSS(a, 0);
                                             });
@@ -450,34 +476,39 @@ inject.js:
                         if (overwriteCreateDashboard == true) {
                             async function applyCSS(selector, css) {
                                 if (selector.nodeName.toLowerCase() == "style") {
-                                    let sheet_text = sheetToString(selector.sheet);
-                                    if (selector.getAttribute("data-emotion") && selector.getAttribute("data-emotion").includes("web-blox-css")) {
+                                    let data_emotion = selector.getAttribute("data-emotion");
+                                    if (data_emotion && data_emotion.includes("web-blox-css")) {
                                         let selector_val = selector.textContent;
                                         if (!selector_val.includes("Efaz's Builder Font Remover") && !selector_val.includes("Builder Remover")) {
+                                            let sheet_text = sheetToString(selector.sheet);
                                             if (selector_val.includes("@font-face") || sheet_text.includes("@font-face")) {
-                                                selector.textContent = `${sheet_text.replaceAll("Builder Sans", "Builder Remover Sans").replaceAll("Builder Mono", "Builder Remover Mono").replaceAll("Builder Extended", "Builder Remover Extended")} \n\n${css}`;
+                                                selector.textContent = `${sheet_text.replaceAll("Builder Sans", "Builder Remover Sans").replaceAll("Builder Mono", "Builder Remover Mono").replaceAll("Builder Extended", "Builder Remover Extended")}\n/* Efaz's Builder Font Remover */`;
                                             }
                                         }
                                     }
-                                } else if (selector.rel && selector.href && (selector.href.includes("/_next/static/css/") || selector.href.includes("/_next/static/chunks/06u52euuux792")) && selector.getAttribute("fonted") != "true") {
+                                } else if (selector.rel && selector.href && (selector.href.includes("/_next/static/css/") || (selector.href.includes("/_next/static/chunks/") && selector.href.includes(".css"))) && selector.getAttribute("fonted") != "true") {
                                     let fetchLink = selector.href;
+                                    selector.setAttribute("fonted", "true");
                                     let roblox_css = await fetch(fetchLink);
                                     if (roblox_css.ok) {
                                         try {
                                             let roblox_css_res = await roblox_css.text();
-                                            let d = document.createElement("style");
-                                            d.setAttribute("rel", "stylesheet");
-                                            d.setAttribute("org_href", selector.href);
-                                            if (!roblox_css_res.includes("Efaz's Builder Font Remover") && !roblox_css_res.includes("Builder Remover")) {
-                                                if (roblox_css_res.includes("@font-face")) {
-                                                    roblox_css_res = `${roblox_css_res.substring(roblox_css_res.indexOf(":root"))} \n\n${css}`;
+                                            if (!roblox_css_res.includes("Efaz's Builder Font Remover") && !roblox_css_res.includes("Builder Remover") && roblox_css_res.includes("@font-face")) {
+                                                let d = document.createElement("style");
+                                                d.setAttribute("rel", "stylesheet");
+                                                d.setAttribute("org_href", fetchLink);
+                                                let root_idx = roblox_css_res.indexOf(":root");
+                                                roblox_css_res = `${root_idx !== -1 ? roblox_css_res.substring(root_idx) : roblox_css_res}\n/* Efaz's Builder Font Remover */`;
+                                                d.textContent = roblox_css_res;
+                                                selector.disabled = true;
+                                                selector.removeAttribute("href");
+                                                if (selector.parentNode) {
+                                                    selector.parentNode.insertBefore(d, selector.nextSibling);
+                                                } else {
+                                                    document.head.append(d);
                                                 }
                                             }
-                                            d.textContent = roblox_css_res;
-                                            selector.setAttribute("rel", "")
-                                            selector.href = "";
-                                            selector.append(d);
-                                            selector.setAttribute("fonted", "true");
+                                            roblox_css_res = null;
                                         } catch (e) {
                                             console.warn('There was an issue to load the requested CSS and inject font! Error Message: ' + e.message);
                                         }
@@ -488,54 +519,55 @@ inject.js:
                             }
                             async function injectCSS(css) {
                                 if (css) {
+                                    if (!(document.getElementById("remove-builder-font-creator"))) {
+                                        const style = document.createElement("style");
+                                        style.id = "remove-builder-font-creator";
+                                        style.media = "all";
+                                        style.textContent = css;
+                                        document.head.append(style);
+                                    }
                                     let query_names = "style, link"
                                     let observer = new MutationObserver((mutations) => {
                                         mutations.forEach(m => {
                                             m.addedNodes.forEach(node => {
                                                 if (node.nodeType === Node.ELEMENT_NODE) {
-                                                    if (node.matches(query_names)) { applyCSS(node, css); }
-                                                    node.querySelectorAll(query_names).forEach(desc => applyCSS(desc, css));
+                                                    if (node.tagName === "STYLE" || node.tagName === "LINK") { applyCSS(node, css); }
+                                                    if (node.childElementCount > 0) { node.querySelectorAll(query_names).forEach(desc => applyCSS(desc, css)); }
                                                 }
                                             });
-                                            if (m.target instanceof Element && m.target.matches(query_names)) {
+                                            if (m.target instanceof Element && m.target.nodeName === "STYLE") {
                                                 applyCSS(m.target, css);
-                                            } else if (m.target.nodeType === Node.TEXT_NODE) {
-                                                let parent = m.target.parentElement;
-                                                if (parent && parent.matches(query_names)) {
-                                                    applyCSS(parent, css);
-                                                }
                                             }
                                         })
                                     });
                                     observer.observe(document.documentElement, {
                                         childList: true,
-                                        subtree: true,
-                                        characterData: true
+                                        subtree: true
                                     });
 
                                     let selectors = document.querySelectorAll("style, link");
-                                    await loopThroughArrayAsync(selectors, async (_, header) => {
-                                        applyCSS(header, css);
-                                    });
+                                    for (let i = 0; i < selectors.length; i++) {
+                                        applyCSS(selectors[i], css);
+                                    }
                                     selectors = null;
                                 }
                             }
                             function init() {
                                 if (stored_creator_dashboard_css) {
-                                    overwriteResourcesUrl(stored_creator_dashboard_css, trusted_source, 3, oldFontOnOtherSub).then(a => {
+                                    let cached_cd = stored_creator_dashboard_css;
+                                    stored_creator_dashboard_css = "";
+                                    overwriteResourcesUrl(cached_cd, trusted_source, 3, oldFontOnOtherSub).then(a => {
                                         injectCSS(a);
                                     });
                                 } else {
                                     if (remoteStyles == true) {
                                         fetch("https://cdn.efaz.dev/extensions/dev.efaz.remove_builder_font/chromeExtension/creator_dashboard.css").then(res => { return res.text(); }).then(fetched => {
-                                            stored_creator_dashboard_css = fetched;
                                             overwriteResourcesUrl(fetched, trusted_source, 3, oldFontOnOtherSub).then(a => {
                                                 injectCSS(a);
                                             });
                                         });
                                     } else {
                                         fetch(getChromeURL("creator_dashboard.css")).then(res => { return res.text(); }).then(fetched => {
-                                            stored_creator_dashboard_css = fetched;
                                             overwriteResourcesUrl(fetched, trusted_source, 3, oldFontOnOtherSub).then(a => {
                                                 injectCSS(a);
                                             });
@@ -571,49 +603,43 @@ inject.js:
                                         mutations.forEach(m => {
                                             m.addedNodes.forEach(node => {
                                                 if (node.nodeType === Node.ELEMENT_NODE) {
-                                                    if (node.matches(query_names)) { applyCSS(node, css); }
-                                                    node.querySelectorAll(query_names).forEach(desc => applyCSS(desc, css));
+                                                    if (node.tagName === "STYLE") { applyCSS(node, css); }
+                                                    if (node.childElementCount > 0) { node.querySelectorAll(query_names).forEach(desc => applyCSS(desc, css)); }
                                                 }
                                             });
-                                            if (m.target instanceof Element && m.target.matches(query_names)) {
+                                            if (m.target instanceof Element && m.target.nodeName === "STYLE") {
                                                 applyCSS(m.target, css);
-                                            } else if (m.target.nodeType === Node.TEXT_NODE) {
-                                                let parent = m.target.parentElement;
-                                                if (parent && parent.matches(query_names)) {
-                                                    applyCSS(parent, css);
-                                                }
                                             }
                                         })
                                     });
                                     observer.observe(document.documentElement, {
                                         childList: true,
-                                        subtree: true,
-                                        characterData: true
+                                        subtree: true
                                     });
 
                                     let selectors = document.querySelectorAll("style");
-                                    await loopThroughArrayAsync(selectors, async (_, header) => {
-                                        applyCSS(header, css);
-                                    });
+                                    for (let i = 0; i < selectors.length; i++) {
+                                        applyCSS(selectors[i], css);
+                                    }
                                     selectors = null;
                                 }
                             }
                             function init() {
                                 if (stored_creator_dashboard_css) {
-                                    overwriteResourcesUrl(stored_creator_dashboard_css, trusted_source, 4, oldFontOnOtherSub).then(a => {
+                                    let cached_other = stored_creator_dashboard_css;
+                                    stored_creator_dashboard_css = "";
+                                    overwriteResourcesUrl(cached_other, trusted_source, 4, oldFontOnOtherSub).then(a => {
                                         injectCSS(a);
                                     });
                                 } else {
                                     if (remoteStyles == true) {
                                         fetch("https://cdn.efaz.dev/extensions/dev.efaz.remove_builder_font/chromeExtension/global_font.css").then(res => { return res.text(); }).then(fetched => {
-                                            stored_creator_dashboard_css = fetched;
                                             overwriteResourcesUrl(fetched, trusted_source, 4, oldFontOnOtherSub).then(a => {
                                                 injectCSS(a);
                                             });
                                         });
                                     } else {
                                         fetch(getChromeURL("global_font.css")).then(res => { return res.text(); }).then(fetched => {
-                                            stored_creator_dashboard_css = fetched;
                                             overwriteResourcesUrl(fetched, trusted_source, 4, oldFontOnOtherSub).then(a => {
                                                 injectCSS(a);
                                             });

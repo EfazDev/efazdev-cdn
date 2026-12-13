@@ -57,6 +57,73 @@ inject.js:
         } catch (e) { return ""; }
         return cssString.trim();
     };
+    function extractMatchingRules(css, patterns) {
+        if (!css || !patterns.some(p => css.includes(p))) { return ""; }
+        let out = "";
+        let n = css.length;
+        let i = 0;
+        while (i < n) {
+            while (i < n && (css[i] === " " || css[i] === "\t" || css[i] === "\r" || css[i] === "\n")) { i++; }
+            if (i >= n) { break; }
+            if (css[i] === "/" && css[i + 1] === "*") {
+                let end = css.indexOf("*/", i + 2);
+                i = (end === -1) ? n : end + 2;
+                continue;
+            }
+            let start = i;
+            let brace = css.indexOf("{", i);
+            let semi = css.indexOf(";", i);
+            if (brace === -1) { break; }
+            if (semi !== -1 && semi < brace) {
+                i = semi + 1;
+                continue;
+            }
+            let depth = 0;
+            let j = brace;
+            let in_str = null;
+            while (j < n) {
+                let ch = css[j];
+                if (in_str) {
+                    if (ch === "\\") {
+                        j += 2;
+                        continue;
+                    }
+                    if (ch === in_str) { in_str = null; }
+                } else {
+                    if (ch === "\"" || ch === "'") {
+                        in_str = ch;
+                    } else if (ch === "/" && j + 1 < n && css[j + 1] === "*") {
+                        let end = css.indexOf("*/", j + 2);
+                        j = (end === -1) ? n : end + 2;
+                        continue;
+                    } else if (ch === "{") {
+                        depth++;
+                    } else if (ch === "}") {
+                        depth--;
+                        if (depth === 0) {
+                            j++;
+                            break;
+                        }
+                    }
+                }
+                j++;
+            }
+            let block = css.slice(start, j);
+            if (patterns.some(p => block.includes(p))) {
+                let header = css.slice(start, brace).trim();
+                if (header.startsWith("@media") || header.startsWith("@supports") || header.startsWith("@layer") || header.startsWith("@container")) {
+                    let inner = extractMatchingRules(css.slice(brace + 1, j - 1), patterns);
+                    if (inner) {
+                        out += header + "{" + inner + "}";
+                    }
+                } else {
+                    out += block;
+                }
+            }
+            i = j;
+        }
+        return out;
+    };
     function hexToRgb(hex) {
         let result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
         return result ? {
@@ -98,7 +165,7 @@ inject.js:
                 await loopThroughArrayAsync(jso["settings"], async (i, v) => {
                     if (typeof (user_settings[storage_key][i]) == "undefined") {
                         if (!(typeof (v["default"]) == "undefined")) {
-                            if (!(getTran(i + "_default") == null)) {
+                            if (getTran(i + "_default")) {
                                 user_settings[storage_key][i] = (getTran(i + "_default"));
                             } else {
                                 user_settings[storage_key][i] = (v["default"]);
@@ -119,7 +186,7 @@ inject.js:
                 let tab = window.location;
                 if (tab.href) {
                     if (tab.hostname == "www.roblox.com") {
-                        let affect_bundles = ["StyleGuide", "Catalog", "Chat", "PlacesList", "ItemDetailsInfo", "UserSettings", "ItemPurchaseUpsell", "GameCarousel", "NotificationStream", "AccountSecurityPrompt", "FoundationCss"];
+                        let affect_bundles = ["StyleGuide", "Catalog", "Chat", "ReactChat", "PlacesList", "ItemDetailsInfo", "UserSettings", "ItemPurchaseUpsell", "GameCarousel", "NotificationStream", "SendrNotificationStream", "AccountSecurityPrompt", "FoundationCss"];
                         let converted_rgb = hexToRgb(settings["color"]);
 
                         async function applyCSS(header) {
@@ -132,7 +199,6 @@ inject.js:
                                     } else {
                                         converted_sheet = header.textContent;
                                     }
-                                    header.sheet = new CSSStyleSheet();
                                     function applyBaseColoring() {
                                         converted_sheet = converted_sheet
                                             .replaceAll("51, 95, 255", `${converted_rgb["r"]}, ${converted_rgb["g"]}, ${converted_rgb["b"]}`)
@@ -177,44 +243,99 @@ inject.js:
                                 }
                             } else {
                                 if (!(header.getAttribute("foundationColor") == "true") && header.rel && header.rel == "stylesheet" && (affect_bundles.includes(header.getAttribute("data-bundlename"))) && header.href) {
+                                    let bundle_name = header.getAttribute("data-bundlename");
+                                    if (bundle_name == "FoundationCss" && settings["enableImageBackground"] != true) {
+                                        header.setAttribute("data-bundlename", bundle_name + "_Accented");
+                                        header.setAttribute("foundationColor", "true");
+                                        if (!(document.getElementById("foundationCssColorOverrides"))) {
+                                            let lower_color = settings["color"].toLowerCase();
+                                            let lighter_blue = rgbToHex(formatRgbVal(converted_rgb["r"] + 30), formatRgbVal(converted_rgb["g"] + 30), formatRgbVal(converted_rgb["b"] + 30));
+                                            let darker_blue = rgbToHex(formatRgbVal(converted_rgb["r"] - 20), formatRgbVal(converted_rgb["g"] - 20), formatRgbVal(converted_rgb["b"] - 20));
+                                            let success_css = "";
+                                            let kids_success_css = "";
+                                            if (settings["overwriteSuccessColor"] == true) {
+                                                success_css = `--color-extended-green-500: ${lower_color} !important; --color-extended-green-700: ${lower_color} !important; --color-extended-green-800: ${lower_color} !important;`;
+                                                kids_success_css = `--dark-mode-system-success: ${lower_color} !important;`;
+                                            }
+                                            let f_style = document.createElement("style");
+                                            f_style.setAttribute("id", "foundationCssColorOverrides");
+                                            f_style.setAttribute("rel", "stylesheet");
+                                            f_style.textContent = `:root { --color-extended-blue-600: ${lighter_blue} !important; --color-extended-blue-700: ${lower_color} !important; --color-extended-blue-800: ${darker_blue} !important; ${success_css} } .age-kids-theme:not(.theme-kids) { --light-mode-system-emphasis: ${lower_color} !important; --light-mode-selection-start: ${lower_color} !important; --light-mode-selection-end: ${lower_color} !important; ${kids_success_css} }`;
+                                            document.head.append(f_style);
+                                        }
+                                        return;
+                                    }
                                     let fetchLink = header.href;
-                                    header.setAttribute("data-bundlename", header.getAttribute("data-bundlename") + "_Accented");
+                                    header.setAttribute("foundationColor", "true");
+                                    header.setAttribute("data-bundlename", bundle_name + "_Accented");
                                     let roblox_css = await fetch(fetchLink);
                                     if (roblox_css.ok) {
                                         try {
-                                            let roblox_css_res = await roblox_css.text();
+                                            let active_patterns = ["#335fff", "#528bff", "#1446ff"];
                                             if (settings["enableImageBackground"] == true) {
-                                                if (!(settings["projectedImage"] == "" || settings["projectedImage"] == "https://empty.efaz.dev" || settings["projectedImage"] == null)) {
-                                                    if (settings["projectedImage"].startsWith("https://") || settings["projectedImage"].startsWith("data:")) { roblox_css_res = roblox_css_res.replaceAll("background-color:#335fff", "background:url(" + settings["projectedImage"] + ");background-size: 105% 100%;background-position: 50%"); }
-                                                }
+                                                active_patterns.push("background-color:var(--color-action-emphasis-background)");
                                             }
-                                            roblox_css_res = roblox_css_res.replaceAll("#335fff", settings["color"].toLowerCase());
                                             if (settings["overwriteSuccessColor"] == true) {
-                                                roblox_css_res = roblox_css_res.replaceAll("#39c582", settings["color"].toLowerCase());
+                                                active_patterns.push("#39c582", "#01854b", "#0c9b5a");
                                             }
                                             if (settings["applyToPrimaryBtn"] == true) {
-                                                roblox_css_res = roblox_css_res
-                                                    .replaceAll("background:#fff;", "background:" + settings["color"].toLowerCase() + ";")
-                                                    .replaceAll("background-color:#fff;", "background-color:" + settings["color"].toLowerCase() + ";")
-                                                    .replaceAll("border-color:#fff;", "border-color:" + settings["color"].toLowerCase() + ";")
-                                                    .replaceAll("background-color:" + settings["color"].toLowerCase() + ";border-color:" + settings["color"].toLowerCase() + ";color:#272930", "background-color:" + settings["color"].toLowerCase() + ";border-color:" + settings["color"].toLowerCase() + ";color: #ffffff");
+                                                active_patterns.push("background:#fff;", "background-color:#fff;", "border-color:#fff;", "background-color:var(--color-extended-white-100);border-color:var(--color-extended-white-100);color:var(--color-extended-gray-900)");
                                             }
-                                            let d = document.createElement("style");
-                                            d.setAttribute("rel", "stylesheet");
-                                            d.setAttribute("onerror", "Roblox.BundleDetector &amp;&amp; Roblox.BundleDetector.reportBundleError(this)");
-                                            d.setAttribute("data-bundlename", header.getAttribute("data-bundlename"));
-                                            d.setAttribute("data-bundle-source", "Main");
-                                            d.setAttribute("foundationColor", "true");
-                                            d.setAttribute("org_href", header.href);
-                                            d.textContent = roblox_css_res;
-                                            header.href = "";
-                                            header.append(d);
-                                            header.setAttribute("foundationColor", "true");
+                                            let roblox_css_res = await roblox_css.text();
+                                            let matched_css = extractMatchingRules(roblox_css_res, active_patterns);
+                                            roblox_css_res = null;
+                                            let original_matched = matched_css;
+                                            if (matched_css !== "") {
+                                                if (settings["enableImageBackground"] == true) {
+                                                    if (!(settings["projectedImage"] == "" || settings["projectedImage"] == "https://empty.efaz.dev" || settings["projectedImage"] == null)) {
+                                                        if (settings["projectedImage"].startsWith("https://") || settings["projectedImage"].startsWith("data:")) {
+                                                            matched_css = matched_css
+                                                                .replaceAll("background-color:#335fff", "background:url(" + settings["projectedImage"] + ");background-size: 105% 100%;background-position: 50%")
+                                                                .replaceAll("background-color:var(--color-action-emphasis-background)", "background:url(" + settings["projectedImage"] + ");background-size: 105% 100%;background-position: 50%");
+                                                        }
+                                                    }
+                                                }
+                                                matched_css = matched_css
+                                                    .replaceAll("#335fff", settings["color"].toLowerCase())
+                                                    .replaceAll("#528bff", rgbToHex(formatRgbVal(converted_rgb["r"] + 30), formatRgbVal(converted_rgb["g"] + 30), formatRgbVal(converted_rgb["b"] + 30)))
+                                                    .replaceAll("#1446ff", rgbToHex(formatRgbVal(converted_rgb["r"] - 20), formatRgbVal(converted_rgb["g"] - 20), formatRgbVal(converted_rgb["b"] - 20)));
+                                                if (settings["overwriteSuccessColor"] == true) {
+                                                    matched_css = matched_css
+                                                        .replaceAll("#39c582", settings["color"].toLowerCase())
+                                                        .replaceAll("#01854b", settings["color"].toLowerCase())
+                                                        .replaceAll("#0c9b5a", settings["color"].toLowerCase());
+                                                }
+                                                if (settings["applyToPrimaryBtn"] == true) {
+                                                    matched_css = matched_css
+                                                        .replaceAll("background:#fff;", "background:" + settings["color"].toLowerCase() + ";")
+                                                        .replaceAll("background-color:#fff;", "background-color:" + settings["color"].toLowerCase() + ";")
+                                                        .replaceAll("border-color:#fff;", "border-color:" + settings["color"].toLowerCase() + ";")
+                                                        .replaceAll("background-color:" + settings["color"].toLowerCase() + ";border-color:" + settings["color"].toLowerCase() + ";color:#272930", "background-color:" + settings["color"].toLowerCase() + ";border-color:" + settings["color"].toLowerCase() + ";color: #ffffff")
+                                                        .replaceAll("background-color:var(--color-extended-white-100);border-color:var(--color-extended-white-100);color:var(--color-extended-gray-900)", "background-color:" + settings["color"].toLowerCase() + ";border-color:" + settings["color"].toLowerCase() + ";color:#ffffff");
+                                                }
+                                                if (matched_css !== original_matched) {
+                                                    let d = document.createElement("style");
+                                                    d.setAttribute("rel", "stylesheet");
+                                                    d.setAttribute("onerror", "Roblox.BundleDetector &amp;&amp; Roblox.BundleDetector.reportBundleError(this)");
+                                                    d.setAttribute("data-bundlename", header.getAttribute("data-bundlename"));
+                                                    d.setAttribute("data-bundle-source", "Main");
+                                                    d.setAttribute("foundationColor", "true");
+                                                    d.setAttribute("org_href", fetchLink);
+                                                    d.textContent = matched_css;
+                                                    if (header.parentNode) {
+                                                        header.parentNode.insertBefore(d, header.nextSibling);
+                                                    } else {
+                                                        document.head.append(d);
+                                                    }
+                                                }
+                                            }
+                                            original_matched = null;
+                                            matched_css = null;
                                         } catch (e) {
                                             console.warn('There was an issue to load the requested CSS and inject accent color! Error Message: ' + e.message);
                                         }
                                     } else {
-                                        console.warn('There was an issue to load the requested CSS and inject accent color! Status Code: ' + res.status);
+                                        console.warn('There was an issue to load the requested CSS and inject accent color! Status Code: ' + roblox_css.status);
                                     }
                                 }
                             }
@@ -226,30 +347,24 @@ inject.js:
                                 mutations.forEach(m => {
                                     m.addedNodes.forEach(node => {
                                         if (node.nodeType === Node.ELEMENT_NODE) {
-                                            if (node.matches(query_names)) { applyCSS(node); }
-                                            node.querySelectorAll(query_names).forEach(desc => applyCSS(desc));
+                                            if (node.tagName === "STYLE" || node.tagName === "LINK") { applyCSS(node); }
+                                            if (node.childElementCount > 0) { node.querySelectorAll(query_names).forEach(desc => applyCSS(desc)); }
                                         }
                                     });
-                                    if (m.target instanceof Element && m.target.matches(query_names)) {
+                                    if (m.target instanceof Element && m.target.nodeName === "STYLE") {
                                         applyCSS(m.target);
-                                    } else if (m.target.nodeType === Node.TEXT_NODE) {
-                                        let parent = m.target.parentElement;
-                                        if (parent) {
-                                            applyCSS(parent);
-                                        }
                                     }
                                 });
                             });
                             observer.observe(document.documentElement, {
                                 childList: true,
-                                subtree: true,
-                                characterData: true
+                                subtree: true
                             });
 
                             let all_styles = document.querySelectorAll("style, link");
-                            await loopThroughArrayAsync(all_styles, async (_, header) => {
-                                applyCSS(header);
-                            });
+                            for (let i = 0; i < all_styles.length; i++) {
+                                applyCSS(all_styles[i]);
+                            }
                             all_styles = null;
 
                             if (!(document.getElementById("themeSet"))) {
@@ -279,7 +394,7 @@ inject.js:
                                     --tertiary-very-low: rgb(0, 47.0896226415, 74.5) !important;
                                     --tertiary-low: rgb(0, 65.9254716981, 104.3) !important;
                                     --tertiary-medium: rgb(0, 103.5971698113, 163.9) !important;
-                                    --tertiary-high: rgb(0, 141.2688679245, 223.5 !important);
+                                    --tertiary-high: rgb(0, 141.2688679245, 223.5) !important;
                                     --tertiary-hover: rgb(85.4, 192.6, 255) !important;
                                     --tertiary-50: rgb(0, 47.0896226415, 74.5) !important;
                                     --tertiary-100: rgb(0, 52.7403773585, 83.44) !important;
@@ -376,15 +491,17 @@ inject.js:
                             }
                             async function injectCSS() {
                                 var all_links = document.querySelectorAll("link");
-                                await loopThroughArrayAsync(all_links, async (_, header) => {
-                                    applyCSS(header);
-                                });
+                                for (let i = 0; i < all_links.length; i++) {
+                                    applyCSS(all_links[i]);
+                                }
                                 all_links = null;
-                                timeout(() => { injectCSS(); }, amountOfSecondsBeforeLoop);
+                                if (!(document.getElementById("changeFoundationColorsDevForum"))) {
+                                    timeout(() => { injectCSS(); }, amountOfSecondsBeforeLoop);
+                                }
                             }
                             injectCSS();
                         }
-                    } else if (tab.hostname == "create.roblox.com" || tab.hostname == "authorize.roblox.com" || tab.hostname == "advertise.roblox.com") {
+                    } else if (tab.hostname == "create.roblox.com" || tab.hostname == "authorize.roblox.com" || tab.hostname == "advertise.roblox.com" || tab.hostname == "ads.roblox.com") {
                         if (settings["overwriteCreateDashboard"] == true) {
                             let amountOfSecondsBeforeLoop = (typeof (settings["loopSeconds"]) == "string" && Number(settings["loopSeconds"])) ? Number(settings["loopSeconds"]) : 100;
                             let converted_rgb = hexToRgb(settings["color"]);
@@ -434,14 +551,14 @@ inject.js:
                                         .replaceAll("0,27,122", `${formatRgbVal(converted_rgb["r"] - 50)}, ${formatRgbVal(converted_rgb["g"] - 50)}, ${formatRgbVal(converted_rgb["b"] - 50)}`)
                                         .replaceAll("60, 100, 250", `${converted_rgb["r"]}, ${converted_rgb["g"]}, ${converted_rgb["b"]}`)
                                         .replaceAll("60,100,250", `${converted_rgb["r"]}, ${converted_rgb["g"]}, ${converted_rgb["b"]}`)
-                                        .replaceAll("0, 34, 255", `${converted_rgb["r"] - 50}, ${converted_rgb["g"] - 50}, ${converted_rgb["b"] - 50}`)
-                                        .replaceAll("0,34,255", `${converted_rgb["r"] - 50}, ${converted_rgb["g"] - 50}, ${converted_rgb["b"] - 50}`)
-                                        .replaceAll("58, 84, 255", `${converted_rgb["r"] - 25}, ${converted_rgb["g"] - 25}, ${converted_rgb["b"] - 25}`)
-                                        .replaceAll("58,84,255", `${converted_rgb["r"] - 25}, ${converted_rgb["g"] - 25}, ${converted_rgb["b"] - 25}`)
-                                        .replaceAll("115, 134, 255", `${converted_rgb["r"] + 25}, ${converted_rgb["g"] + 25}, ${converted_rgb["b"] + 25}`)
-                                        .replaceAll("115,134,255", `${converted_rgb["r"] + 25}, ${converted_rgb["g"] + 25}, ${converted_rgb["b"] + 25}`)
-                                        .replaceAll("173, 183, 255", `${converted_rgb["r"] + 50}, ${converted_rgb["g"] + 50}, ${converted_rgb["b"] + 50}`)
-                                        .replaceAll("173,183,255", `${converted_rgb["r"] + 50}, ${converted_rgb["g"] + 50}, ${converted_rgb["b"] + 50}`)
+                                        .replaceAll("0, 34, 255", `${formatRgbVal(converted_rgb["r"] - 50)}, ${formatRgbVal(converted_rgb["g"] - 50)}, ${formatRgbVal(converted_rgb["b"] - 50)}`)
+                                        .replaceAll("0,34,255", `${formatRgbVal(converted_rgb["r"] - 50)}, ${formatRgbVal(converted_rgb["g"] - 50)}, ${formatRgbVal(converted_rgb["b"] - 50)}`)
+                                        .replaceAll("58, 84, 255", `${formatRgbVal(converted_rgb["r"] - 25)}, ${formatRgbVal(converted_rgb["g"] - 25)}, ${formatRgbVal(converted_rgb["b"] - 25)}`)
+                                        .replaceAll("58,84,255", `${formatRgbVal(converted_rgb["r"] - 25)}, ${formatRgbVal(converted_rgb["g"] - 25)}, ${formatRgbVal(converted_rgb["b"] - 25)}`)
+                                        .replaceAll("115, 134, 255", `${formatRgbVal(converted_rgb["r"] + 25)}, ${formatRgbVal(converted_rgb["g"] + 25)}, ${formatRgbVal(converted_rgb["b"] + 25)}`)
+                                        .replaceAll("115,134,255", `${formatRgbVal(converted_rgb["r"] + 25)}, ${formatRgbVal(converted_rgb["g"] + 25)}, ${formatRgbVal(converted_rgb["b"] + 25)}`)
+                                        .replaceAll("173, 183, 255", `${formatRgbVal(converted_rgb["r"] + 50)}, ${formatRgbVal(converted_rgb["g"] + 50)}, ${formatRgbVal(converted_rgb["b"] + 50)}`)
+                                        .replaceAll("173,183,255", `${formatRgbVal(converted_rgb["r"] + 50)}, ${formatRgbVal(converted_rgb["g"] + 50)}, ${formatRgbVal(converted_rgb["b"] + 50)}`)
                                         .replaceAll("85, 193, 255", `${formatRgbVal(converted_rgb["r"] + 60)}, ${formatRgbVal(converted_rgb["g"] + 60)}, ${formatRgbVal(converted_rgb["b"] + 60)}`)
                                         .replaceAll("85,193,255", `${formatRgbVal(converted_rgb["r"] + 60)}, ${formatRgbVal(converted_rgb["g"] + 60)}, ${formatRgbVal(converted_rgb["b"] + 60)}`)
                                         .replaceAll("43, 177, 255", `${formatRgbVal(converted_rgb["r"] + 40)}, ${formatRgbVal(converted_rgb["g"] + 40)}, ${formatRgbVal(converted_rgb["b"] + 40)}`)
@@ -451,37 +568,6 @@ inject.js:
                                         .replaceAll("#335fff", settings["color"])
                                         .replaceAll("#1446FF", rgbToHex(formatRgbVal(converted_rgb["r"] - 20), formatRgbVal(converted_rgb["g"] - 20), formatRgbVal(converted_rgb["b"] - 20)))
                                         .replaceAll("#3C64FA", rgbToHex(formatRgbVal(converted_rgb["r"] - 10), formatRgbVal(converted_rgb["g"] - 10), formatRgbVal(converted_rgb["b"] - 10)));
-                                    converted_sheet = converted_sheet + `
-                                    * {
-                                        --color-extended-blue-100: rgb(0, 52.7403773585, 83.44) !important;
-                                        --color-extended-blue-1000: #002dd6 !important;
-                                        --color-extended-blue-1100: #0027b8 !important;
-                                        --color-extended-blue-1200: #029 !important;
-                                        --color-extended-blue-1300: #001b7a !important;
-                                        --color-extended-blue-1400: #00145c !important;
-                                        --color-extended-blue-200: rgb(0, 58.3911320755, 92.38) !important;
-                                        --color-extended-blue-300: rgb(0, 65.9254716981, 104.3) !important;
-                                        --color-extended-blue-400: rgb(0, 79.1105660377, 125.16) !important;
-                                        --color-extended-blue-500: rgb(0, 90.4120754717, 143.04) !important;
-                                        --color-extended-blue-600: rgb(0, 103.5971698113, 163.9) !important;
-                                        --color-extended-blue-700: rgb(0, 116.7822641509, 184.76) !important;
-                                        --color-extended-blue-800: rgb(0, 129.9673584906, 205.62) !important;
-                                        --color-extended-blue-900: rgb(0, 141.2688679245, 223.5) !important;
-                                    }
-                                    `.replaceAll("#002dd6", rgbToHex(formatRgbVal(converted_rgb["r"] - 110), formatRgbVal(converted_rgb["g"] - 110), formatRgbVal(converted_rgb["b"] - 110)))
-                                        .replaceAll("#0027b8", rgbToHex(formatRgbVal(converted_rgb["r"] - 130), formatRgbVal(converted_rgb["g"] - 130), formatRgbVal(converted_rgb["b"] - 130)))
-                                        .replaceAll("#029", rgbToHex(formatRgbVal(converted_rgb["r"] - 150), formatRgbVal(converted_rgb["g"] - 150), formatRgbVal(converted_rgb["b"] - 150)))
-                                        .replaceAll("#001b7a", rgbToHex(formatRgbVal(converted_rgb["r"] - 180), formatRgbVal(converted_rgb["g"] - 180), formatRgbVal(converted_rgb["b"] - 180)))
-                                        .replaceAll("#00145c", rgbToHex(formatRgbVal(converted_rgb["r"] - 200), formatRgbVal(converted_rgb["g"] - 200), formatRgbVal(converted_rgb["b"] - 200)))
-                                        .replaceAll("rgb(0, 52.7403773585, 83.44)", rgbToHex(formatRgbVal(converted_rgb["r"] - 90), formatRgbVal(converted_rgb["g"] - 90), formatRgbVal(converted_rgb["b"] - 90)))
-                                        .replaceAll("rgb(0, 65.9254716981, 104.3)", rgbToHex(formatRgbVal(converted_rgb["r"] - 80), formatRgbVal(converted_rgb["g"] - 80), formatRgbVal(converted_rgb["b"] - 80)))
-                                        .replaceAll("rgb(0, 58.3911320755, 92.38)", rgbToHex(formatRgbVal(converted_rgb["r"] - 70), formatRgbVal(converted_rgb["g"] - 70), formatRgbVal(converted_rgb["b"] - 70)))
-                                        .replaceAll("rgb(0, 79.1105660377, 125.16)", rgbToHex(formatRgbVal(converted_rgb["r"] - 50), formatRgbVal(converted_rgb["g"] - 50), formatRgbVal(converted_rgb["b"] - 50)))
-                                        .replaceAll("rgb(0, 90.4120754717, 143.04)", rgbToHex(formatRgbVal(converted_rgb["r"] - 30), formatRgbVal(converted_rgb["g"] - 30), formatRgbVal(converted_rgb["b"] - 30)))
-                                        .replaceAll("rgb(0, 103.5971698113, 163.9)", rgbToHex(formatRgbVal(converted_rgb["r"] - 25), formatRgbVal(converted_rgb["g"] - 25), formatRgbVal(converted_rgb["b"] - 25)))
-                                        .replaceAll("rgb(0, 116.7822641509, 184.76)", rgbToHex(formatRgbVal(converted_rgb["r"] - 20), formatRgbVal(converted_rgb["g"] - 20), formatRgbVal(converted_rgb["b"] - 20)))
-                                        .replaceAll("rgb(0, 129.9673584906, 205.62)", rgbToHex(formatRgbVal(converted_rgb["r"] - 10), formatRgbVal(converted_rgb["g"] - 10), formatRgbVal(converted_rgb["b"] - 10)))
-                                        .replaceAll("rgb(0, 141.2688679245, 223.5)", rgbToHex(formatRgbVal(converted_rgb["r"] + 10), formatRgbVal(converted_rgb["g"] + 10), formatRgbVal(converted_rgb["b"] + 10)));
                                     change_made = true;
                                 }
                                 return [change_made, converted_sheet];
@@ -590,7 +676,7 @@ inject.js:
                                     m.addedNodes.forEach(node => {
                                         if (node.nodeType === Node.ELEMENT_NODE) {
                                             if (node.matches(query_names)) { applyCSS(node); }
-                                            node.querySelectorAll(query_names).forEach(desc => applyCSS(desc));
+                                            if (node.childElementCount > 0) { node.querySelectorAll(query_names).forEach(desc => applyCSS(desc)); }
                                         }
                                     });
                                     if (m.target instanceof Element && m.target.matches(query_names)) {
@@ -604,27 +690,55 @@ inject.js:
                                 characterData: true
                             });
                             async function injectCSS() {
+                                if (!(document.getElementById("changeFoundationColorsCreate"))) {
+                                    let foundation_style = document.createElement("style");
+                                    foundation_style.setAttribute("id", "changeFoundationColorsCreate");
+                                    foundation_style.setAttribute("rel", "stylesheet");
+                                    foundation_style.textContent = `
+                                    :root {
+                                        --color-extended-blue-100: ${rgbToHex(formatRgbVal(converted_rgb["r"] - 90), formatRgbVal(converted_rgb["g"] - 90), formatRgbVal(converted_rgb["b"] - 90))} !important;
+                                        --color-extended-blue-200: ${rgbToHex(formatRgbVal(converted_rgb["r"] - 70), formatRgbVal(converted_rgb["g"] - 70), formatRgbVal(converted_rgb["b"] - 70))} !important;
+                                        --color-extended-blue-300: ${rgbToHex(formatRgbVal(converted_rgb["r"] - 80), formatRgbVal(converted_rgb["g"] - 80), formatRgbVal(converted_rgb["b"] - 80))} !important;
+                                        --color-extended-blue-400: ${rgbToHex(formatRgbVal(converted_rgb["r"] - 50), formatRgbVal(converted_rgb["g"] - 50), formatRgbVal(converted_rgb["b"] - 50))} !important;
+                                        --color-extended-blue-500: ${rgbToHex(formatRgbVal(converted_rgb["r"] - 30), formatRgbVal(converted_rgb["g"] - 30), formatRgbVal(converted_rgb["b"] - 30))} !important;
+                                        --color-extended-blue-600: ${rgbToHex(formatRgbVal(converted_rgb["r"] + 30), formatRgbVal(converted_rgb["g"] + 30), formatRgbVal(converted_rgb["b"] + 30))} !important;
+                                        --color-extended-blue-700: ${settings["color"]} !important;
+                                        --color-extended-blue-800: ${rgbToHex(formatRgbVal(converted_rgb["r"] - 20), formatRgbVal(converted_rgb["g"] - 20), formatRgbVal(converted_rgb["b"] - 20))} !important;
+                                        --color-extended-blue-900: ${rgbToHex(formatRgbVal(converted_rgb["r"] - 10), formatRgbVal(converted_rgb["g"] - 10), formatRgbVal(converted_rgb["b"] - 10))} !important;
+                                        --color-extended-blue-1000: ${rgbToHex(formatRgbVal(converted_rgb["r"] - 110), formatRgbVal(converted_rgb["g"] - 110), formatRgbVal(converted_rgb["b"] - 110))} !important;
+                                        --color-extended-blue-1100: ${rgbToHex(formatRgbVal(converted_rgb["r"] - 130), formatRgbVal(converted_rgb["g"] - 130), formatRgbVal(converted_rgb["b"] - 130))} !important;
+                                        --color-extended-blue-1200: ${rgbToHex(formatRgbVal(converted_rgb["r"] - 150), formatRgbVal(converted_rgb["g"] - 150), formatRgbVal(converted_rgb["b"] - 150))} !important;
+                                        --color-extended-blue-1300: ${rgbToHex(formatRgbVal(converted_rgb["r"] - 180), formatRgbVal(converted_rgb["g"] - 180), formatRgbVal(converted_rgb["b"] - 180))} !important;
+                                        --color-extended-blue-1400: ${rgbToHex(formatRgbVal(converted_rgb["r"] - 200), formatRgbVal(converted_rgb["g"] - 200), formatRgbVal(converted_rgb["b"] - 200))} !important;
+                                        --light-mode-system-emphasis: ${settings["color"]} !important;
+                                        --dark-mode-system-emphasis: ${settings["color"]} !important;
+                                    }
+                                    `;
+                                    document.head.appendChild(foundation_style);
+                                }
                                 var all_elements = document.querySelectorAll(query_names);
-                                loopThroughArrayAsync([...all_elements], async (_, header) => {
-                                    applyCSS(header);
-                                });
+                                for (let i = 0; i < all_elements.length; i++) {
+                                    applyCSS(all_elements[i]);
+                                }
                                 all_elements = null;
                                 watchForSilentCSSUpdates();
                             }
                             function watchForSilentCSSUpdates() {
-                                let elements = document.getElementsByTagName("style");
-                                for (let i = 0; i < elements.length; i++) {
-                                    let header = elements[i];
-                                    if (!(header.getAttribute("processed2")) && header.sheet && header.sheet.cssRules) {
-                                        let currentLength = header.sheet.cssRules.length;
-                                        let savedLength = parseInt(header.getAttribute("data-rule-count") || "0");
-                                        if (currentLength !== savedLength) {
-                                            header.setAttribute("data-rule-count", currentLength);
-                                            applyCSS(header);
+                                if (document.visibilityState === "visible") {
+                                    let elements = document.getElementsByTagName("style");
+                                    for (let i = 0; i < elements.length; i++) {
+                                        let header = elements[i];
+                                        if (!(header.getAttribute("processed2")) && header.sheet && header.sheet.cssRules) {
+                                            let currentLength = header.sheet.cssRules.length;
+                                            let savedLength = parseInt(header.getAttribute("data-rule-count") || "0");
+                                            if (currentLength !== savedLength) {
+                                                header.setAttribute("data-rule-count", currentLength);
+                                                applyCSS(header);
+                                            }
                                         }
                                     }
                                 }
-                                requestAnimationFrame(watchForSilentCSSUpdates);
+                                timeout(watchForSilentCSSUpdates, 1500);
                             }
                             injectCSS();
                         }

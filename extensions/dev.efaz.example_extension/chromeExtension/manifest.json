@@ -38,7 +38,7 @@
     ],
     "content_scripts": [
         {
-            "all_frames": true,
+            "all_frames": false,
             "js": [
                 "inject.js"
             ],

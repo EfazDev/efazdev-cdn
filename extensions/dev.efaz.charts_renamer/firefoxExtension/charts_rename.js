@@ -75,7 +75,7 @@ inject.js:
                     await loopThroughArrayAsync(jso["settings"], async (i, v) => {
                         if (typeof (user_settings[storage_key][i]) == "undefined") {
                             if (!(typeof (v["default"]) == "undefined")) {
-                                if (!(getTran(i + "_default") == null)) {
+                                if (getTran(i + "_default")) {
                                     user_settings[storage_key][i] = (getTran(i + "_default"));
                                 } else {
                                     user_settings[storage_key][i] = (v["default"]);
@@ -147,21 +147,25 @@ inject.js:
                         }
                         function addRename(header, k) {
                             function m(a) {
-                                if (!header[a]) { return; }
                                 if (header.nodeType === Node.ELEMENT_NODE) {
                                     if (blacklisted(header, a)) { return; }
-                                    if (a == "innerHTML") {  
-                                        loopThroughArray(header.children, (_, v) => {
-                                            addRename(v, a);
-                                        });
-                                        header.childNodes.forEach(node => {
-                                            if (node.nodeType === Node.TEXT_NODE) {
+                                    if (a == "innerHTML") {
+                                        if (header.childNodes.length === 0) { return; }
+                                        let txt = header.textContent;
+                                        if (!txt || !txt.toLowerCase().includes(localeSet[3].toLowerCase())) { return; }
+                                        let nodes = header.childNodes;
+                                        for (let i = 0; i < nodes.length; i++) {
+                                            let node = nodes[i];
+                                            if (node.nodeType === Node.ELEMENT_NODE) {
+                                                addRename(node, "innerHTML");
+                                            } else if (node.nodeType === Node.TEXT_NODE) {
                                                 addRename(node, "textContent");
                                             }
-                                        });
+                                        }
                                         return;
                                     }
                                 }
+                                if (!header[a]) { return; }
                                 let val = header[a];
                                 let changed = false;
                                 if (val.includes(localeSet[3])) {
@@ -182,12 +186,12 @@ inject.js:
                             }
                         }
                         function setLanguage() {
-                            clear_local_set = false;
-                            if (!(localeSet)) {
+                            if (!(localeSet) || clear_local_set == true) {
+                                clear_local_set = false;
                                 let meta_tag = document.querySelector('meta[name="locale-data"]');
                                 if (meta_tag) { localeSet = localeSets[meta_tag.getAttribute("data-language-name")]; }
                                 if (!(localeSet)) {
-                                    localeSet = localeSets["English"];
+                                    localeSet = localeSets["English (United States)"];
                                     clear_local_set = true;
                                 }
                                 meta_tag = null;
@@ -197,7 +201,7 @@ inject.js:
                             return clear_local_set;
                         }
                         function injectRename() {
-                            let clear_local_set = setLanguage();
+                            setLanguage();
                             if (settings["replaceURLwithDiscoverURL"] == true) {
                                 if (window.location.pathname.includes("/charts")) {
                                     if (isCharts == false) {
@@ -209,7 +213,6 @@ inject.js:
                                     }
                                 }
                             }
-                            if (clear_local_set == true) { localeSet = null; }
                         }
                         function handleCustomRename(header) {
                             if (header.matches(".font-header-2.nav-menu-title.text-header")) {
@@ -263,13 +266,16 @@ inject.js:
                         function init() {
                             clear_local_set = setLanguage();
                             observer = new MutationObserver((mutations) => {
+                                if (!localeSet || clear_local_set == true) { setLanguage(); }
                                 mutations.forEach(m => {
                                     m.addedNodes.forEach(node => {
                                         if (node.nodeType === Node.ELEMENT_NODE) {
                                             if (node.matches(query_names)) { addRename(node); }
                                             if (node.matches(custom_renames)) { handleCustomRename(node); }
-                                            node.querySelectorAll(query_names).forEach(desc => { addRename(desc); });
-                                            node.querySelectorAll(custom_renames).forEach(desc => { handleCustomRename(desc); });
+                                            if (node.childElementCount > 0) {
+                                                node.querySelectorAll(query_names).forEach(desc => { addRename(desc); });
+                                                node.querySelectorAll(custom_renames).forEach(desc => { handleCustomRename(desc); });
+                                            }
                                         }
                                     });
                                     if (m.target instanceof Element) {
@@ -305,8 +311,6 @@ inject.js:
                             }
                             query_selectors = null;
                             custom_renaming = null;
-                            if (clear_local_set == true) { localeSet = null; }
-                            startRenameLoop();
                         }
                         if (document.readyState === "loading") {
                             document.addEventListener("DOMContentLoaded", () => {

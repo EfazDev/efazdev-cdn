@@ -65,14 +65,25 @@ async function localizeAll(s) {
         });
         return s;
     } else {
-        let objs = Array.from(document.getElementsByTagName("html"));
-        loopThroughArray(objs, (_, obj) => {
-            var valStrH = obj.innerHTML.toString();
-            var valNewH = valStrH.replace(/__MSG_(\w+)__/g, function (match, v1) {
-                return v1 ? chrome.i18n.getMessage(v1) : "";
-            });
-            if (valNewH != valStrH) { obj.innerHTML = valNewH; }
-        });
+        const replacer = (_, v1) => v1 ? chrome.i18n.getMessage(v1) : "";
+        const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT, null, false);
+        let node;
+        while ((node = walker.nextNode())) {
+            const text = node.nodeValue;
+            if (text && text.includes("__MSG_")) {
+                node.nodeValue = text.replace(/__MSG_(\w+)__/g, replacer);
+            }
+        }
+        const attrTargets = document.querySelectorAll("[title*='__MSG_'], [content*='__MSG_'], [placeholder*='__MSG_'], [alt*='__MSG_']");
+        for (let i = 0; i < attrTargets.length; i++) {
+            const el = attrTargets[i];
+            for (const attr of ["title", "content", "placeholder", "alt"]) {
+                const val = el.getAttribute(attr);
+                if (val && val.includes("__MSG_")) {
+                    el.setAttribute(attr, val.replace(/__MSG_(\w+)__/g, replacer));
+                }
+            }
+        }
     }
 }
 
@@ -96,15 +107,26 @@ async function loadChanges2() {
         document.getElementById("window_title").innerText = getTran("settingsBundleSettings");
 
         if (document.getElementById(exName) == null) {
-            var generated_html_element = `<label for="${exName}">${getTran(exName + "_bundleName")} v${manifest["version"]}: <span class="gradient-border"><button type="submit" id="${exName}">${getTran("settingsOpenSettings")}</button></span>`;
             var beforeElement = document.getElementById("reviewDetails");
+            var labelEl = document.createElement("label");
+            labelEl.setAttribute("for", exName);
             if (settings["hidden"] == true && !(window.location.href.includes("resize=true"))) {
-                generated_html_element = `<label style="display: none;" for="${exName}">${settings["name"]} v${manifest["version"]}: <span class="gradient-border"><button type="submit" id="${exName}">${getTran("settingsOpenSettings")}</button></span>`;
+                labelEl.style.display = "none";
+                labelEl.appendChild(document.createTextNode(`${settings["name"]} v${manifest["version"]}: `));
             } else {
-                generated_html_element = `${generated_html_element}`;
+                labelEl.appendChild(document.createTextNode(`${getTran(exName + "_bundleName")} v${manifest["version"]}: `));
             }
-            generated_html_element = `${generated_html_element}</label>`;
-            beforeElement.outerHTML = `${generated_html_element}${document.getElementById("reviewDetails").outerHTML}`;
+            var borderSpan = document.createElement("span");
+            borderSpan.className = "gradient-border";
+            var openBtn = document.createElement("button");
+            openBtn.type = "submit";
+            openBtn.id = exName;
+            openBtn.textContent = getTran("settingsOpenSettings");
+            borderSpan.appendChild(openBtn);
+            labelEl.appendChild(borderSpan);
+            if (beforeElement) {
+                beforeElement.parentNode.insertBefore(labelEl, beforeElement);
+            }
         }
 
         if (document.getElementById(exName)) {
@@ -123,8 +145,8 @@ async function loadChanges2() {
                     // Run HTML
                     var newElement = new DOMParser().parseFromString(webpage, "text/html");
                     document.extensionName = exName;
-                    document.head.innerHTML = newElement.head.innerHTML;
-                    document.body.innerHTML = newElement.body.innerHTML;
+                    document.head.replaceChildren(...Array.from(newElement.head.childNodes).map(n => document.importNode(n, true)));
+                    document.body.replaceChildren(...Array.from(newElement.body.childNodes).map(n => document.importNode(n, true)));
                     await localizeAll();
 
                     // Execute Runners
@@ -154,8 +176,8 @@ async function loadChanges2() {
                             var changes_are_made = false;
                             await loopThroughArrayAsync(changes_made, (_, v) => { if (v == true) { changes_are_made = true; } });
                             if ((changes_are_made == true && confirm(getTran("settingsGoBackConfirmation"))) || changes_are_made == false) {
-                                document.body.innerHTML = innerBody;
-                                document.head.innerHTML = innerHead;
+                                document.body.replaceChildren(...Array.from(innerBody.childNodes).map(n => document.importNode(n, true)));
+                                document.head.replaceChildren(...Array.from(innerHead.childNodes).map(n => document.importNode(n, true)));
                                 await localizeAll();
                                 setTimeout(() => { loadChanges2(); }, 200);
                             }
@@ -200,7 +222,7 @@ async function loadChanges2() {
             if (chrome.runtime.id == system_settings["uploadedFirefoxExtensionID"]) {
                 /* User is using the Firefox Add-on Store */
                 document.getElementById("extensionLink").href = `https://addons.mozilla.org/en-US/firefox/addon/${chrome.runtime.id}`;
-            } else if (system_settings["uploadedChromeExtensionID"]) {
+            } else if (system_settings["uploadedFirefoxExtensionID"]) {
                 /* User used an extracted zip file of the extension instead of using the Firefox Add-on Store */
                 document.getElementById("extensionLink").href = `https://addons.mozilla.org/en-US/firefox/addon/${system_settings["uploadedFirefoxExtensionID"]}`;
                 document.getElementById("extens_vers").innerText = `${document.getElementById("extens_vers").innerText} | ${getTran("settingsUnpacked")}`;
@@ -229,8 +251,12 @@ async function loadChanges2() {
                             console.log("This user is currently at the latest version!");
                         } else if (compared == -1) {
                             /* User has an update available */
-                            document.getElementById("extens_vers").innerHTML = `${document.getElementById("extens_vers").innerHTML} | <button id="openChromeExtensionSettings">${getTran("settingsUpdateAvailable")} v${j[system_settings["name"]]}!</button>`;
-                            document.getElementById("openChromeExtensionSettings").addEventListener("click", () => {
+                            var extensVersEl = document.getElementById("extens_vers");
+                            extensVersEl.appendChild(document.createTextNode(" | "));
+                            var updateBtn = document.createElement("button");
+                            updateBtn.id = "openChromeExtensionSettings";
+                            updateBtn.textContent = `${getTran("settingsUpdateAvailable")} v${j[system_settings["name"]]}!`;
+                            updateBtn.addEventListener("click", () => {
                                 if (system_settings["browserMode"] == "chrome") {
                                     if (system_settings["chromeWebstoreLinkEnabled"] == true && !(chrome.runtime.id == system_settings["uploadedChromeExtensionID"])) {
                                         chrome.tabs.create({ url: `https://chromewebstore.google.com/detail/extension/${system_settings["uploadedChromeExtensionID"]}` });
@@ -245,6 +271,7 @@ async function loadChanges2() {
                                     }
                                 }
                             });
+                            extensVersEl.appendChild(updateBtn);
                             console.log(`New version found! v${man_json["version"]} > v${j[system_settings["name"]]}`);
                         } else {
                             /* User is running beta version of the extension */
@@ -258,8 +285,12 @@ async function loadChanges2() {
                             console.log("This user is currently at the latest version!");
                         } else if (compared == -1) {
                             /* User has an update available */
-                            document.getElementById("extens_vers").innerHTML = `${document.getElementById("extens_vers").innerHTML} | <button id="openChromeExtensionSettings">${getTran("settingsUpdateAvailable")} v${j["version"]}!</button>`;
-                            document.getElementById("openChromeExtensionSettings").addEventListener("click", () => {
+                            var extensVersEl = document.getElementById("extens_vers");
+                            extensVersEl.appendChild(document.createTextNode(" | "));
+                            var updateBtn = document.createElement("button");
+                            updateBtn.id = "openChromeExtensionSettings";
+                            updateBtn.textContent = `${getTran("settingsUpdateAvailable")} v${j["version"]}!`;
+                            updateBtn.addEventListener("click", () => {
                                 if (system_settings["browserMode"] == "chrome") {
                                     if (system_settings["chromeWebstoreLinkEnabled"] == true && !(chrome.runtime.id == system_settings["uploadedChromeExtensionID"])) {
                                         chrome.tabs.create({ url: `https://chromewebstore.google.com/detail/extension/${system_settings["uploadedChromeExtensionID"]}` });
@@ -274,6 +305,7 @@ async function loadChanges2() {
                                     }
                                 }
                             });
+                            extensVersEl.appendChild(updateBtn);
                             console.log(`New version found! v${man_json["version"]} > v${j["version"]}`);
                         } else {
                             /* User is running beta version of the extension */
@@ -288,7 +320,7 @@ async function loadChanges2() {
 }
 
 window.onload = function () {
-    innerBody = document.body.innerHTML;
-    innerHead = document.head.innerHTML;
+    innerBody = document.body.cloneNode(true);
+    innerHead = document.head.cloneNode(true);
     loadChanges2();
 };

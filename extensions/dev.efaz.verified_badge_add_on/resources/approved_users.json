@@ -135,7 +135,7 @@
                     "displayName": "Blaze"
                 },
                 "shout": null,
-                "memberCount": 69,
+                "memberCount": 66,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -176,8 +176,8 @@
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010561,
-        "scan_duration": 0.47
+        "scan_timestamp": 1797183034,
+        "scan_duration": 0.63
     },
     "1072749554": {
         "name": "viswa99",
@@ -196,7 +196,7 @@
                     "displayName": "vis"
                 },
                 "shout": null,
-                "memberCount": 4,
+                "memberCount": 3,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": false,
                 "hasVerifiedBadge": false,
@@ -213,15 +213,15 @@
                     "displayName": "vis"
                 },
                 "shout": null,
-                "memberCount": 10,
+                "memberCount": 9,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": false,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010561,
-        "scan_duration": 0.4
+        "scan_timestamp": 1797183035,
+        "scan_duration": 0.41
     },
     "1078332491": {
         "name": "Efaazz",
@@ -240,7 +240,7 @@
                     "displayName": "Efaz"
                 },
                 "shout": null,
-                "memberCount": 148,
+                "memberCount": 154,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -291,7 +291,7 @@
                     "displayName": "Efaz"
                 },
                 "shout": null,
-                "memberCount": 450,
+                "memberCount": 489,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -308,7 +308,7 @@
                     "displayName": "Efaz"
                 },
                 "shout": null,
-                "memberCount": 430,
+                "memberCount": 463,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -342,15 +342,15 @@
                     "displayName": "Efaz"
                 },
                 "shout": null,
-                "memberCount": 7614,
+                "memberCount": 8029,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010561,
-        "scan_duration": 0.33
+        "scan_timestamp": 1797183035,
+        "scan_duration": 0.43
     },
     "109176680": {
         "name": "juliaoverflow",
@@ -437,7 +437,7 @@
                     "displayName": "julia"
                 },
                 "shout": null,
-                "memberCount": 42,
+                "memberCount": 41,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -454,7 +454,7 @@
                     "displayName": "julia"
                 },
                 "shout": null,
-                "memberCount": 103,
+                "memberCount": 100,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -522,15 +522,15 @@
                     "displayName": "julia"
                 },
                 "shout": null,
-                "memberCount": 129,
+                "memberCount": 128,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010562,
-        "scan_duration": 0.31
+        "scan_timestamp": 1797183036,
+        "scan_duration": 0.36
     },
     "11004817": {
         "name": "EfazDev_2010Account",
@@ -538,8 +538,8 @@
         "displayName": "EfazDev_2010Account",
         "hexColor": "#ff4b00",
         "approve_groups": [],
-        "scan_timestamp": 1787010562,
-        "scan_duration": 0.29
+        "scan_timestamp": 1797183036,
+        "scan_duration": 0.44
     },
     "111369505": {
         "name": "James_5",
@@ -575,15 +575,15 @@
                     "displayName": "James"
                 },
                 "shout": null,
-                "memberCount": 221474,
+                "memberCount": 220375,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": false,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010562,
-        "scan_duration": 0.36
+        "scan_timestamp": 1797183036,
+        "scan_duration": 0.37
     },
     "1157619438": {
         "name": "SilverPlatinums",
@@ -593,8 +593,8 @@
         "approve_groups": [
             {
                 "id": 6609454,
-                "name": "Platinum people",
-                "description": "Hello, this is the group that is ranked by platinum types. Not only do we create together, but we imagine together. This is the beginning of an era. \n\n\ud83d\uded1Rules\ud83d\uded1\n\u26a0\ufe0fSelf-promotion won\u2019t be tolerated \u26a0\ufe0f\n\n\ud83d\udeabBullying will also not be tolerated.\ud83d\udeab\n\nAnd the last rule, Be a goober!\ud83d\ude01",
+                "name": "The Pyramid Schemers",
+                "description": "Hello, this is the group that is ranked by platinum types. Not only do we create together, but we imagine together. This is the beginning of an era. \n\n\ud83d\uded1Rules\ud83d\uded1\n\u26a0\ufe0fSelf-promotion won\u2019t be tolerated \u26a0\ufe0f\n\n\ud83d\udeabBullying will also not be tolerated.\ud83d\udeab\n\nAnd the last rule, Be a pyramid!\ud83d\ude01",
                 "owner": {
                     "hasVerifiedBadge": false,
                     "userId": 1157619438,
@@ -602,15 +602,15 @@
                     "displayName": "Silver"
                 },
                 "shout": null,
-                "memberCount": 294,
+                "memberCount": 296,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010563,
-        "scan_duration": 0.39
+        "scan_timestamp": 1797183037,
+        "scan_duration": 0.46
     },
     "125775822": {
         "name": "NightFoxx",
@@ -629,15 +629,15 @@
                     "displayName": "NightFoxx"
                 },
                 "shout": null,
-                "memberCount": 209407,
+                "memberCount": 208971,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010563,
-        "scan_duration": 0.33
+        "scan_timestamp": 1797183037,
+        "scan_duration": 0.54
     },
     "1306669766": {
         "name": "purfliction",
@@ -645,6 +645,40 @@
         "displayName": "purcs",
         "hexColor": "#0066ff",
         "approve_groups": [
+            {
+                "id": 68808270,
+                "name": "Blackout Contracts",
+                "description": "Operation Blackout.",
+                "owner": {
+                    "hasVerifiedBadge": false,
+                    "userId": 1306669766,
+                    "username": "purfliction",
+                    "displayName": "purcs"
+                },
+                "shout": null,
+                "memberCount": 1,
+                "isBuildersClubOnly": false,
+                "publicEntryAllowed": false,
+                "hasVerifiedBadge": false,
+                "hasSocialModules": true
+            },
+            {
+                "id": 175341723,
+                "name": "Fresh Ball",
+                "description": "Community for Ragdoll Volleyball",
+                "owner": {
+                    "hasVerifiedBadge": false,
+                    "userId": 1306669766,
+                    "username": "purfliction",
+                    "displayName": "purcs"
+                },
+                "shout": null,
+                "memberCount": 220,
+                "isBuildersClubOnly": false,
+                "publicEntryAllowed": true,
+                "hasVerifiedBadge": false,
+                "hasSocialModules": true
+            },
             {
                 "id": 32797476,
                 "name": "Corps Dev",
@@ -656,7 +690,7 @@
                     "displayName": "purcs"
                 },
                 "shout": null,
-                "memberCount": 4406,
+                "memberCount": 6738,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -673,7 +707,7 @@
                     "displayName": "purcs"
                 },
                 "shout": null,
-                "memberCount": 169,
+                "memberCount": 168,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -690,15 +724,15 @@
                     "displayName": "purcs"
                 },
                 "shout": null,
-                "memberCount": 69220,
+                "memberCount": 68994,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010563,
-        "scan_duration": 0.3
+        "scan_timestamp": 1797183038,
+        "scan_duration": 0.41
     },
     "14903074": {
         "name": "DrDarkMatter",
@@ -707,9 +741,43 @@
         "hexColor": "#ff0000",
         "approve_groups": [
             {
-                "id": 968900010,
-                "name": "Punchy Games",
-                "description": "Knockout Games",
+                "id": 935787524,
+                "name": "+1 Evo Games",
+                "description": "+1 Games",
+                "owner": {
+                    "hasVerifiedBadge": true,
+                    "userId": 14903074,
+                    "username": "DrDarkMatter",
+                    "displayName": "Nahid"
+                },
+                "shout": null,
+                "memberCount": 4,
+                "isBuildersClubOnly": false,
+                "publicEntryAllowed": true,
+                "hasVerifiedBadge": false,
+                "hasSocialModules": true
+            },
+            {
+                "id": 308559595,
+                "name": "An Eggy Game",
+                "description": "An Eggy Game",
+                "owner": {
+                    "hasVerifiedBadge": true,
+                    "userId": 14903074,
+                    "username": "DrDarkMatter",
+                    "displayName": "Nahid"
+                },
+                "shout": null,
+                "memberCount": 16,
+                "isBuildersClubOnly": false,
+                "publicEntryAllowed": true,
+                "hasVerifiedBadge": false,
+                "hasSocialModules": true
+            },
+            {
+                "id": 244614977,
+                "name": "A Basketball Game",
+                "description": "Illegal Basketball",
                 "owner": {
                     "hasVerifiedBadge": true,
                     "userId": 14903074,
@@ -724,9 +792,9 @@
                 "hasSocialModules": true
             },
             {
-                "id": 622502125,
-                "name": "A Zomby Game",
-                "description": "A Zomby Game",
+                "id": 971610544,
+                "name": "Stinky Fishing",
+                "description": "A game about Stinky Fishing!",
                 "owner": {
                     "hasVerifiedBadge": true,
                     "userId": 14903074,
@@ -734,10 +802,44 @@
                     "displayName": "Nahid"
                 },
                 "shout": null,
-                "memberCount": 10,
+                "memberCount": 3,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
+                "hasSocialModules": true
+            },
+            {
+                "id": 968900010,
+                "name": "Punchy Games",
+                "description": "Knockout Games",
+                "owner": {
+                    "hasVerifiedBadge": true,
+                    "userId": 14903074,
+                    "username": "DrDarkMatter",
+                    "displayName": "Nahid"
+                },
+                "shout": null,
+                "memberCount": 7,
+                "isBuildersClubOnly": false,
+                "publicEntryAllowed": true,
+                "hasVerifiedBadge": false,
+                "hasSocialModules": true
+            },
+            {
+                "id": 622502125,
+                "name": "A Fishy Game",
+                "description": "\ud83c\udfa3 \ud83c\udfa3\ud83c\udfa3\ud83c\udfa3",
+                "owner": {
+                    "hasVerifiedBadge": true,
+                    "userId": 14903074,
+                    "username": "DrDarkMatter",
+                    "displayName": "Nahid"
+                },
+                "shout": null,
+                "memberCount": 190489,
+                "isBuildersClubOnly": false,
+                "publicEntryAllowed": true,
+                "hasVerifiedBadge": true,
                 "hasSocialModules": true
             },
             {
@@ -751,7 +853,7 @@
                     "displayName": "Nahid"
                 },
                 "shout": null,
-                "memberCount": 131354,
+                "memberCount": 133158,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -785,7 +887,7 @@
                     "displayName": "Nahid"
                 },
                 "shout": null,
-                "memberCount": 2,
+                "memberCount": 3,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -802,7 +904,7 @@
                     "displayName": "Nahid"
                 },
                 "shout": null,
-                "memberCount": 29,
+                "memberCount": 31,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -819,7 +921,7 @@
                     "displayName": "Nahid"
                 },
                 "shout": null,
-                "memberCount": 31328,
+                "memberCount": 36845,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -836,7 +938,7 @@
                     "displayName": "Nahid"
                 },
                 "shout": null,
-                "memberCount": 18150,
+                "memberCount": 17969,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -870,7 +972,7 @@
                     "displayName": "Nahid"
                 },
                 "shout": null,
-                "memberCount": 20,
+                "memberCount": 21,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -938,7 +1040,7 @@
                     "displayName": "Nahid"
                 },
                 "shout": null,
-                "memberCount": 443,
+                "memberCount": 437,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1006,7 +1108,7 @@
                     "displayName": "Nahid"
                 },
                 "shout": null,
-                "memberCount": 68,
+                "memberCount": 67,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1023,7 +1125,7 @@
                     "displayName": "Nahid"
                 },
                 "shout": null,
-                "memberCount": 187,
+                "memberCount": 188,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1040,7 +1142,7 @@
                     "displayName": "Nahid"
                 },
                 "shout": null,
-                "memberCount": 2849,
+                "memberCount": 2841,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1057,7 +1159,7 @@
                     "displayName": "Nahid"
                 },
                 "shout": null,
-                "memberCount": 3152,
+                "memberCount": 3161,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1074,7 +1176,7 @@
                     "displayName": "Nahid"
                 },
                 "shout": null,
-                "memberCount": 1178,
+                "memberCount": 1174,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1091,7 +1193,7 @@
                     "displayName": "Nahid"
                 },
                 "shout": null,
-                "memberCount": 347927,
+                "memberCount": 348141,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": true,
@@ -1108,7 +1210,7 @@
                     "displayName": "Nahid"
                 },
                 "shout": null,
-                "memberCount": 51733,
+                "memberCount": 51744,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1125,15 +1227,15 @@
                     "displayName": "Nahid"
                 },
                 "shout": null,
-                "memberCount": 40810,
+                "memberCount": 40763,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010564,
-        "scan_duration": 0.38
+        "scan_timestamp": 1797183038,
+        "scan_duration": 0.48
     },
     "151848836": {
         "name": "haz3mn",
@@ -1169,7 +1271,7 @@
                     "displayName": "hazem"
                 },
                 "shout": null,
-                "memberCount": 618637,
+                "memberCount": 615297,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1203,7 +1305,7 @@
                     "displayName": "hazem"
                 },
                 "shout": null,
-                "memberCount": 220001,
+                "memberCount": 219314,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1220,15 +1322,15 @@
                     "displayName": "hazem"
                 },
                 "shout": null,
-                "memberCount": 17569902,
+                "memberCount": 18674325,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": true,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010564,
-        "scan_duration": 0.35
+        "scan_timestamp": 1797183039,
+        "scan_duration": 0.4
     },
     "1538705535": {
         "name": "RobloxianBankGroup",
@@ -1254,8 +1356,8 @@
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010564,
-        "scan_duration": 0.3
+        "scan_timestamp": 1797183039,
+        "scan_duration": 0.48
     },
     "1621474556": {
         "name": "p1xeljamjam",
@@ -1291,7 +1393,7 @@
                     "displayName": "JamJam"
                 },
                 "shout": null,
-                "memberCount": 164,
+                "memberCount": 166,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1308,7 +1410,7 @@
                     "displayName": "JamJam"
                 },
                 "shout": null,
-                "memberCount": 2552,
+                "memberCount": 3007,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1325,15 +1427,15 @@
                     "displayName": "JamJam"
                 },
                 "shout": null,
-                "memberCount": 6840,
+                "memberCount": 6782,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010565,
-        "scan_duration": 0.38
+        "scan_timestamp": 1797183040,
+        "scan_duration": 0.48
     },
     "1658363733": {
         "name": "OfficialMJPlayzGames",
@@ -1352,7 +1454,7 @@
                     "displayName": "OfficialMJPlayzGames"
                 },
                 "shout": null,
-                "memberCount": 196,
+                "memberCount": 197,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1376,8 +1478,8 @@
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010565,
-        "scan_duration": 0.34
+        "scan_timestamp": 1797183040,
+        "scan_duration": 0.36
     },
     "1773305624": {
         "name": "HeydanDev",
@@ -1413,7 +1515,7 @@
                     "displayName": "Heydan"
                 },
                 "shout": null,
-                "memberCount": 447,
+                "memberCount": 460,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1430,7 +1532,7 @@
                     "displayName": "Heydan"
                 },
                 "shout": null,
-                "memberCount": 14,
+                "memberCount": 12,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1447,15 +1549,15 @@
                     "displayName": "Heydan"
                 },
                 "shout": null,
-                "memberCount": 2331,
+                "memberCount": 2334,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010565,
-        "scan_duration": 0.31
+        "scan_timestamp": 1797183040,
+        "scan_duration": 0.4
     },
     "1816195844": {
         "name": "kamdyn121234",
@@ -1491,15 +1593,15 @@
                     "displayName": "Kam"
                 },
                 "shout": null,
-                "memberCount": 108,
+                "memberCount": 105,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010566,
-        "scan_duration": 0.37
+        "scan_timestamp": 1797183041,
+        "scan_duration": 0.43
     },
     "197715955": {
         "name": "5DiamondzZzZ",
@@ -1518,7 +1620,7 @@
                     "displayName": "5DiamondzZ"
                 },
                 "shout": null,
-                "memberCount": 8,
+                "memberCount": 11,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1603,7 +1705,7 @@
                     "displayName": "5DiamondzZ"
                 },
                 "shout": null,
-                "memberCount": 58,
+                "memberCount": 57,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1654,7 +1756,7 @@
                     "displayName": "5DiamondzZ"
                 },
                 "shout": null,
-                "memberCount": 465,
+                "memberCount": 462,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1671,7 +1773,7 @@
                     "displayName": "5DiamondzZ"
                 },
                 "shout": null,
-                "memberCount": 181,
+                "memberCount": 178,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1739,7 +1841,7 @@
                     "displayName": "5DiamondzZ"
                 },
                 "shout": null,
-                "memberCount": 16,
+                "memberCount": 15,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1756,7 +1858,7 @@
                     "displayName": "5DiamondzZ"
                 },
                 "shout": null,
-                "memberCount": 33,
+                "memberCount": 32,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1773,7 +1875,7 @@
                     "displayName": "5DiamondzZ"
                 },
                 "shout": null,
-                "memberCount": 176,
+                "memberCount": 171,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1807,7 +1909,7 @@
                     "displayName": "5DiamondzZ"
                 },
                 "shout": null,
-                "memberCount": 34,
+                "memberCount": 33,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1824,7 +1926,7 @@
                     "displayName": "5DiamondzZ"
                 },
                 "shout": null,
-                "memberCount": 348,
+                "memberCount": 346,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1841,7 +1943,7 @@
                     "displayName": "5DiamondzZ"
                 },
                 "shout": null,
-                "memberCount": 681,
+                "memberCount": 674,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1858,7 +1960,7 @@
                     "displayName": "5DiamondzZ"
                 },
                 "shout": null,
-                "memberCount": 21787,
+                "memberCount": 21739,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1892,7 +1994,7 @@
                     "displayName": "5DiamondzZ"
                 },
                 "shout": null,
-                "memberCount": 7723,
+                "memberCount": 7643,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1909,7 +2011,7 @@
                     "displayName": "5DiamondzZ"
                 },
                 "shout": null,
-                "memberCount": 748,
+                "memberCount": 753,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1926,15 +2028,15 @@
                     "displayName": "5DiamondzZ"
                 },
                 "shout": null,
-                "memberCount": 2596,
+                "memberCount": 2564,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010566,
-        "scan_duration": 0.41
+        "scan_timestamp": 1797183041,
+        "scan_duration": 0.46
     },
     "2235185146": {
         "name": "TotoyGam1ng",
@@ -1953,7 +2055,7 @@
                     "displayName": "Totoy"
                 },
                 "shout": null,
-                "memberCount": 3,
+                "memberCount": 11,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -1987,7 +2089,7 @@
                     "displayName": "Totoy"
                 },
                 "shout": null,
-                "memberCount": 26,
+                "memberCount": 27,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -2038,15 +2140,15 @@
                     "displayName": "Totoy"
                 },
                 "shout": null,
-                "memberCount": 9073,
+                "memberCount": 9051,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010566,
-        "scan_duration": 0.32
+        "scan_timestamp": 1797183042,
+        "scan_duration": 0.37
     },
     "2265072978": {
         "name": "ftCalm",
@@ -2054,6 +2156,40 @@
         "displayName": "Calm",
         "hexColor": "#0066ff",
         "approve_groups": [
+            {
+                "id": 418579840,
+                "name": "and Mine Ores",
+                "description": "DIAMONDS DIAMONDS DIAMONDS DIAMONDS",
+                "owner": {
+                    "hasVerifiedBadge": false,
+                    "userId": 2265072978,
+                    "username": "ftCalm",
+                    "displayName": "Calm"
+                },
+                "shout": null,
+                "memberCount": 2,
+                "isBuildersClubOnly": false,
+                "publicEntryAllowed": true,
+                "hasVerifiedBadge": false,
+                "hasSocialModules": true
+            },
+            {
+                "id": 1062427573,
+                "name": "Jail Free",
+                "description": "",
+                "owner": {
+                    "hasVerifiedBadge": false,
+                    "userId": 2265072978,
+                    "username": "ftCalm",
+                    "displayName": "Calm"
+                },
+                "shout": null,
+                "memberCount": 900,
+                "isBuildersClubOnly": false,
+                "publicEntryAllowed": true,
+                "hasVerifiedBadge": false,
+                "hasSocialModules": true
+            },
             {
                 "id": 35254398,
                 "name": "40% Milk!",
@@ -2099,7 +2235,7 @@
                     "displayName": "Calm"
                 },
                 "shout": null,
-                "memberCount": 8,
+                "memberCount": 126,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -2123,8 +2259,8 @@
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010567,
-        "scan_duration": 0.32
+        "scan_timestamp": 1797183042,
+        "scan_duration": 0.35
     },
     "23952489": {
         "name": "Alexrocks911",
@@ -2143,7 +2279,7 @@
                     "displayName": "Alexrocks911"
                 },
                 "shout": null,
-                "memberCount": 336,
+                "memberCount": 358,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -2177,7 +2313,7 @@
                     "displayName": "Alexrocks911"
                 },
                 "shout": null,
-                "memberCount": 8419,
+                "memberCount": 8406,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -2235,8 +2371,8 @@
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010567,
-        "scan_duration": 0.29
+        "scan_timestamp": 1797183042,
+        "scan_duration": 0.39
     },
     "253887243": {
         "name": "Reditionist",
@@ -2255,7 +2391,7 @@
                     "displayName": "Red"
                 },
                 "shout": null,
-                "memberCount": 22,
+                "memberCount": 23,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -2263,8 +2399,8 @@
             },
             {
                 "id": 35261553,
-                "name": "24/7 MEOWS",
-                "description": "soon !?",
+                "name": "HM Backgrounds",
+                "description": "HUMAN MADE BACKGROUNDS \ud83e\uddd1\u200d\ud83c\udfa8 \u2728 | ANY REUPLOADED ARTWORK WILL RESULT IN A DMCA.\n\nCurrent artists: \nReditionist\nF1ndJulian",
                 "owner": {
                     "hasVerifiedBadge": false,
                     "userId": 253887243,
@@ -2272,9 +2408,9 @@
                     "displayName": "Red"
                 },
                 "shout": null,
-                "memberCount": 1,
+                "memberCount": 11,
                 "isBuildersClubOnly": false,
-                "publicEntryAllowed": false,
+                "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             },
@@ -2289,7 +2425,7 @@
                     "displayName": "Red"
                 },
                 "shout": null,
-                "memberCount": 576,
+                "memberCount": 573,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -2298,7 +2434,7 @@
             {
                 "id": 33026742,
                 "name": "REDITIONIST",
-                "description": "\u1f63 WELCOME\n\u2605 CATALOG: https://www.roblox.com/catalog?taxonomy=b5rkQhGSfwhfTK177y6ERa&CreatorName=reditionist&CreatorType=Group&salesTypeFilter=1\n\u2726\u2727\u2726\u254eHERE SINCE 2023\n\nSTOLEN MODELS WILL RESULT IN A DMCA.",
+                "description": "\u1f63 WELCOME\n\u2605 CATALOG: https://www.roblox.com/catalog?taxonomy=b5rkQhGSfwhfTK177y6ERa&CreatorName=reditionist&CreatorType=Group&salesTypeFilter=1\n\u2726\u2727\u2726\u254eHERE SINCE 2023\n\nSTOLEN MODELS AND WORK WILL RESULT IN A DMCA.",
                 "owner": {
                     "hasVerifiedBadge": false,
                     "userId": 253887243,
@@ -2306,15 +2442,15 @@
                     "displayName": "Red"
                 },
                 "shout": null,
-                "memberCount": 7631,
+                "memberCount": 7635,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010567,
-        "scan_duration": 0.39
+        "scan_timestamp": 1797183043,
+        "scan_duration": 0.44
     },
     "2541443308": {
         "name": "UhhhhHalo",
@@ -2322,6 +2458,57 @@
         "displayName": "UhhHalo",
         "hexColor": "#ea00ff",
         "approve_groups": [
+            {
+                "id": 209293859,
+                "name": "Moonpaw Studios",
+                "description": "\ud83c\udf19 Welcome to Moonpaw Studios! \ud83d\udc3e\n\n\ud83d\udd2e Our Game: Moonpaw Mysteries\nFind the hidden murderer before it's too late! Follow glowing pawprint clues as the Detective, protect the innocent as the Sheriff, or sneak through the shadows as the Murderer. Every round brings a new moon phase that changes the game!\n\n\ud83c\udf44 Collect knives, guns, pets and effects\n\ud83c\udf15 Play under Full, New and Blue Moons\n\ud83d\udc7b Float as a ghost and collect spirit orbs\n\ud83c\udfe1 Level up and climb the moon ranks\n\n\ud83d\udc9c Join the group to:\n\u2022 Get updates and sneak peeks\n\u2022 Be part of our community\n\u2022 Help shape future updates with your ideas\n\nBe kind, be respectful, and have fun! \ud83d\udc3e\nThank you for playing and supporting Moonpaw Studios \ud83c\udf19",
+                "owner": {
+                    "hasVerifiedBadge": false,
+                    "userId": 2541443308,
+                    "username": "UhhhhHalo",
+                    "displayName": "UhhHalo"
+                },
+                "shout": null,
+                "memberCount": 5,
+                "isBuildersClubOnly": false,
+                "publicEntryAllowed": true,
+                "hasVerifiedBadge": false,
+                "hasSocialModules": true
+            },
+            {
+                "id": 796656948,
+                "name": "Big Bird Creations",
+                "description": "\u2b50 Welcome to Big Bird Creations \u2b50\n\nYou'll find tons of unique UGCs released here frequently! Check out the shop for your accessory needs!",
+                "owner": {
+                    "hasVerifiedBadge": false,
+                    "userId": 2541443308,
+                    "username": "UhhhhHalo",
+                    "displayName": "UhhHalo"
+                },
+                "shout": null,
+                "memberCount": 2254,
+                "isBuildersClubOnly": false,
+                "publicEntryAllowed": true,
+                "hasVerifiedBadge": false,
+                "hasSocialModules": true
+            },
+            {
+                "id": 34782158,
+                "name": "Slap's Clothing",
+                "description": "Welcome to Slaps Clothing Store, the ultimate destination for stylish and unique Roblox clothing! Whether you\u2019re looking for trendy outfits, casual wear, or something that stands out, we\u2019ve got you covered. Join our group and stay ahead of the fashion curve with exclusive designs and updates. Let\u2019s make Roblox more stylish, one outfit at a time!",
+                "owner": {
+                    "hasVerifiedBadge": false,
+                    "userId": 2541443308,
+                    "username": "UhhhhHalo",
+                    "displayName": "UhhHalo"
+                },
+                "shout": null,
+                "memberCount": 1465,
+                "isBuildersClubOnly": false,
+                "publicEntryAllowed": true,
+                "hasVerifiedBadge": false,
+                "hasSocialModules": true
+            },
             {
                 "id": 32527437,
                 "name": "ARC UGC",
@@ -2333,7 +2520,7 @@
                     "displayName": "UhhHalo"
                 },
                 "shout": null,
-                "memberCount": 4050,
+                "memberCount": 3990,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -2350,7 +2537,7 @@
                     "displayName": "UhhHalo"
                 },
                 "shout": null,
-                "memberCount": 17379,
+                "memberCount": 17244,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -2367,7 +2554,7 @@
                     "displayName": "UhhHalo"
                 },
                 "shout": null,
-                "memberCount": 96343,
+                "memberCount": 100686,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -2384,7 +2571,7 @@
                     "displayName": "UhhHalo"
                 },
                 "shout": null,
-                "memberCount": 257,
+                "memberCount": 261,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -2401,15 +2588,15 @@
                     "displayName": "UhhHalo"
                 },
                 "shout": null,
-                "memberCount": 43,
+                "memberCount": 46,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010568,
-        "scan_duration": 0.4
+        "scan_timestamp": 1797183043,
+        "scan_duration": 0.41
     },
     "2545942398": {
         "name": "bexxaai",
@@ -2417,6 +2604,23 @@
         "displayName": "bexxaai",
         "hexColor": "#ff4714",
         "approve_groups": [
+            {
+                "id": 723365227,
+                "name": "super obby builders!",
+                "description": "super",
+                "owner": {
+                    "hasVerifiedBadge": false,
+                    "userId": 2545942398,
+                    "username": "bexxaai",
+                    "displayName": "bexxaai"
+                },
+                "shout": null,
+                "memberCount": 2,
+                "isBuildersClubOnly": false,
+                "publicEntryAllowed": true,
+                "hasVerifiedBadge": false,
+                "hasSocialModules": true
+            },
             {
                 "id": 496904545,
                 "name": "Global Football Owners",
@@ -2496,7 +2700,7 @@
                     "displayName": "bexxaai"
                 },
                 "shout": null,
-                "memberCount": 42,
+                "memberCount": 41,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": false,
                 "hasVerifiedBadge": false,
@@ -2632,7 +2836,7 @@
                     "displayName": "bexxaai"
                 },
                 "shout": null,
-                "memberCount": 40,
+                "memberCount": 42,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -2666,7 +2870,7 @@
                     "displayName": "bexxaai"
                 },
                 "shout": null,
-                "memberCount": 120,
+                "memberCount": 119,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": false,
                 "hasVerifiedBadge": false,
@@ -2717,7 +2921,7 @@
                     "displayName": "bexxaai"
                 },
                 "shout": null,
-                "memberCount": 125,
+                "memberCount": 124,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -2734,7 +2938,7 @@
                     "displayName": "bexxaai"
                 },
                 "shout": null,
-                "memberCount": 2951,
+                "memberCount": 2924,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -2751,15 +2955,15 @@
                     "displayName": "bexxaai"
                 },
                 "shout": null,
-                "memberCount": 24,
+                "memberCount": 23,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010568,
-        "scan_duration": 0.38
+        "scan_timestamp": 1797183044,
+        "scan_duration": 0.43
     },
     "2672900117": {
         "name": "WaffleTrades",
@@ -2778,7 +2982,7 @@
                     "displayName": "WaffleTrades"
                 },
                 "shout": null,
-                "memberCount": 432,
+                "memberCount": 439,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -2795,7 +2999,7 @@
                     "displayName": "WaffleTrades"
                 },
                 "shout": null,
-                "memberCount": 410,
+                "memberCount": 394,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": false,
                 "hasVerifiedBadge": false,
@@ -2812,7 +3016,7 @@
                     "displayName": "WaffleTrades"
                 },
                 "shout": null,
-                "memberCount": 731,
+                "memberCount": 425,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -2829,7 +3033,7 @@
                     "displayName": "WaffleTrades"
                 },
                 "shout": null,
-                "memberCount": 532,
+                "memberCount": 516,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": false,
                 "hasVerifiedBadge": false,
@@ -2846,7 +3050,7 @@
                     "displayName": "WaffleTrades"
                 },
                 "shout": null,
-                "memberCount": 182,
+                "memberCount": 179,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": false,
                 "hasVerifiedBadge": false,
@@ -2863,7 +3067,7 @@
                     "displayName": "WaffleTrades"
                 },
                 "shout": null,
-                "memberCount": 4157,
+                "memberCount": 4491,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -2880,15 +3084,15 @@
                     "displayName": "WaffleTrades"
                 },
                 "shout": null,
-                "memberCount": 550915,
+                "memberCount": 811317,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010569,
-        "scan_duration": 0.37
+        "scan_timestamp": 1797183044,
+        "scan_duration": 0.45
     },
     "2989946364": {
         "name": "EfazDev_Alt1",
@@ -2896,8 +3100,8 @@
         "displayName": "EfazDev_Alt1",
         "hexColor": "#ff4b00",
         "approve_groups": [],
-        "scan_timestamp": 1787010569,
-        "scan_duration": 0.32
+        "scan_timestamp": 1797183044,
+        "scan_duration": 0.33
     },
     "2989963660": {
         "name": "EfazDev_Alt2",
@@ -2905,15 +3109,32 @@
         "displayName": "EfazDev_Alt2",
         "hexColor": "#ff4b00",
         "approve_groups": [],
-        "scan_timestamp": 1787010569,
+        "scan_timestamp": 1797183045,
         "scan_duration": 0.35
     },
     "3045913364": {
-        "name": "femboylvr72",
+        "name": "vnnityyl",
         "id": 3045913364,
         "displayName": "vinny",
         "hexColor": "#0066ff",
         "approve_groups": [
+            {
+                "id": 215593463,
+                "name": "\u207a\u208a starfall",
+                "description": "v development",
+                "owner": {
+                    "hasVerifiedBadge": false,
+                    "userId": 3045913364,
+                    "username": "vnnityyl",
+                    "displayName": "vinny"
+                },
+                "shout": null,
+                "memberCount": 1,
+                "isBuildersClubOnly": false,
+                "publicEntryAllowed": false,
+                "hasVerifiedBadge": false,
+                "hasSocialModules": true
+            },
             {
                 "id": 562203824,
                 "name": "Find k when 2k is 128",
@@ -2921,7 +3142,7 @@
                 "owner": {
                     "hasVerifiedBadge": false,
                     "userId": 3045913364,
-                    "username": "femboylvr72",
+                    "username": "vnnityyl",
                     "displayName": "vinny"
                 },
                 "shout": null,
@@ -2938,7 +3159,7 @@
                 "owner": {
                     "hasVerifiedBadge": false,
                     "userId": 3045913364,
-                    "username": "femboylvr72",
+                    "username": "vnnityyl",
                     "displayName": "vinny"
                 },
                 "shout": null,
@@ -2955,7 +3176,7 @@
                 "owner": {
                     "hasVerifiedBadge": false,
                     "userId": 3045913364,
-                    "username": "femboylvr72",
+                    "username": "vnnityyl",
                     "displayName": "vinny"
                 },
                 "shout": null,
@@ -2972,7 +3193,7 @@
                 "owner": {
                     "hasVerifiedBadge": false,
                     "userId": 3045913364,
-                    "username": "femboylvr72",
+                    "username": "vnnityyl",
                     "displayName": "vinny"
                 },
                 "shout": null,
@@ -2989,7 +3210,7 @@
                 "owner": {
                     "hasVerifiedBadge": false,
                     "userId": 3045913364,
-                    "username": "femboylvr72",
+                    "username": "vnnityyl",
                     "displayName": "vinny"
                 },
                 "shout": null,
@@ -3006,11 +3227,11 @@
                 "owner": {
                     "hasVerifiedBadge": false,
                     "userId": 3045913364,
-                    "username": "femboylvr72",
+                    "username": "vnnityyl",
                     "displayName": "vinny"
                 },
                 "shout": null,
-                "memberCount": 51,
+                "memberCount": 50,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -3023,19 +3244,19 @@
                 "owner": {
                     "hasVerifiedBadge": false,
                     "userId": 3045913364,
-                    "username": "femboylvr72",
+                    "username": "vnnityyl",
                     "displayName": "vinny"
                 },
                 "shout": null,
-                "memberCount": 81,
+                "memberCount": 79,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010570,
-        "scan_duration": 0.39
+        "scan_timestamp": 1797183045,
+        "scan_duration": 0.41
     },
     "3072234": {
         "name": "neil99",
@@ -3043,15 +3264,32 @@
         "displayName": "neil99",
         "hexColor": "#0066ff",
         "approve_groups": [],
-        "scan_timestamp": 1787010570,
-        "scan_duration": 0.31
+        "scan_timestamp": 1797183046,
+        "scan_duration": 0.33
     },
     "312115318": {
-        "name": "ltsCheeks",
+        "name": "iCh33ks",
         "id": 312115318,
         "displayName": "Cheeks",
         "hexColor": "#0066ff",
         "approve_groups": [
+            {
+                "id": 34964821,
+                "name": "Team Zombie's - Trick or Treat",
+                "description": "Trick Or Treat First Edition 2024!",
+                "owner": {
+                    "hasVerifiedBadge": false,
+                    "userId": 312115318,
+                    "username": "iCh33ks",
+                    "displayName": "Cheeks"
+                },
+                "shout": null,
+                "memberCount": 19,
+                "isBuildersClubOnly": false,
+                "publicEntryAllowed": false,
+                "hasVerifiedBadge": false,
+                "hasSocialModules": true
+            },
             {
                 "id": 34690019,
                 "name": "P1G.",
@@ -3059,7 +3297,7 @@
                 "owner": {
                     "hasVerifiedBadge": false,
                     "userId": 312115318,
-                    "username": "ltsCheeks",
+                    "username": "iCh33ks",
                     "displayName": "Cheeks"
                 },
                 "shout": null,
@@ -3076,11 +3314,11 @@
                 "owner": {
                     "hasVerifiedBadge": false,
                     "userId": 312115318,
-                    "username": "ltsCheeks",
+                    "username": "iCh33ks",
                     "displayName": "Cheeks"
                 },
                 "shout": null,
-                "memberCount": 659,
+                "memberCount": 700,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -3093,7 +3331,7 @@
                 "owner": {
                     "hasVerifiedBadge": false,
                     "userId": 312115318,
-                    "username": "ltsCheeks",
+                    "username": "iCh33ks",
                     "displayName": "Cheeks"
                 },
                 "shout": null,
@@ -3110,7 +3348,7 @@
                 "owner": {
                     "hasVerifiedBadge": false,
                     "userId": 312115318,
-                    "username": "ltsCheeks",
+                    "username": "iCh33ks",
                     "displayName": "Cheeks"
                 },
                 "shout": null,
@@ -3121,8 +3359,8 @@
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010570,
-        "scan_duration": 0.43
+        "scan_timestamp": 1797183046,
+        "scan_duration": 0.45
     },
     "3277476379": {
         "name": "Always_SadFxrever",
@@ -3141,7 +3379,7 @@
                     "displayName": "YoussefGM"
                 },
                 "shout": null,
-                "memberCount": 77,
+                "memberCount": 75,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -3243,15 +3481,15 @@
                     "displayName": "YoussefGM"
                 },
                 "shout": null,
-                "memberCount": 758,
+                "memberCount": 748,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010571,
-        "scan_duration": 0.39
+        "scan_timestamp": 1797183046,
+        "scan_duration": 0.43
     },
     "3436787475": {
         "name": "EfazDev_Alt3",
@@ -3259,8 +3497,8 @@
         "displayName": "EfazDev_Alt3",
         "hexColor": "#ff4b00",
         "approve_groups": [],
-        "scan_timestamp": 1787010600,
-        "scan_duration": 28.85
+        "scan_timestamp": 1797183061,
+        "scan_duration": 14.37
     },
     "3436797338": {
         "name": "EfazDev_Alt4",
@@ -3268,8 +3506,8 @@
         "displayName": "EfazDev_Alt4",
         "hexColor": "#ff4b00",
         "approve_groups": [],
-        "scan_timestamp": 1787010600,
-        "scan_duration": 0.27
+        "scan_timestamp": 1797183061,
+        "scan_duration": 0.36
     },
     "3436806738": {
         "name": "EfazDev_Alt5",
@@ -3277,8 +3515,8 @@
         "displayName": "EfazDev_Alt5",
         "hexColor": "#ff4b00",
         "approve_groups": [],
-        "scan_timestamp": 1787010600,
-        "scan_duration": 0.25
+        "scan_timestamp": 1797183061,
+        "scan_duration": 0.33
     },
     "3436818376": {
         "name": "EfazDev_Alt6",
@@ -3286,8 +3524,8 @@
         "displayName": "EfazDev_Alt6",
         "hexColor": "#ff4b00",
         "approve_groups": [],
-        "scan_timestamp": 1787010600,
-        "scan_duration": 0.26
+        "scan_timestamp": 1797183062,
+        "scan_duration": 0.35
     },
     "3436830283": {
         "name": "EfazDev_Alt7",
@@ -3295,8 +3533,8 @@
         "displayName": "EfazDev_Alt7",
         "hexColor": "#ff4b00",
         "approve_groups": [],
-        "scan_timestamp": 1787010601,
-        "scan_duration": 0.24
+        "scan_timestamp": 1797183062,
+        "scan_duration": 0.31
     },
     "3436839623": {
         "name": "EfazDev_Alt8",
@@ -3304,8 +3542,8 @@
         "displayName": "EfazDev_Alt8",
         "hexColor": "#ff4b00",
         "approve_groups": [],
-        "scan_timestamp": 1787010601,
-        "scan_duration": 0.26
+        "scan_timestamp": 1797183062,
+        "scan_duration": 0.34
     },
     "3436851638": {
         "name": "EfazDev_Alt9",
@@ -3313,8 +3551,8 @@
         "displayName": "EfazDev_Alt9",
         "hexColor": "#ff4b00",
         "approve_groups": [],
-        "scan_timestamp": 1787010601,
-        "scan_duration": 0.28
+        "scan_timestamp": 1797183063,
+        "scan_duration": 0.32
     },
     "345723507": {
         "name": "gogithyy",
@@ -3333,7 +3571,7 @@
                     "displayName": "Gogithy"
                 },
                 "shout": null,
-                "memberCount": 85,
+                "memberCount": 88,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -3367,7 +3605,7 @@
                     "displayName": "Gogithy"
                 },
                 "shout": null,
-                "memberCount": 1413,
+                "memberCount": 1396,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -3384,7 +3622,7 @@
                     "displayName": "Gogithy"
                 },
                 "shout": null,
-                "memberCount": 718,
+                "memberCount": 757,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -3401,15 +3639,15 @@
                     "displayName": "Gogithy"
                 },
                 "shout": null,
-                "memberCount": 123735,
+                "memberCount": 133660,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": true,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010602,
-        "scan_duration": 0.34
+        "scan_timestamp": 1797183063,
+        "scan_duration": 0.61
     },
     "365320503": {
         "name": "pollywolly5000",
@@ -3435,8 +3673,8 @@
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010602,
-        "scan_duration": 0.42
+        "scan_timestamp": 1797183064,
+        "scan_duration": 0.47
     },
     "3659917987": {
         "name": "RbxGrinder12",
@@ -3557,7 +3795,7 @@
                     "displayName": "Evxn"
                 },
                 "shout": null,
-                "memberCount": 16,
+                "memberCount": 15,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -3642,7 +3880,7 @@
                     "displayName": "Evxn"
                 },
                 "shout": null,
-                "memberCount": 43,
+                "memberCount": 41,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -3836,8 +4074,8 @@
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010602,
-        "scan_duration": 0.46
+        "scan_timestamp": 1797183064,
+        "scan_duration": 0.43
     },
     "369804208": {
         "name": "outflowedd",
@@ -3890,20 +4128,20 @@
                     "displayName": "outflowed"
                 },
                 "shout": null,
-                "memberCount": 43813,
+                "memberCount": 43589,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010603,
-        "scan_duration": 0.44
+        "scan_timestamp": 1797183065,
+        "scan_duration": 0.43
     },
     "387168785": {
         "name": "deegwastaken",
         "id": 387168785,
-        "displayName": "D33G",
+        "displayName": "deegwastaken",
         "hexColor": "#ffbb1c",
         "approve_groups": [
             {
@@ -3914,7 +4152,7 @@
                     "hasVerifiedBadge": false,
                     "userId": 387168785,
                     "username": "deegwastaken",
-                    "displayName": "D33G"
+                    "displayName": "deegwastaken"
                 },
                 "shout": null,
                 "memberCount": 4,
@@ -3931,7 +4169,7 @@
                     "hasVerifiedBadge": false,
                     "userId": 387168785,
                     "username": "deegwastaken",
-                    "displayName": "D33G"
+                    "displayName": "deegwastaken"
                 },
                 "shout": null,
                 "memberCount": 2,
@@ -3948,12 +4186,12 @@
                     "hasVerifiedBadge": false,
                     "userId": 387168785,
                     "username": "deegwastaken",
-                    "displayName": "D33G"
+                    "displayName": "deegwastaken"
                 },
                 "shout": null,
-                "memberCount": 1,
+                "memberCount": 2,
                 "isBuildersClubOnly": false,
-                "publicEntryAllowed": true,
+                "publicEntryAllowed": false,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             },
@@ -3965,7 +4203,7 @@
                     "hasVerifiedBadge": false,
                     "userId": 387168785,
                     "username": "deegwastaken",
-                    "displayName": "D33G"
+                    "displayName": "deegwastaken"
                 },
                 "shout": null,
                 "memberCount": 1,
@@ -3982,10 +4220,10 @@
                     "hasVerifiedBadge": false,
                     "userId": 387168785,
                     "username": "deegwastaken",
-                    "displayName": "D33G"
+                    "displayName": "deegwastaken"
                 },
                 "shout": null,
-                "memberCount": 2,
+                "memberCount": 1,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -3999,10 +4237,10 @@
                     "hasVerifiedBadge": false,
                     "userId": 387168785,
                     "username": "deegwastaken",
-                    "displayName": "D33G"
+                    "displayName": "deegwastaken"
                 },
                 "shout": null,
-                "memberCount": 2,
+                "memberCount": 5,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -4016,7 +4254,7 @@
                     "hasVerifiedBadge": false,
                     "userId": 387168785,
                     "username": "deegwastaken",
-                    "displayName": "D33G"
+                    "displayName": "deegwastaken"
                 },
                 "shout": null,
                 "memberCount": 1,
@@ -4033,7 +4271,7 @@
                     "hasVerifiedBadge": false,
                     "userId": 387168785,
                     "username": "deegwastaken",
-                    "displayName": "D33G"
+                    "displayName": "deegwastaken"
                 },
                 "shout": null,
                 "memberCount": 2,
@@ -4050,7 +4288,7 @@
                     "hasVerifiedBadge": false,
                     "userId": 387168785,
                     "username": "deegwastaken",
-                    "displayName": "D33G"
+                    "displayName": "deegwastaken"
                 },
                 "shout": null,
                 "memberCount": 9,
@@ -4067,7 +4305,7 @@
                     "hasVerifiedBadge": false,
                     "userId": 387168785,
                     "username": "deegwastaken",
-                    "displayName": "D33G"
+                    "displayName": "deegwastaken"
                 },
                 "shout": null,
                 "memberCount": 7,
@@ -4084,7 +4322,7 @@
                     "hasVerifiedBadge": false,
                     "userId": 387168785,
                     "username": "deegwastaken",
-                    "displayName": "D33G"
+                    "displayName": "deegwastaken"
                 },
                 "shout": null,
                 "memberCount": 1,
@@ -4101,7 +4339,7 @@
                     "hasVerifiedBadge": false,
                     "userId": 387168785,
                     "username": "deegwastaken",
-                    "displayName": "D33G"
+                    "displayName": "deegwastaken"
                 },
                 "shout": null,
                 "memberCount": 27,
@@ -4118,10 +4356,10 @@
                     "hasVerifiedBadge": false,
                     "userId": 387168785,
                     "username": "deegwastaken",
-                    "displayName": "D33G"
+                    "displayName": "deegwastaken"
                 },
                 "shout": null,
-                "memberCount": 1079,
+                "memberCount": 1070,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -4135,7 +4373,7 @@
                     "hasVerifiedBadge": false,
                     "userId": 387168785,
                     "username": "deegwastaken",
-                    "displayName": "D33G"
+                    "displayName": "deegwastaken"
                 },
                 "shout": null,
                 "memberCount": 3,
@@ -4152,10 +4390,10 @@
                     "hasVerifiedBadge": false,
                     "userId": 387168785,
                     "username": "deegwastaken",
-                    "displayName": "D33G"
+                    "displayName": "deegwastaken"
                 },
                 "shout": null,
-                "memberCount": 2276,
+                "memberCount": 2260,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -4169,7 +4407,7 @@
                     "hasVerifiedBadge": false,
                     "userId": 387168785,
                     "username": "deegwastaken",
-                    "displayName": "D33G"
+                    "displayName": "deegwastaken"
                 },
                 "shout": null,
                 "memberCount": 479,
@@ -4179,8 +4417,8 @@
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010603,
-        "scan_duration": 0.6
+        "scan_timestamp": 1797183065,
+        "scan_duration": 0.52
     },
     "40355735": {
         "name": "Creator_Edguita",
@@ -4188,8 +4426,8 @@
         "displayName": "Edguita2qh7",
         "hexColor": "#0000ff",
         "approve_groups": [],
-        "scan_timestamp": 1787010604,
-        "scan_duration": 0.54
+        "scan_timestamp": 1797183066,
+        "scan_duration": 0.42
     },
     "409384302": {
         "name": "Piam100",
@@ -4215,8 +4453,8 @@
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010604,
-        "scan_duration": 0.45
+        "scan_timestamp": 1797183066,
+        "scan_duration": 0.42
     },
     "420596281": {
         "name": "Minideliciouspant3",
@@ -4244,7 +4482,7 @@
             {
                 "id": 5742338,
                 "name": "M1N1",
-                "description": "i try to make awesome games",
+                "description": "games made with passion :D",
                 "owner": {
                     "hasVerifiedBadge": false,
                     "userId": 420596281,
@@ -4252,15 +4490,15 @@
                     "displayName": "mini"
                 },
                 "shout": null,
-                "memberCount": 3842,
+                "memberCount": 4099,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010605,
-        "scan_duration": 0.38
+        "scan_timestamp": 1797183067,
+        "scan_duration": 0.4
     },
     "4244289167": {
         "name": "BuilderNoobDraws",
@@ -4279,7 +4517,7 @@
                     "displayName": "BuilderNoob"
                 },
                 "shout": null,
-                "memberCount": 1244,
+                "memberCount": 1282,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -4296,7 +4534,7 @@
                     "displayName": "BuilderNoob"
                 },
                 "shout": null,
-                "memberCount": 20,
+                "memberCount": 19,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": false,
                 "hasVerifiedBadge": false,
@@ -4313,7 +4551,7 @@
                     "displayName": "BuilderNoob"
                 },
                 "shout": null,
-                "memberCount": 1210,
+                "memberCount": 1204,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -4330,15 +4568,15 @@
                     "displayName": "BuilderNoob"
                 },
                 "shout": null,
-                "memberCount": 10593,
+                "memberCount": 10564,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010605,
-        "scan_duration": 0.41
+        "scan_timestamp": 1797183067,
+        "scan_duration": 0.36
     },
     "431900130": {
         "name": "WeirdBlox",
@@ -4357,15 +4595,15 @@
                     "displayName": "WeirdBlox"
                 },
                 "shout": null,
-                "memberCount": 4024,
+                "memberCount": 8788,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010606,
-        "scan_duration": 0.37
+        "scan_timestamp": 1797183067,
+        "scan_duration": 0.41
     },
     "444234610": {
         "name": "hectorsavger2",
@@ -4384,7 +4622,7 @@
                     "displayName": "Bestbuy6_9"
                 },
                 "shout": null,
-                "memberCount": 7,
+                "memberCount": 9,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -4401,7 +4639,7 @@
                     "displayName": "Bestbuy6_9"
                 },
                 "shout": null,
-                "memberCount": 484,
+                "memberCount": 597,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -4418,7 +4656,7 @@
                     "displayName": "Bestbuy6_9"
                 },
                 "shout": null,
-                "memberCount": 1596,
+                "memberCount": 1586,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -4435,15 +4673,15 @@
                     "displayName": "Bestbuy6_9"
                 },
                 "shout": null,
-                "memberCount": 424,
+                "memberCount": 426,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010606,
-        "scan_duration": 0.4
+        "scan_timestamp": 1797183068,
+        "scan_duration": 0.44
     },
     "4498865751": {
         "name": "EfazDev_a",
@@ -4469,8 +4707,8 @@
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010606,
-        "scan_duration": 0.39
+        "scan_timestamp": 1797183068,
+        "scan_duration": 0.37
     },
     "4678143805": {
         "name": "Der3_GroupHolder",
@@ -4489,15 +4727,15 @@
                     "displayName": "Der3_GroupHolder"
                 },
                 "shout": null,
-                "memberCount": 1015,
+                "memberCount": 1008,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010607,
-        "scan_duration": 0.35
+        "scan_timestamp": 1797183068,
+        "scan_duration": 0.37
     },
     "4848720257": {
         "name": "Efaz_W",
@@ -4516,15 +4754,15 @@
                     "displayName": "Efaz_W"
                 },
                 "shout": null,
-                "memberCount": 154,
+                "memberCount": 152,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": false,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010607,
-        "scan_duration": 0.3
+        "scan_timestamp": 1797183069,
+        "scan_duration": 0.36
     },
     "50434605": {
         "name": "LukasThePickle",
@@ -4532,6 +4770,40 @@
         "displayName": "Lukas",
         "hexColor": "#00c41d",
         "approve_groups": [
+            {
+                "id": 158167927,
+                "name": "Pickle Parlor",
+                "description": "But you can call us P.P. for short.",
+                "owner": {
+                    "hasVerifiedBadge": true,
+                    "userId": 50434605,
+                    "username": "LukasThePickle",
+                    "displayName": "Lukas"
+                },
+                "shout": null,
+                "memberCount": 11,
+                "isBuildersClubOnly": false,
+                "publicEntryAllowed": false,
+                "hasVerifiedBadge": false,
+                "hasSocialModules": true
+            },
+            {
+                "id": 367544703,
+                "name": "Ayogima",
+                "description": "",
+                "owner": {
+                    "hasVerifiedBadge": true,
+                    "userId": 50434605,
+                    "username": "LukasThePickle",
+                    "displayName": "Lukas"
+                },
+                "shout": null,
+                "memberCount": 4,
+                "isBuildersClubOnly": false,
+                "publicEntryAllowed": false,
+                "hasVerifiedBadge": false,
+                "hasSocialModules": true
+            },
             {
                 "id": 351623691,
                 "name": "Mr Notifier",
@@ -4543,7 +4815,7 @@
                     "displayName": "Lukas"
                 },
                 "shout": null,
-                "memberCount": 360,
+                "memberCount": 408,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -4560,7 +4832,7 @@
                     "displayName": "Lukas"
                 },
                 "shout": null,
-                "memberCount": 1700,
+                "memberCount": 1993,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -4577,7 +4849,7 @@
                     "displayName": "Lukas"
                 },
                 "shout": null,
-                "memberCount": 22707,
+                "memberCount": 28636,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": true,
@@ -4594,7 +4866,7 @@
                     "displayName": "Lukas"
                 },
                 "shout": null,
-                "memberCount": 2178,
+                "memberCount": 2257,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -4611,7 +4883,7 @@
                     "displayName": "Lukas"
                 },
                 "shout": null,
-                "memberCount": 8232,
+                "memberCount": 9133,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -4628,15 +4900,15 @@
                     "displayName": "Lukas"
                 },
                 "shout": null,
-                "memberCount": 59585,
+                "memberCount": 59946,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010607,
-        "scan_duration": 0.32
+        "scan_timestamp": 1797183069,
+        "scan_duration": 0.38
     },
     "50474312": {
         "name": "CitrusGamerUltra",
@@ -4644,8 +4916,8 @@
         "displayName": "Citrus",
         "hexColor": "#ff4b00",
         "approve_groups": [],
-        "scan_timestamp": 1787010608,
-        "scan_duration": 0.32
+        "scan_timestamp": 1797183070,
+        "scan_duration": 0.36
     },
     "5247520932": {
         "name": "SirValiantStar",
@@ -4653,7 +4925,7 @@
         "displayName": "SirValiantStar",
         "hexColor": "#0066ff",
         "approve_groups": [],
-        "scan_timestamp": 1787010608,
+        "scan_timestamp": 1797183070,
         "scan_duration": 0.35
     },
     "556692115": {
@@ -4673,7 +4945,7 @@
                     "displayName": "trophies"
                 },
                 "shout": null,
-                "memberCount": 10,
+                "memberCount": 15,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -4707,7 +4979,7 @@
                     "displayName": "trophies"
                 },
                 "shout": null,
-                "memberCount": 11,
+                "memberCount": 10,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": false,
                 "hasVerifiedBadge": false,
@@ -4724,15 +4996,15 @@
                     "displayName": "trophies"
                 },
                 "shout": null,
-                "memberCount": 1462,
+                "memberCount": 1458,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010608,
-        "scan_duration": 0.35
+        "scan_timestamp": 1797183070,
+        "scan_duration": 0.36
     },
     "591886122": {
         "name": "Cellis617",
@@ -4751,7 +5023,7 @@
                     "displayName": "CeIlisPlays"
                 },
                 "shout": null,
-                "memberCount": 12743,
+                "memberCount": 12626,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -4775,8 +5047,8 @@
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010609,
-        "scan_duration": 0.4
+        "scan_timestamp": 1797183071,
+        "scan_duration": 0.41
     },
     "618958028": {
         "name": "MintyMVP",
@@ -4795,15 +5067,15 @@
                     "displayName": "Minty"
                 },
                 "shout": null,
-                "memberCount": 78,
+                "memberCount": 77,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010609,
-        "scan_duration": 0.41
+        "scan_timestamp": 1797183071,
+        "scan_duration": 0.42
     },
     "685455457": {
         "name": "nerific",
@@ -4822,7 +5094,7 @@
                     "displayName": "ner"
                 },
                 "shout": null,
-                "memberCount": 235,
+                "memberCount": 231,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -4839,7 +5111,7 @@
                     "displayName": "ner"
                 },
                 "shout": null,
-                "memberCount": 291,
+                "memberCount": 288,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": false,
                 "hasVerifiedBadge": false,
@@ -4856,7 +5128,7 @@
                     "displayName": "ner"
                 },
                 "shout": null,
-                "memberCount": 2043,
+                "memberCount": 2022,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -4880,8 +5152,8 @@
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010610,
-        "scan_duration": 0.41
+        "scan_timestamp": 1797183072,
+        "scan_duration": 0.43
     },
     "7001105383": {
         "name": "EfazDevAPI",
@@ -4889,8 +5161,8 @@
         "displayName": "EfazDevAPI",
         "hexColor": "#ff4b00",
         "approve_groups": [],
-        "scan_timestamp": 1787010610,
-        "scan_duration": 0.34
+        "scan_timestamp": 1797183072,
+        "scan_duration": 0.39
     },
     "73608952": {
         "name": "JustNafjan",
@@ -4909,7 +5181,7 @@
                     "displayName": "nafjan"
                 },
                 "shout": null,
-                "memberCount": 36,
+                "memberCount": 34,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": false,
                 "hasVerifiedBadge": false,
@@ -4926,15 +5198,15 @@
                     "displayName": "nafjan"
                 },
                 "shout": null,
-                "memberCount": 1211,
+                "memberCount": 1197,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010610,
-        "scan_duration": 0.42
+        "scan_timestamp": 1797183072,
+        "scan_duration": 0.41
     },
     "759807422": {
         "name": "Toondeh",
@@ -4942,6 +5214,23 @@
         "displayName": "Tooned",
         "hexColor": "#0066ff",
         "approve_groups": [
+            {
+                "id": 529848380,
+                "name": "3AM Coffee",
+                "description": "Coffee to brew at 3 AM...",
+                "owner": {
+                    "hasVerifiedBadge": true,
+                    "userId": 759807422,
+                    "username": "Toondeh",
+                    "displayName": "Tooned"
+                },
+                "shout": null,
+                "memberCount": 6,
+                "isBuildersClubOnly": false,
+                "publicEntryAllowed": false,
+                "hasVerifiedBadge": false,
+                "hasSocialModules": true
+            },
             {
                 "id": 453891083,
                 "name": "Farts in a Jar",
@@ -4953,7 +5242,7 @@
                     "displayName": "Tooned"
                 },
                 "shout": null,
-                "memberCount": 1,
+                "memberCount": 3,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": false,
                 "hasVerifiedBadge": false,
@@ -4994,27 +5283,44 @@
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010661,
-        "scan_duration": 50.22
+        "scan_timestamp": 1797183120,
+        "scan_duration": 48.11
     },
     "837731385": {
-        "name": "CabledDev",
+        "name": "Cabled3D",
         "id": 837731385,
         "displayName": "cabled",
         "hexColor": "#0066ff",
         "approve_groups": [
             {
-                "id": 463602409,
-                "name": "Team Full O' Morons",
+                "id": 919199231,
+                "name": "Fun For The Family",
                 "description": "",
                 "owner": {
                     "hasVerifiedBadge": false,
                     "userId": 837731385,
-                    "username": "CabledDev",
+                    "username": "Cabled3D",
                     "displayName": "cabled"
                 },
                 "shout": null,
-                "memberCount": 6,
+                "memberCount": 3,
+                "isBuildersClubOnly": false,
+                "publicEntryAllowed": true,
+                "hasVerifiedBadge": false,
+                "hasSocialModules": true
+            },
+            {
+                "id": 463602409,
+                "name": "Anything But Developing",
+                "description": "",
+                "owner": {
+                    "hasVerifiedBadge": false,
+                    "userId": 837731385,
+                    "username": "Cabled3D",
+                    "displayName": "cabled"
+                },
+                "shout": null,
+                "memberCount": 15,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -5027,7 +5333,7 @@
                 "owner": {
                     "hasVerifiedBadge": false,
                     "userId": 837731385,
-                    "username": "CabledDev",
+                    "username": "Cabled3D",
                     "displayName": "cabled"
                 },
                 "shout": null,
@@ -5044,7 +5350,7 @@
                 "owner": {
                     "hasVerifiedBadge": false,
                     "userId": 837731385,
-                    "username": "CabledDev",
+                    "username": "Cabled3D",
                     "displayName": "cabled"
                 },
                 "shout": null,
@@ -5061,11 +5367,11 @@
                 "owner": {
                     "hasVerifiedBadge": false,
                     "userId": 837731385,
-                    "username": "CabledDev",
+                    "username": "Cabled3D",
                     "displayName": "cabled"
                 },
                 "shout": null,
-                "memberCount": 163,
+                "memberCount": 164,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -5074,15 +5380,15 @@
             {
                 "id": 33244556,
                 "name": "Cabled",
-                "description": "I make stuff and hope it does well",
+                "description": "Welcome To Cabled! Hope you like my items\n\nPROGRAMS USED FOR MAKING UGC:\nModeling (Making the Shape): Blender\nTexturing (Coloring and Materials): Substance Painter Or Ibis Paint X\n\nModeler for 3 Years (June 2023)\nDMCA IS ACTIVE (DO NOT REUPLOAD MY ITEMS ON THE CATALOG)\n\nFeel Free to Give Item Suggestions (MUST FOLLOW TOS)\n\n\n\n",
                 "owner": {
                     "hasVerifiedBadge": false,
                     "userId": 837731385,
-                    "username": "CabledDev",
+                    "username": "Cabled3D",
                     "displayName": "cabled"
                 },
                 "shout": null,
-                "memberCount": 10930,
+                "memberCount": 11028,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
@@ -5095,19 +5401,19 @@
                 "owner": {
                     "hasVerifiedBadge": false,
                     "userId": 837731385,
-                    "username": "CabledDev",
+                    "username": "Cabled3D",
                     "displayName": "cabled"
                 },
                 "shout": null,
-                "memberCount": 564,
+                "memberCount": 559,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010661,
-        "scan_duration": 0.5
+        "scan_timestamp": 1797183121,
+        "scan_duration": 0.39
     },
     "953932652": {
         "name": "ItsZandersStuff",
@@ -5126,15 +5432,15 @@
                     "displayName": "Zander"
                 },
                 "shout": null,
-                "memberCount": 1379,
+                "memberCount": 1377,
                 "isBuildersClubOnly": false,
                 "publicEntryAllowed": true,
                 "hasVerifiedBadge": false,
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010661,
-        "scan_duration": 0.42
+        "scan_timestamp": 1797183121,
+        "scan_duration": 0.41
     },
     "970879254": {
         "name": "Der3_Al3arab1",
@@ -5160,7 +5466,7 @@
                 "hasSocialModules": true
             }
         ],
-        "scan_timestamp": 1787010662,
-        "scan_duration": 0.42
+        "scan_timestamp": 1797183122,
+        "scan_duration": 0.39
     }
 }

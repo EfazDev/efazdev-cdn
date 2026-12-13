@@ -8,6 +8,8 @@ thank_you.js:
 
 */
 
+function getTran(id) { return chrome.i18n.getMessage(id) || ""; }
+
 async function localizeAll(data) {
     const replacer = (_, v1) => v1 ? chrome.i18n.getMessage(v1) : "";
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
@@ -22,7 +24,6 @@ async function localizeAll(data) {
 
 document.addEventListener("DOMContentLoaded", async () => {
     await localizeAll();
-    localizeAll();
     
     const man_json = chrome.runtime.getManifest();
     const extension_name = chrome.i18n.getMessage("name") || man_json.name;

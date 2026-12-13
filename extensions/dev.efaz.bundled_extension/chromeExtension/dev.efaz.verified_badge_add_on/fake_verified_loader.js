@@ -97,12 +97,32 @@ function applyChangesToHTML(json, user_checkmark_color) {
         efaz_approved_prompt_html, prompt_html, user_approved_prompt_html, friends_scroll_html, profile3_html
     ];
 }
-function vIconPlaced(element, inner, select_existing) { 
+const verified_badge_selector = "[data-rblx-badge-icon], [data-rblx-verified-badge-icon], [replicate-badge-addon-prompt], [evba='true'], [title*='Verified Badge'], [alt*='Verified Badge'], [aria-label*='Verified Badge'], .verified-badge-friends-img, .profile-verified-badge-icon, .verified-badge-icon-header, [class*='verified-badge-icon'], .icon-filled-verified-backplate, .icon-filled-verified-check, .icon-filled-verified-mono";
+function vIconPlaced(element, inner, select_existing) {
+    if (!element) { return false; }
     if (select_existing == true) {
         return element.querySelector("*[data-rblx-badge-icon='true']");
     }
-    let html = inner ? element.innerHTML : element.outerHTML;
-    return html.includes("data-rblx-badge-icon") || html.includes("replicate-badge-addon-prompt") || html.includes("Verified Badge Icon");
+    if (!inner) {
+        if (element.matches && element.matches(verified_badge_selector)) {
+            return true;
+        }
+    }
+    return !!element.querySelector(verified_badge_selector);
+}
+const plus_badge_selector = ".icon-regular-roblox-plus, .icon-filled-premium, .icon-regular-premium, .icon-display-name-badge-plus, .profile-header-premium-badge, .premium-badge-icon, .premium-badge-right-aligned, .age-bracket-label-plus-badge, .icon-premium-small, .icon-premium-medium";
+function hidePlusBadge(el) {
+    if (el && el.style) {
+        el.style.setProperty("display", "none", "important");
+    }
+}
+function removePlusBadgesIn(container) {
+    if (!settings["removeRobloxPlusBadges"] || !container) { return; }
+    let badges = container.querySelectorAll(plus_badge_selector);
+    for (let i = 0; i < badges.length; i++) {
+        hidePlusBadge(badges[i]);
+    }
+    badges = null;
 }
 function getUserInfoFromGroup(groupId) { return running_users[running_groups[groupId]["owner"]["userId"]]; }
 function addOutsideElementInsideAfter(element, html) { element.insertAdjacentHTML("beforeend", html); }
@@ -133,6 +153,7 @@ async function start() {
         let user_checkmark_color = "%230066FF";
         let broken_context = false;
         let cache_groups = null;
+        let approved_groups_populated = false;
         let custom_checkmark_color = settings["color"];
         if (custom_checkmark_color) { user_checkmark_color = custom_checkmark_color.replace("#", "%23"); }
         async function getUserData(id, isMain) {
@@ -208,46 +229,49 @@ async function start() {
                     if (onlycached == true) { return { "groups": allowed_groups["group_ownership_v2"] || {} }; }
                     if (!settings || !settings["groupsIncluded"]) { return { "groups": {} }; }
                     if ((appr_efazdev_user || appr_user_users) && (appr_efazdev_user[owner["id"].toString()] || appr_user_users[owner["id"].toString()])) {
-                        await loopThroughArrayAsync(appr_efazdev_user, async (user, data) => {
-                            if (data && data["approve_groups"] && Array.isArray(data["approve_groups"])) {
-                                await loopThroughArrayAsync(data["approve_groups"], async (group_id, group_data) => {
-                                    if (group_data) {
-                                        allowed_groups["group_ownership_v2"][group_data["id"]] = {
-                                            "group": {
-                                                "id": group_data["id"],
-                                                "name": group_data["name"],
-                                                "memberCount": group_data["memberCount"],
-                                                "hasVerifiedBadge": group_data["hasVerifiedBadge"]
-                                            },
-                                            "role": {
-                                                "rank": 255
-                                            },
-                                            "owner": group_data["owner"]
-                                        };
-                                    }
-                                });
-                            }
-                        });
-                        await loopThroughArrayAsync(appr_user_users, async (user, data) => {
-                            if (data && data["approve_groups"] && Array.isArray(data["approve_groups"])) {
-                                await loopThroughArrayAsync(data["approve_groups"], async (group_id, group_data) => {
-                                    if (group_data) {
-                                        allowed_groups["group_ownership_v2"][group_data["id"]] = {
-                                            "group": {
-                                                "id": group_data["id"],
-                                                "name": group_data["name"],
-                                                "memberCount": group_data["memberCount"],
-                                                "hasVerifiedBadge": group_data["hasVerifiedBadge"]
-                                            },
-                                            "role": {
-                                                "rank": 255
-                                            },
-                                            "owner": group_data["owner"]
-                                        };
-                                    }
-                                });
-                            }
-                        });
+                        if (!approved_groups_populated) {
+                            await loopThroughArrayAsync(appr_efazdev_user, async (user, data) => {
+                                if (data && data["approve_groups"] && Array.isArray(data["approve_groups"])) {
+                                    await loopThroughArrayAsync(data["approve_groups"], async (group_id, group_data) => {
+                                        if (group_data) {
+                                            allowed_groups["group_ownership_v2"][group_data["id"]] = {
+                                                "group": {
+                                                    "id": group_data["id"],
+                                                    "name": group_data["name"],
+                                                    "memberCount": group_data["memberCount"],
+                                                    "hasVerifiedBadge": group_data["hasVerifiedBadge"]
+                                                },
+                                                "role": {
+                                                    "rank": 255
+                                                },
+                                                "owner": group_data["owner"]
+                                            };
+                                        }
+                                    });
+                                }
+                            });
+                            await loopThroughArrayAsync(appr_user_users, async (user, data) => {
+                                if (data && data["approve_groups"] && Array.isArray(data["approve_groups"])) {
+                                    await loopThroughArrayAsync(data["approve_groups"], async (group_id, group_data) => {
+                                        if (group_data) {
+                                            allowed_groups["group_ownership_v2"][group_data["id"]] = {
+                                                "group": {
+                                                    "id": group_data["id"],
+                                                    "name": group_data["name"],
+                                                    "memberCount": group_data["memberCount"],
+                                                    "hasVerifiedBadge": group_data["hasVerifiedBadge"]
+                                                },
+                                                "role": {
+                                                    "rank": 255
+                                                },
+                                                "owner": group_data["owner"]
+                                            };
+                                        }
+                                    });
+                                }
+                            });
+                            approved_groups_populated = true;
+                        }
                         return { "groups": allowed_groups["group_ownership_v2"] || {} };
                     }
                     await fetch("https://groups.roblox.com/v2/users/" + owner["id"] + "/groups/roles", {
@@ -311,7 +335,38 @@ async function start() {
                 }
             }
         }
-        async function scanUser(id, isMain) {
+        const lazy_html_keys = [
+            "hex_color", "profile_html", "profile2_html", "name_html", "name_side_real_html", "name_side_html", "game_html",
+            "name_small_html", "group_name_verified_html", "group_owner_name_html", "reseller_html",
+            "efaz_approved_prompt_html", "prompt_html", "user_approved_prompt_html", "friends_scroll_html", "profile3_html"
+        ];
+        function attachLazyUserHTML(entry, json, checkmark_color) {
+            let materialize = () => {
+                let fhe = applyChangesToHTML(json, checkmark_color);
+                for (let idx = 0; idx < lazy_html_keys.length; idx++) {
+                    Object.defineProperty(entry, lazy_html_keys[idx], {
+                        value: fhe[idx],
+                        writable: true,
+                        enumerable: true,
+                        configurable: true
+                    });
+                }
+                materialize = null;
+            };
+            for (let idx = 0; idx < lazy_html_keys.length; idx++) {
+                let key = lazy_html_keys[idx];
+                Object.defineProperty(entry, key, {
+                    get: function () {
+                        if (materialize) { materialize(); }
+                        return entry[key];
+                    },
+                    configurable: true,
+                    enumerable: true
+                });
+            }
+            return entry;
+        }
+        async function scanUser(id, isMain, retries) {
             try {
                 await getUserData(id, isMain)
                     .then((res) => {
@@ -321,57 +376,26 @@ async function start() {
                     })
                     .then(async (json) => {
                         if (json && json["id"]) {
-                            let fhe = applyChangesToHTML(json, user_checkmark_color);
-                            let hex_color = fhe[0];
-                            let profile_html = fhe[1];
-                            let profile2_html = fhe[2];
-                            let profile3_html = fhe[15];
-                            let name_html = fhe[3];
-                            let name_side_real_html = fhe[4];
-                            let name_side_html = fhe[5];
-                            let game_html = fhe[6];
-                            let name_small_html = fhe[7];
-                            let group_name_verified_html = fhe[8];
-                            let group_owner_name_html = fhe[9];
-                            let reseller_html = fhe[10];
-                            let efaz_approved_prompt_html = fhe[11];
-                            let prompt_html = fhe[12];
-                            let user_approved_prompt_html = fhe[13];
-                            let friends_scroll_html = fhe[14];
-
                             let userId = json["id"];
                             let username = json["name"];
                             let username_at = "@" + json["name"];
                             let displayName = json["displayName"];
                             let approvingGroups = await approvedGroups(json, false);
-                            await loopThroughArrayAsync(approvingGroups["groups"], async (group_id, group_info) => {
-                                running_groups[group_id] = group_info;
-                                running_groups[group_id.toString()] = group_info;
-                            });
-                            running_users[userId.toString()] = {
+                            for (let group_id in approvingGroups["groups"]) {
+                                if (!running_groups[group_id]) {
+                                    let group_info = approvingGroups["groups"][group_id];
+                                    running_groups[group_id] = group_info;
+                                    running_groups[group_id.toString()] = group_info;
+                                }
+                            }
+                            running_users[userId.toString()] = attachLazyUserHTML({
                                 "user_id": userId,
                                 "user_checkmark_color": user_checkmark_color,
                                 "name": username,
                                 "username_at": username_at,
                                 "display_name": displayName,
-                                "hex_color": hex_color,
-                                "profile_html": profile_html,
-                                "profile2_html": profile2_html,
-                                "profile3_html": profile3_html,
-                                "name_html": name_html,
-                                "name_side_real_html": name_side_real_html,
-                                "name_side_html": name_side_html,
-                                "game_html": game_html,
-                                "name_small_html": name_small_html,
-                                "group_name_verified_html": group_name_verified_html,
-                                "group_owner_name_html": group_owner_name_html,
-                                "reseller_html": reseller_html,
-                                "efaz_approved_prompt_html": efaz_approved_prompt_html,
-                                "prompt_html": prompt_html,
-                                "user_approved_prompt_html": user_approved_prompt_html,
-                                "friends_scroll_html": friends_scroll_html,
                                 "groups": approvingGroups["groups"] || {}
-                            };
+                            }, json, user_checkmark_color);
                             running_users[username] = running_users[userId.toString()];
                             if (id == "*" || isMain == true) {
                                 running_users["*"] = running_users[userId.toString()];
@@ -385,7 +409,9 @@ async function start() {
                             warn(err);
                             if (allow_messages == true) {
                                 alert("We couldn't apply the verified badge due to an error! Sorry!");
-                            } else { scanUser(id, isMain); }
+                            } else if ((retries || 0) < 3) {
+                                timeout(() => { scanUser(id, isMain, (retries || 0) + 1); }, 1000);
+                            }
                         }
                     });
             } catch (err) {
@@ -523,72 +549,87 @@ async function start() {
                     ".gap-xxsmall.flex > .icon-filled-premium",
                     "#profile-header-title-container-name",
                     ".rbx-private-owner",
-                    ".age-bracket-label > a.text-link dynamic-overflow-container > .age-bracket-label-plus-badge",
+                    ".age-bracket-label > a.text-link.dynamic-overflow-container > .age-bracket-label-plus-badge",
                     ".friends-carousel-tile-name > .items-center > .icon-regular-roblox-plus",
                     ".dynamic-overflow-container > .age-bracket-label-plus-badge",
-                    "a[href='/users/profile'] > .gap-xsmall > span > .text-no-wrap"
+                    "a[href='/users/profile'] > .gap-xsmall > span > .text-no-wrap",
+                    "a[href$='/users/profile'] span.content-emphasis.text-truncate-end",
+                    ".user-profile-header-info .icon-filled-premium",
+                    ".user-profile-header-info .icon-regular-premium",
+                    ".user-profile-header-info .icon-regular-roblox-plus",
+                    ".avatar-name-container > span[data-rblx-badge-icon='true']:not([evba='true'])",
+                    ".avatar-name-container > .icon-display-name-badge-plus, .avatar-name-container > .icon-regular-roblox-plus, .avatar-name-container > .icon-filled-premium, .avatar-name-container > .icon-regular-premium"
                 ].join(", ");
                 let include_groups = settings && settings["groupsIncluded"] == true;
 
+                const profile_page_selectors = ".profile-name.text-overflow, .profile-header-title-container, #profile-header-title-container-name, .profile-content > .info > .names > h1, .premium-badge-right-aligned, .profile-content > .info > .names > h1 > .premium-badge-icon, .profile-header-premium-badge, .gap-xxsmall.flex > .icon-filled-premium, .gap-xxsmall.flex > .icon-regular-premium, .gap-xxsmall.flex > .icon-regular-roblox-plus, .user-profile-header-info .icon-filled-premium, .user-profile-header-info .icon-regular-premium, .user-profile-header-info .icon-regular-roblox-plus";
+
                 /* Named Containers */
-                async function named_container(usr_con) {
+                function named_container(usr_con) {
                     // User's Profile
-                    await userInfoHelper(window.location.pathname).then(async ([_, open_user_data]) => {
-                        if (open_user_data) {
-                            let profile_html = open_user_data["profile_html"];
-                            let profile2_html = open_user_data["profile2_html"];
-                            let profile3_html = open_user_data["profile3_html"];
-                            if (usr_con.matches(".profile-name.text-overflow")) {
-                                if (usr_con.offsetParent && usr_con.offsetParent.getAttribute("class") == "header-title") {
-                                    if (vIconPlaced(usr_con.offsetParent, true)) { return; }
-                                    if (usr_con.offsetParent.innerHTML.includes(open_user_data["display_name"])) {
-                                        usr_con.offsetParent.appendChild(generateDOMElement(profile3_html));
+                    if (getIfLinkIsUserProfile(window.location.pathname) && usr_con.matches(profile_page_selectors)) {
+                        userInfoHelper(window.location.pathname).then(([_, open_user_data]) => {
+                            if (open_user_data) {
+                                let profile_html = open_user_data["profile_html"];
+                                let profile2_html = open_user_data["profile2_html"];
+                                let profile3_html = open_user_data["profile3_html"];
+                                if (usr_con.matches(".profile-name.text-overflow")) {
+                                    removePlusBadgesIn(usr_con.closest(".user-profile-header-info") || usr_con.parentElement);
+                                    if (usr_con.offsetParent && usr_con.offsetParent.getAttribute("class") == "header-title") {
+                                        if (vIconPlaced(usr_con.offsetParent, true)) { return; }
+                                        if (usr_con.offsetParent.innerHTML.includes(open_user_data["display_name"])) {
+                                            usr_con.offsetParent.appendChild(generateDOMElement(profile3_html));
+                                        }
+                                    } else if (usr_con.parentElement && usr_con.parentElement.getAttribute("class") == "header-title") {
+                                        if (vIconPlaced(usr_con.parentElement, true)) { return; }
+                                        if (usr_con.parentElement.innerHTML.includes(open_user_data["display_name"])) {
+                                            usr_con.parentElement.appendChild(generateDOMElement(profile3_html));
+                                        }
+                                    } else if (usr_con.parentElement && usr_con.parentElement.parentElement && usr_con.parentElement.parentElement.getAttribute("class") == "header-title") {
+                                        if (vIconPlaced(usr_con.parentElement.parentElement, true)) { return; }
+                                        if (usr_con.parentElement.parentElement.innerHTML.includes(open_user_data["display_name"])) {
+                                            usr_con.parentElement.parentElement.appendChild(generateDOMElement(profile3_html));
+                                        }
                                     }
-                                } else if (usr_con.parentElement && usr_con.parentElement.getAttribute("class") == "header-title") {
-                                    if (vIconPlaced(usr_con.parentElement, true)) { return; }
-                                    if (usr_con.parentElement.innerHTML.includes(open_user_data["display_name"])) {
-                                        usr_con.parentElement.appendChild(generateDOMElement(profile3_html));
-                                    }
-                                } else if (usr_con.parentElement && usr_con.parentElement.parentElement && usr_con.parentElement.parentElement.getAttribute("class") == "header-title") {
-                                    if (vIconPlaced(usr_con.parentElement.parentElement, true)) { return; }
-                                    if (usr_con.parentElement.parentElement.innerHTML.includes(open_user_data["display_name"])) {
-                                        usr_con.parentElement.parentElement.appendChild(generateDOMElement(profile3_html));
+                                } else if (usr_con.matches(".profile-header-title-container") || usr_con.matches("#profile-header-title-container-name")) {
+                                    removePlusBadgesIn(usr_con.closest(".user-profile-header-info") || usr_con.parentElement);
+                                    if (vIconPlaced(usr_con, true)) { return; }
+                                    let s = generateDOMElement(profile3_html);
+                                    if (!usr_con.parentElement || vIconPlaced(usr_con.parentElement, true)) { return; }
+                                    usr_con.parentElement.appendChild(s);
+                                } else if (usr_con.matches(".profile-content > .info > .names > h1")) {
+                                    removePlusBadgesIn(usr_con.closest(".user-profile-header-info") || usr_con.parentElement);
+                                    if (vIconPlaced(usr_con, true)) { return; }
+                                    if (usr_con.innerHTML.includes(open_user_data["display_name"])) {
+                                        let s = generateDOMElement(profile3_html.replace("28", "18").replace("28", "18"));
+                                        s.children[0].style = "height: 18px; width: 18px; margin-left: 4px;";
+                                        usr_con.appendChild(s);
                                     }
                                 }
-                            } else if (usr_con.matches(".profile-header-title-container") || usr_con.matches("#profile-header-title-container-name")) {
-                                if (vIconPlaced(usr_con, true)) { return; }
-                                let s = generateDOMElement(profile3_html);
-                                if (!usr_con.parentElement || vIconPlaced(usr_con.parentElement, true)) { return; }
-                                usr_con.parentElement.appendChild(s);
-                            } else if (usr_con.matches(".profile-content > .info > .names > h1")) {
-                                if (vIconPlaced(usr_con, true)) { return; }
-                                if (usr_con.innerHTML.includes(open_user_data["display_name"])) {
-                                    let s = generateDOMElement(profile3_html.replace("28", "18").replace("28", "18"));
-                                    s.children[0].style = "height: 18px; width: 18px; margin-left: 4px;";
-                                    usr_con.appendChild(s);
+                                if (settings["removeRobloxPlusBadges"]) {
+                                    if (usr_con.matches(".premium-badge-right-aligned, .profile-content > .info > .names > h1 > .premium-badge-icon")) {
+                                        if (usr_con && (usr_con.classList.contains("premium-badge-right-aligned") || usr_con.classList.contains("premium-badge-icon"))) {
+                                            hidePlusBadge(usr_con);
+                                        }
+                                    } else if (usr_con.matches(".profile-header-premium-badge") || usr_con.matches(".gap-xxsmall.flex > .icon-filled-premium, .gap-xxsmall.flex > .icon-regular-premium, .gap-xxsmall.flex > .icon-regular-roblox-plus") || usr_con.matches(".user-profile-header-info .icon-filled-premium, .user-profile-header-info .icon-regular-premium, .user-profile-header-info .icon-regular-roblox-plus")) {
+                                        if (usr_con) {
+                                            hidePlusBadge(usr_con);
+                                        }
+                                    }
                                 }
                             }
-                            if (settings["removeRobloxPlusBadges"]) {
-                                if (usr_con.matches(".premium-badge-right-aligned, .profile-content > .info > .names > h1 > .premium-badge-icon")) {
-                                    if (usr_con && (usr_con.getAttribute("class") == "premium-badge-right-aligned" || usr_con.getAttribute("class") == "premium-badge-icon")) {
-                                        usr_con.remove();
-                                    }
-                                } else if (usr_con.matches(".profile-header-premium-badge") || usr_con.matches(".gap-xxsmall.flex > .icon-filled-premium")) {
-                                    if (usr_con) {
-                                        usr_con.remove();
-                                    }
-                                }
-                            }
-                        }
-                    });
+                        });
+                    }
 
                     let user_inf = running_users["*"];
+                    if (!user_inf) { return; }
                     let profile2_html = user_inf["profile2_html"];
                     let name_html = user_inf["name_html"];
                     let name_side_real_html = user_inf["name_side_real_html"];
                     if (usr_con.matches("a[href='/users/profile'] > span.flex > span.text-truncate-end")) {
-                        if (vIconPlaced(usr_con, true)) { return; }
-                        if (usr_con.innerHTML.includes(user_inf["display_name"])) {
+                        removePlusBadgesIn(usr_con.closest("a[href='/users/profile']") || usr_con.parentElement);
+                        if (vIconPlaced(usr_con, true) || vIconPlaced(usr_con.parentElement, false)) { return; }
+                        if (usr_con.textContent && usr_con.textContent.includes(user_inf["display_name"])) {
                             let s = generateDOMElement(profile2_html.replace("28", "18").replace("28", "18"));
                             s.children[0].style = "height: 18px; width: 18px; margin-left: 8px;";
                             usr_con.appendChild(s);
@@ -616,34 +657,57 @@ async function start() {
                                 addOutsideElementInsideAfter(usr_con, " " + name_html);
                             }
                         }
+                    } else if (usr_con.matches("a[href$='/users/profile'] span.content-emphasis.text-truncate-end")) {
+                        removePlusBadgesIn(usr_con.closest("a[href$='/users/profile']") || usr_con.parentElement);
+                        if (usr_con.textContent && usr_con.textContent.includes(user_inf["display_name"])) {
+                            if (usr_con.parentElement && usr_con.parentElement.classList.contains("flex") && !usr_con.parentElement.classList.contains("flex-col")) {
+                                if (vIconPlaced(usr_con.parentElement, false)) { return; }
+                                addOutsideElementAfter(usr_con, name_html.replace("width='28'", "width='16'").replace("height='28'", "height='16'").replace("<img ", "<img style=\"width: 16px; height: 16px; flex-shrink: 0; margin-left: 0;\" "));
+                            } else {
+                                if (vIconPlaced(usr_con, true)) { return; }
+                                addOutsideElementInsideAfter(usr_con, " " + name_html.replace("width='28'", "width='16'").replace("height='28'", "height='16'"));
+                            }
+                        }
                     } else if (usr_con.matches("a[href='/users/profile'] > .gap-xsmall > span > .text-no-wrap")) {
-                        if (usr_con.innerHTML.includes(user_inf["display_name"])) {
-                            if (vIconPlaced(usr_con, true)) { return; }
+                        removePlusBadgesIn(usr_con.closest("a[href='/users/profile']") || usr_con.parentElement);
+                        if (usr_con.textContent && usr_con.textContent.includes(user_inf["display_name"])) {
+                            if (vIconPlaced(usr_con, true) || vIconPlaced(usr_con.parentElement, false)) { return; }
                             addOutsideElementInsideAfter(usr_con, " " + name_html.replace("width='28'", "width='16'").replace("height='28'", "height='16'"));
                         }
                     }
                     if (settings["removeRobloxPlusBadges"] && usr_con) {
                         if (usr_con.matches(".user-profile-header-info > div > div > span > span > .icon-regular-roblox-plus")) {
-                            usr_con.remove();
+                            hidePlusBadge(usr_con);
                         } else if (usr_con.matches(".gap-xsmall.flex > .icon-regular-roblox-plus")) {
-                            usr_con.remove();
-                        } else if (usr_con.matches(".age-bracket-label > a.text-link dynamic-overflow-container > .age-bracket-label-plus-badge")) {
-                            usr_con.remove();
+                            hidePlusBadge(usr_con);
+                        } else if (usr_con.matches(".age-bracket-label > a.text-link.dynamic-overflow-container > .age-bracket-label-plus-badge")) {
+                            hidePlusBadge(usr_con);
                         } else if (usr_con.matches(".friends-carousel-tile-name > .items-center > .icon-regular-roblox-plus")) {
-                            usr_con.remove();
+                            hidePlusBadge(usr_con);
                         } else if (usr_con.matches(".dynamic-overflow-container > .age-bracket-label-plus-badge")) {
-                            usr_con.remove();
+                            hidePlusBadge(usr_con);
+                        }
+                    }
+                    if (usr_con && usr_con.matches(".gap-xsmall.flex > .icon-regular-roblox-plus")) {
+                        let profile_link = usr_con.closest("a[href$='/users/profile']");
+                        if (profile_link && usr_con.parentElement && !vIconPlaced(usr_con.parentElement, false)) {
+                            let name_span = usr_con.parentElement.querySelector("span.content-emphasis.text-truncate-end");
+                            if (name_span && name_span.textContent && name_span.textContent.includes(user_inf["display_name"])) {
+                                addOutsideElementAfter(name_span, name_html.replace("width='28'", "width='16'").replace("height='28'", "height='16'").replace("<img ", "<img style=\"width: 16px; height: 16px; flex-shrink: 0; margin-left: 0;\" "));
+                            }
                         }
                     }
                 }
 
                 /* Unnamed Containers */
-                async function unnamed_container(usr_con) {
+                function unnamed_container(usr_con) {
                     if (usr_con.matches(".friends-carousel-tile-labels")) {
                         // Friend Carousel
                         if (usr_con.href && usr_con.getAttribute("class") == "friends-carousel-tile-labels") {
-                            await userInfoHelper(usr_con.href).then(async ([_, user_inf]) => {
+                            userInfoHelper(usr_con.href).then(([_, user_inf]) => {
                                 if (user_inf) {
+                                    removePlusBadgesIn(usr_con);
+                                    if (vIconPlaced(usr_con, false)) { return; }
                                     if (usr_con.children[0] && usr_con.children[0].children[0]) {
                                         if (vIconPlaced(usr_con.children[0].children[0], false)) { return; }
                                         addOutsideElementInsideAfter(usr_con.children[0].children[0], " " + genVIcon(user_inf["friends_scroll_html"], null, 28, 28, null, 16, 16).replace("width='28'", "width='16'").replace("height='28'", "height='16'"));
@@ -653,7 +717,7 @@ async function start() {
                         }
                     } else if (usr_con.matches(".text-link.friend-link.ng-isolate-scope")) {
                         if (usr_con.href && usr_con.getAttribute("class") == "text-link friend-link ng-isolate-scope") {
-                            await userInfoHelper(usr_con.href).then(async ([user_id, user_inf]) => {
+                            userInfoHelper(usr_con.href).then(([user_id, user_inf]) => {
                                 if (user_inf) {
                                     if (usr_con.innerHTML.includes('class="hide"') && usr_con.innerHTML.includes(user_inf["display_name"])) {
                                         if (usr_con.children[1]) {
@@ -680,21 +744,22 @@ async function start() {
                         if (usr_con.getAttribute("class") == "text-overflow avatar-name ng-binding ng-scope" && usr_con.parentElement && usr_con.parentElement.parentElement) {
                             let unamec_10 = usr_con.parentElement.parentElement.querySelectorAll(".text-overflow.avatar-card-label.ng-binding.ng-scope");
                             if (unamec_10.length > 0) {
-                                await loopThroughArrayAsync(unamec_10, async (_, usr_con_2) => {
+                                for (let i = 0; i < unamec_10.length; i++) {
+                                    let usr_con_2 = unamec_10[i];
                                     let usr_data = running_users[usr_con_2.textContent.replace("@", "")];
                                     if (usr_data) {
-                                        if (!(usr_con.parentElement)) { return; }
-                                        if (vIconPlaced(usr_con.parentElement, false)) { return; }
+                                        if (!(usr_con.parentElement)) { continue; }
+                                        if (vIconPlaced(usr_con.parentElement, false)) { continue; }
                                         addOutsideElementAfter(usr_con, " " + usr_data["game_html"]);
                                         addPromptButtonInput(usr_data["user_id"]);
                                     }
-                                });
+                                }
                             }
                             unamec_10 = null;
                         }
                     } else if (usr_con.matches(".transactions-title-with-input > a")) {
                         // Transactions Page
-                        await userInfoHelper(usr_con.href).then(async ([_, usr_data]) => {
+                        userInfoHelper(usr_con.href).then(([_, usr_data]) => {
                             if (usr_data) {
                                 if (vIconPlaced(usr_con.parentElement, false)) { return; }
                                 addOutsideElementAfter(usr_con, " " + genVIcon(usr_data["name_side_html"], 2, 12, 12, 0, 20, 20));
@@ -703,7 +768,7 @@ async function start() {
                     } else if (usr_con.matches(".avatar-name.text-overflow.ng-binding")) {
                         // Group Member Cards in Manage Page
                         if (usr_con.href && usr_con.getAttribute("class") == "avatar-name text-overflow ng-binding") {
-                            await userInfoHelper(usr_con.href).then(async ([user_id, user_inf]) => {
+                            userInfoHelper(usr_con.href).then(([user_id, user_inf]) => {
                                 if (user_id && user_inf) {
                                     if (usr_con.parentElement && usr_con.parentElement.parentElement && usr_con.parentElement.parentElement.children[1] && usr_con.parentElement.parentElement.children[1].outerHTML.includes(user_inf["username_at"])) {
                                         if (!(usr_con.parentElement)) { return; }
@@ -718,7 +783,7 @@ async function start() {
                     } else if (usr_con.matches(".text-name.name.ng-binding")) {
                         // Group Owner in Manage Page
                         if (usr_con.href && usr_con.getAttribute("class") == "text-name name ng-binding") {
-                            await userInfoHelper(usr_con.href).then(async ([_, user_inf]) => {
+                            userInfoHelper(usr_con.href).then(([_, user_inf]) => {
                                 if (user_inf) {
                                     if (!(usr_con.parentElement)) { return; }
                                     if (vIconPlaced(usr_con.parentElement, false)) { return; }
@@ -729,9 +794,10 @@ async function start() {
                     } else if (usr_con.matches(".text-overflow.age-bracket-label-username.font-caption-header")) {
                         // Top Bar Name
                         if (usr_con.parentElement && usr_con.parentElement.href && usr_con.getAttribute("class") == "text-overflow age-bracket-label-username font-caption-header") {
-                            await userInfoHelper(usr_con.parentElement.href).then(async ([user_id, user_inf]) => {
+                            userInfoHelper(usr_con.parentElement.href).then(([user_id, user_inf]) => {
                                 if (user_inf) {
                                     if (!(usr_con.parentElement)) { return; }
+                                    removePlusBadgesIn(usr_con.parentElement);
                                     if (vIconPlaced(usr_con.parentElement, false)) { return; }
                                     addOutsideElementAfter(usr_con, " " + user_inf["name_side_html"].replace("margin-left: 2px;width: 12px;height: 12px; background: none !important;", "margin-right: 6px; margin-left: -2px; width: 14px; height: 14px; background: none !important;"));
                                 }
@@ -741,7 +807,7 @@ async function start() {
                         // Creator Names
                         if (usr_con.matches(".text-name.text-overflow")) {
                             if (usr_con.href && usr_con.getAttribute("class") == "text-name text-overflow") {
-                                await userInfoHelper(usr_con.href).then(async ([user_id, user_inf]) => {
+                                userInfoHelper(usr_con.href).then(([user_id, user_inf]) => {
                                     if (user_inf) {
                                         if (!(usr_con.parentElement)) { return; }
                                         if (vIconPlaced(usr_con.parentElement, false)) { return; }
@@ -751,7 +817,7 @@ async function start() {
                                 });
                             }
                             if (usr_con.href && include_groups == true) {
-                                await groupInfoHelper(usr_con.href).then(async ([info, user_inf, user_id]) => {
+                                groupInfoHelper(usr_con.href).then(([info, user_inf, user_id]) => {
                                     if (info["accepted"] == true && usr_con.getAttribute("class") == "text-name text-overflow") {
                                         if (!(usr_con.parentElement)) { return; }
                                         if (vIconPlaced(usr_con.parentElement, false)) { return; }
@@ -763,7 +829,7 @@ async function start() {
                         } else {
                             if (!(usr_con.parentElement)) { return; }
                             if (usr_con.href && usr_con.getAttribute("class") == "text-name") {
-                                await userInfoHelper(usr_con.href).then(async ([user_id, user_inf]) => {
+                                userInfoHelper(usr_con.href).then(([user_id, user_inf]) => {
                                     if (user_inf) {
                                         if (vIconPlaced(usr_con.parentElement.parentElement, false)) { return; }
                                         addOutsideElementAfter(usr_con.parentElement, " " + genVIcon(user_inf["game_html"], 4, null, null, 2, null, null));
@@ -772,7 +838,7 @@ async function start() {
                                 });
                             }
                             if (usr_con.href && include_groups == true) {
-                                await groupInfoHelper(usr_con.href).then(async ([info, user_inf, user_id]) => {
+                                groupInfoHelper(usr_con.href).then(([info, user_inf, user_id]) => {
                                     if (info["accepted"] == true && usr_con.getAttribute("class") == "text-name") {
                                         if (!(usr_con.parentElement)) { return; }
                                         if (!(usr_con.parentElement.parentElement)) { return; }
@@ -786,7 +852,7 @@ async function start() {
                     } else if (usr_con.matches(".creator-name.text-link")) {
                         // Catalog Creator Names
                         if (usr_con.href && usr_con.getAttribute("class") == "creator-name text-link") {
-                            await userInfoHelper(usr_con.href).then(async ([_, user_inf]) => {
+                            userInfoHelper(usr_con.href).then(([_, user_inf]) => {
                                 if (user_inf) {
                                     if (!(usr_con.parentElement)) { return; }
                                     if (vIconPlaced(usr_con.parentElement, false)) { return; }
@@ -795,7 +861,7 @@ async function start() {
                             });
                         }
                         if (usr_con.getAttribute("class") == "creator-name text-link" && usr_con.href && include_groups == true) {
-                            await groupInfoHelper(usr_con.href).then(async ([info, usr_info, _]) => {
+                            groupInfoHelper(usr_con.href).then(([info, usr_info, _]) => {
                                 if (info["accepted"] == true && usr_con.getAttribute("class") == "creator-name text-link") {
                                     if (!(usr_con.parentElement)) { return; }
                                     if (vIconPlaced(usr_con.parentElement, false)) { return; }
@@ -807,13 +873,13 @@ async function start() {
                 }
 
                 /* Sector A: Group Handler */
-                async function sector_a(usr_con) {
+                function sector_a(usr_con) {
                     if (getIfLinkIsGroup(window.location.pathname)) {
                         let identified_id = getGroupIdFromLink(window.location.pathname);
                         if (identified_id && include_groups) {
                             if (usr_con.matches(".groups-list-item")) {
                                 if (usr_con.children[1] && usr_con.children[1].children[0] && usr_con.children[1].children[0].children[0] && usr_con.children[1].children[0].children[0].children[0] && usr_con.href) {
-                                    await groupInfoHelper(usr_con.href).then(async ([info, user_inf, _]) => {
+                                    groupInfoHelper(usr_con.href).then(([info, user_inf, _]) => {
                                         if (info["accepted"] == true) {
                                             usr_con = usr_con.children[1].children[0].children[0].children[0];
                                             if (vIconPlaced(usr_con, true)) { return; }
@@ -823,7 +889,7 @@ async function start() {
                                 }
                             }
                             if (usr_con.matches("a.web-blox-css-mui-1iptdx1")) {
-                                await userInfoHelper(usr_con.href).then(async ([owner_user_id, owner_data]) => {
+                                userInfoHelper(usr_con.href).then(async ([owner_user_id, owner_data]) => {
                                     if (owner_data && usr_con.innerHTML.includes(owner_data["display_name"])) {
                                         let group_name_verified_html = owner_data["group_name_verified_html"];
                                         let group_owner_name_html = owner_data["group_owner_name_html"];
@@ -847,7 +913,7 @@ async function start() {
                             }
                             if (usr_con.matches(".text-name.name")) {
                                 if (usr_con.getAttribute("class") == "text-name name") {
-                                    await userInfoHelper(usr_con.href).then(async ([_, user_inf]) => {
+                                    userInfoHelper(usr_con.href).then(([_, user_inf]) => {
                                         if (user_inf && usr_con.innerHTML.includes(user_inf["display_name"])) {
                                             if (vIconPlaced(usr_con.parentElement, false)) { return; }
                                             addOutsideElementAfter(usr_con, " " + genVIcon(user_inf["name_side_html"], 2, 12, 12, 6, 16, 16));
@@ -856,7 +922,7 @@ async function start() {
                                 }
                             } else if (usr_con.matches(".user-list-container > .flex-col > .w-auto > .user-item-clickable")) {
                                 if (usr_con.href) {
-                                    await userInfoHelper(usr_con.href).then(async ([_, user_inf]) => {
+                                    userInfoHelper(usr_con.href).then(([_, user_inf]) => {
                                         if (user_inf && usr_con.innerHTML.includes(user_inf["display_name"])) {
                                             let target_element = usr_con.querySelector(".text-title-medium.text-truncate-split")
                                             if (target_element) {
@@ -868,7 +934,7 @@ async function start() {
                                 }
                             } else if (usr_con.matches(".group-forums-user-display-avatar-username-link")) {
                                 if (usr_con.href) {
-                                    await userInfoHelper(usr_con.href).then(async ([_, user_inf]) => {
+                                    userInfoHelper(usr_con.href).then(([_, user_inf]) => {
                                         let sel = usr_con.querySelector(".group-forums-user-display-avatar-username-link-username");
                                         if (user_inf && sel) {
                                             if (vIconPlaced(usr_con, true)) { return; }
@@ -878,7 +944,7 @@ async function start() {
                                 }
                             } else if (usr_con.matches(".list-item.member.ng-scope")) {
                                 if (usr_con.children[0] && usr_con.children[0].children[0]) {
-                                    await userInfoHelper(usr_con.children[0].children[0].href).then(async ([_, user_inf]) => {
+                                    userInfoHelper(usr_con.children[0].children[0].href).then(([_, user_inf]) => {
                                         if (user_inf && usr_con.children[0] && usr_con.children[0].children[2] && usr_con.children[0].children[2].children[0] && usr_con.children[0].children[2].children[0].children[0]) {
                                             if (vIconPlaced(usr_con.children[0].children[2].children[0], true)) { return; }
                                             addOutsideElementInsideAfter(usr_con.children[0].children[2].children[0].children[0], " " + genVIcon(user_inf["name_side_html"], 2, 12, 12, 0, 16, 16));
@@ -887,7 +953,7 @@ async function start() {
                                 }
                             } else if (usr_con.matches(".text-label-medium.content-emphasis.ng-binding.ng-scope")) {
                                 if (usr_con.getAttribute("class") == "text-label-medium content-emphasis ng-binding ng-scope") {
-                                    await userInfoHelper(usr_con.href).then(async ([_, user_inf]) => {
+                                    userInfoHelper(usr_con.href).then(([_, user_inf]) => {
                                         if (user_inf && usr_con.innerHTML.includes(user_inf["display_name"])) {
                                             if (vIconPlaced(usr_con, true)) { return; }
                                             addOutsideElementInsideAfter(usr_con, " " + genVIcon(user_inf["name_side_html"], 2, 12, 12, 0, 16, 16));
@@ -895,9 +961,11 @@ async function start() {
                                     });
                                 }
                             } else if (usr_con.matches(".avatar-card-name.text-lead.text-overflow.ng-binding.ng-scope") || usr_con.matches(".avatar-card-name.text-lead.text-overflow.ng-binding")) {
-                                await userInfoHelper(usr_con.href).then(async ([_, user_inf]) => {
+                                userInfoHelper(usr_con.href).then(([_, user_inf]) => {
                                     if (user_inf && usr_con.innerHTML.includes(user_inf["display_name"])) {
-                                        if (vIconPlaced(usr_con.parentElement, true)) { return; }
+                                        let card_caption = usr_con.closest(".avatar-card-caption");
+                                        removePlusBadgesIn(card_caption || usr_con.parentElement);
+                                        if (vIconPlaced(usr_con.parentElement, false) || (card_caption && vIconPlaced(card_caption, false)) || (usr_con.parentElement && usr_con.parentElement.classList.contains("verified"))) { return; }
                                         addOutsideElementInsideAfter(usr_con, " " + genVIcon(user_inf["name_side_html"], 2, 12, 12, -1, 16, 16));
                                     }
                                 });
@@ -907,7 +975,7 @@ async function start() {
                     // Group Searches
                     if (usr_con.matches(".list-item > a.group-search-name-link")) {
                         if (usr_con.href && getIfLinkIsGroup(usr_con.href)) {
-                            await groupInfoHelper(usr_con.href).then(async ([info, user_data, _]) => {
+                            groupInfoHelper(usr_con.href).then(([info, user_data, _]) => {
                                 if (info["accepted"] == true) {
                                     let card_name = usr_con.querySelector(".group-card-name > .font-header-2.text-overflow.ng-binding");
                                     if (user_data && card_name) {
@@ -919,7 +987,7 @@ async function start() {
                         }
                     } else if (usr_con.matches(".profile-carousel > div > .css-1jynqc0-carouselContainer > div > div > div > .base-tile > a")) {
                         if (usr_con.href && getIfLinkIsGroup(usr_con.href)) {
-                            await groupInfoHelper(usr_con.href).then(async ([info, user_data, _]) => {
+                            groupInfoHelper(usr_con.href).then(([info, user_data, _]) => {
                                 if (info["accepted"] == true) {
                                     let card_name = usr_con.querySelector(".padding-top-medium");
                                     if (user_data && card_name) {
@@ -933,10 +1001,10 @@ async function start() {
                 }
 
                 /* Sector B: Creator Names */
-                async function sector_b(usr_con) {
+                function sector_b(usr_con) {
                     if (usr_con.matches(".creator-name.text-link")) {
                         if (usr_con.href && usr_con.getAttribute("class") == "creator-name text-link") {
-                            await userInfoHelper(usr_con.href).then(async ([_, user_inf]) => {
+                            userInfoHelper(usr_con.href).then(([_, user_inf]) => {
                                 if (user_inf) {
                                     if (!(usr_con.parentElement)) { return; }
                                     if (vIconPlaced(usr_con.parentElement, false)) { return; }
@@ -945,7 +1013,7 @@ async function start() {
                             });
                         }
                         if (include_groups == true && usr_con.getAttribute("class") == "creator-name text-link" && usr_con.href) {
-                            await groupInfoHelper(usr_con.href).then(async ([info, usr_info, _]) => {
+                            groupInfoHelper(usr_con.href).then(([info, usr_info, _]) => {
                                 if (info["accepted"] == true) {
                                     if (usr_con.getAttribute("class") == "creator-name text-link") {
                                         if (!(usr_con.parentElement)) { return; }
@@ -959,7 +1027,7 @@ async function start() {
                         // Unknown, Assumed with URL
                         if (usr_con.matches(".text-overflow.avatar-name.ng-binding.ng-scope")) {
                             if (usr_con.href && usr_con.getAttribute("class") == "text-overflow avatar-name ng-binding ng-scope") {
-                                await userInfoHelper(usr_con.href).then(async ([user_id, user_inf]) => {
+                                userInfoHelper(usr_con.href).then(async ([user_id, user_inf]) => {
                                     if (user_id && user_inf) {
                                         let unamec_9 = document.querySelectorAll(".text-overflow.avatar-card-label.ng-binding.ng-scope");
                                         if (unamec_9.length > 0) {
@@ -979,7 +1047,7 @@ async function start() {
                             }
                         } else {
                             if (usr_con.href && usr_con.getAttribute("class") == "avatar-name text-overflow ng-binding") {
-                                await userInfoHelper(usr_con.href).then(async ([user_id, user_inf]) => {
+                                userInfoHelper(usr_con.href).then(([user_id, user_inf]) => {
                                     if (user_id && user_inf) {
                                         if (!(usr_con.parentElement)) { return; }
                                         if (!(usr_con.parentElement.parentElement)) { return; }
@@ -998,11 +1066,11 @@ async function start() {
                 }
 
                 /* Sector C: Avatar Cards */
-                async function sector_c(usr_con) {
+                function sector_c(usr_con) {
                     // Unknown, Assumed with URL
                     if (usr_con.matches(".avatar-name.text-overflow.ng-binding")) {
                         if (usr_con.href && usr_con.getAttribute("class") == "avatar-name text-overflow ng-binding") {
-                            await userInfoHelper(usr_con.href).then(async ([user_id, user_inf]) => {
+                            userInfoHelper(usr_con.href).then(([user_id, user_inf]) => {
                                 if (user_id && user_inf) {
                                     if (!(usr_con.parentElement)) { return; }
                                     if (!(usr_con.parentElement.parentElement)) { return; }
@@ -1020,10 +1088,10 @@ async function start() {
                 }
 
                 /* Sector D: Resellers */
-                async function sector_d(usr_con) {
+                function sector_d(usr_con) {
                     if (usr_con.matches(".text-name.username.ng-binding")) {
                         if (usr_con.href && usr_con.getAttribute("class") == "text-name username ng-binding") {
-                            await userInfoHelper(usr_con.href).then(async ([user_id, user_inf]) => {
+                            userInfoHelper(usr_con.href).then(([user_id, user_inf]) => {
                                 if (user_id && user_inf) {
                                     if (!(usr_con.parentElement)) { return; }
                                     if (vIconPlaced(usr_con.parentElement, false)) { return; }
@@ -1036,36 +1104,78 @@ async function start() {
                 }
 
                 /* Sector E: More Avatar Cards */
-                async function sector_e(usr_con) {
+                function sector_e(usr_con) {
                     if (usr_con.matches(".text-overflow.avatar-name")) {
                         if (usr_con.getAttribute("class") == "text-overflow avatar-name") {
-                            let quick_hide = usr_con.parentElement.querySelector("*[data-rblx-badge-icon='true']")
-                            if (quick_hide) {
-                                quick_hide.setAttribute("style", "display: none;")
-                            }
-                            await userInfoHelper(usr_con.href).then(async ([user_id, user_inf]) => {
+                            userInfoHelper(usr_con.href).then(([user_id, user_inf]) => {
                                 if (user_id && user_inf) {
                                     if (!(usr_con.parentElement)) { return; }
-                                    let element = vIconPlaced(usr_con.parentElement, false, true)
-                                    if (element) {
-                                        element.children[0].setAttribute("src", generateDOMElement(user_inf["game_html"]).children[0].getAttribute("src"))
-                                        element.setAttribute("style", "display: block;")
-                                    } else {
+                                    removePlusBadgesIn(usr_con.parentElement);
+                                    let real_badge = usr_con.parentElement.querySelector("*[data-rblx-badge-icon='true']:not([evba='true']), .verified-badge-friends-img");
+                                    let evba_badge = usr_con.parentElement.querySelector("*[evba='true']");
+                                    if (real_badge) {
+                                        if (evba_badge) { evba_badge.remove(); }
+                                        let real_img = real_badge.tagName.toLowerCase() == "img" ? real_badge : real_badge.querySelector("img");
+                                        if (real_img) {
+                                            real_img.setAttribute("src", generateDOMElement(user_inf["game_html"]).children[0].getAttribute("src"));
+                                        }
+                                        if (real_badge.style && real_badge.style.display == "none") {
+                                            real_badge.style.display = "";
+                                        }
+                                    } else if (!evba_badge) {
                                         addOutsideElementAfter(usr_con, " " + user_inf["game_html"]);
+                                        addPromptButtonInput(user_id);
                                     }
-                                    addPromptButtonInput(user_id);
                                 }
                             });
+                        }
+                    } else if (usr_con.matches(".avatar-name-container > span[data-rblx-badge-icon='true']:not([evba='true'])")) {
+                        if (usr_con.parentElement) {
+                            let evba_badge = usr_con.parentElement.querySelector("*[evba='true']");
+                            if (evba_badge) { evba_badge.remove(); }
+                            let name_link = usr_con.parentElement.querySelector("a.text-overflow.avatar-name");
+                            if (name_link && name_link.href) {
+                                userInfoHelper(name_link.href).then(([user_id, user_inf]) => {
+                                    if (user_id && user_inf) {
+                                        let real_img = usr_con.querySelector("img");
+                                        if (real_img) {
+                                            real_img.setAttribute("src", generateDOMElement(user_inf["game_html"]).children[0].getAttribute("src"));
+                                        }
+                                        if (usr_con.style && usr_con.style.display == "none") {
+                                            usr_con.style.display = "";
+                                        }
+                                        removePlusBadgesIn(usr_con.parentElement);
+                                    }
+                                });
+                            }
+                            if (settings["removeRobloxPlusBadges"]) {
+                                removePlusBadgesIn(usr_con.parentElement);
+                            }
+                        }
+                    } else if (usr_con.matches(".avatar-name-container > .icon-display-name-badge-plus, .avatar-name-container > .icon-regular-roblox-plus, .avatar-name-container > .icon-filled-premium, .avatar-name-container > .icon-regular-premium")) {
+                        if (settings["removeRobloxPlusBadges"] && usr_con.parentElement) {
+                            if (vIconPlaced(usr_con.parentElement, false) || usr_con.parentElement.classList.contains("verified")) {
+                                hidePlusBadge(usr_con);
+                            } else {
+                                let name_link = usr_con.parentElement.querySelector("a.text-overflow.avatar-name");
+                                if (name_link && name_link.href) {
+                                    userInfoHelper(name_link.href).then(([user_id, user_inf]) => {
+                                        if (user_id && user_inf) {
+                                            hidePlusBadge(usr_con);
+                                        }
+                                    });
+                                }
+                            }
                         }
                     }
                 }
 
                 /* Sector F: Game Cards */
-                async function sector_f(usr_con) {
+                function sector_f(usr_con) {
                     if (include_groups == true) {
                         if (usr_con.matches(".text-overflow.game-card-name.ng-binding")) {
                             if (usr_con.parentElement.parentElement.href && usr_con.getAttribute("class") == "text-overflow game-card-name ng-binding") {
-                                await groupInfoHelper(usr_con.parentElement.parentElement.href).then(async ([info, usr_info, _]) => {
+                                groupInfoHelper(usr_con.parentElement.parentElement.href).then(([info, usr_info, _]) => {
                                     if (info["accepted"] == true && usr_con.getAttribute("class") == "text-overflow game-card-name ng-binding") {
                                         if (!(usr_con.parentElement)) { return; }
                                         if (vIconPlaced(usr_con.parentElement, false)) { return; }
@@ -1076,7 +1186,7 @@ async function start() {
                         } else if (usr_con.matches(".ng-binding.slide-item-name.text-overflow.groups.font-title")) {
                             if (usr_con.getAttribute("class") == "ng-binding slide-item-name text-overflow groups font-title") {
                                 if (usr_con.parentElement.href) {
-                                    await groupInfoHelper(usr_con.parentElement.href).then(async ([info, usr_info, _]) => {
+                                    groupInfoHelper(usr_con.parentElement.href).then(([info, usr_info, _]) => {
                                         if (info["accepted"] == true) {
                                             if (usr_con.getAttribute("class") == "ng-binding slide-item-name text-overflow groups font-title") {
                                                 let name_side_html = usr_info["name_side_html"];
@@ -1093,7 +1203,7 @@ async function start() {
                 }
 
                 /* Sector G: Messages */
-                async function sector_g(usr_con) {
+                function sector_g(usr_con) {
                     if (usr_con.matches("span[ng-bind='message.recipient.UserName'].ng-binding")) {
                         let username = usr_con.textContent;
                         if (running_users[username.replace("@", "")]) {
@@ -1107,7 +1217,7 @@ async function start() {
                         }
                     } else if (usr_con.matches(".paired-name.text-name.username-container.font-header-2")) {
                         if (usr_con.children[0] && usr_con.href && usr_con.getAttribute("class") == "paired-name text-name username-container font-header-2") {
-                            await userInfoHelper(usr_con.href).then(async ([user_id, user_inf]) => {
+                            userInfoHelper(usr_con.href).then(([user_id, user_inf]) => {
                                 if (user_id && user_inf) {
                                     if (vIconPlaced(usr_con.children[0], true)) { return; }
                                     if (usr_con.innerHTML.includes(user_inf["username_at"])) {
@@ -1121,11 +1231,11 @@ async function start() {
                 }
 
                 /* Sector H: More Names */
-                async function sector_h(usr_con) {
+                function sector_h(usr_con) {
                     if (usr_con.matches(".text-name")) {
                         if (!(usr_con.parentElement)) { return; }
                         if (usr_con.href && usr_con.getAttribute("class") == "text-name") {
-                            await userInfoHelper(usr_con.href).then(async ([user_id, user_inf]) => {
+                            userInfoHelper(usr_con.href).then(([user_id, user_inf]) => {
                                 if (user_id && user_inf) {
                                     if (vIconPlaced(usr_con.parentElement.parentElement, false)) { return; }
                                     addOutsideElementAfter(usr_con.parentElement, genVIcon(user_inf["game_html"], 4, null, null, 2, null, null));
@@ -1134,7 +1244,7 @@ async function start() {
                             });
                         }
                         if (include_groups == true && usr_con.href) {
-                            await groupInfoHelper(usr_con.href).then(async ([info, user_inf, user_id]) => {
+                            groupInfoHelper(usr_con.href).then(([info, user_inf, user_id]) => {
                                 if (info["accepted"] == true && usr_con.getAttribute("class") == "text-name") {
                                     if (!(usr_con.parentElement)) { return; }
                                     if (!(usr_con.parentElement.parentElement)) { return; }
@@ -1149,7 +1259,7 @@ async function start() {
                         if (!(usr_con.children[1].children[0])) { return; }
                         if (!(usr_con.children[1].children[0].children[1])) { return; }
                         if (usr_con.children[1].href && usr_con.getAttribute("class") == "rbx-private-owner") {
-                            await userInfoHelper(usr_con.children[1].href).then(async ([user_id, user_inf]) => {
+                            userInfoHelper(usr_con.children[1].href).then(([user_id, user_inf]) => {
                                 if (user_id && user_inf) {
                                     if (vIconPlaced(usr_con.children[1].children[0].children[1], true)) { return; }
                                     addOutsideElementInsideAfter(usr_con.children[1].children[0].children[1], genVIcon(user_inf["game_html"], 4, null, null, 1, null, null));
@@ -1161,19 +1271,19 @@ async function start() {
                 }
 
                 /* Container Handling */
-                async function handle_container(usr_con) {
+                function handle_container(usr_con) {
                     try {
                         /* Run All Sectors and Prompt Handling */
-                        await named_container(usr_con);
-                        await unnamed_container(usr_con);
-                        await sector_a(usr_con);
-                        await sector_b(usr_con);
-                        await sector_c(usr_con);
-                        await sector_d(usr_con);
-                        await sector_e(usr_con);
-                        await sector_f(usr_con);
-                        await sector_g(usr_con);
-                        await sector_h(usr_con);
+                        named_container(usr_con);
+                        unnamed_container(usr_con);
+                        sector_a(usr_con);
+                        sector_b(usr_con);
+                        sector_c(usr_con);
+                        sector_d(usr_con);
+                        sector_e(usr_con);
+                        sector_f(usr_con);
+                        sector_g(usr_con);
+                        sector_h(usr_con);
                     } catch (err) {
                         warn(err.stack);
                     }
@@ -1185,7 +1295,7 @@ async function start() {
                         m.addedNodes.forEach(node => {
                             if (node.nodeType === Node.ELEMENT_NODE) {
                                 if (node.matches(query_names)) { handle_container(node); }
-                                node.querySelectorAll(query_names).forEach(desc => { handle_container(desc); });
+                                if (node.childElementCount > 0) { node.querySelectorAll(query_names).forEach(desc => { handle_container(desc); }); }
                             }
                         });
                         if (m.target instanceof Element) {
@@ -1208,7 +1318,7 @@ async function start() {
                 let query_selectors = document.querySelectorAll(query_names);
                 for (let i = 0; i < query_selectors.length; i++) {
                     let header = query_selectors[i];
-                    await handle_container(header);
+                    handle_container(header);
                 }
                 query_selectors = null;
             } catch (err) {
@@ -1289,7 +1399,7 @@ async function getSettings(storage_key, callback) {
             await loopThroughArrayAsync(jso["settings"], async (i, v) => {
                 if (typeof (user_settings[storage_key][i]) == "undefined") {
                     if (!(typeof (v["default"]) == "undefined")) {
-                        if (!(getTran(i + "_default") == null)) {
+                        if (getTran(i + "_default")) {
                             user_settings[storage_key][i] = (getTran(i + "_default"));
                         } else {
                             user_settings[storage_key][i] = (v["default"]);

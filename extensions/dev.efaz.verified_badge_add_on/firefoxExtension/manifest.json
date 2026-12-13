@@ -14,7 +14,7 @@
     "default_locale": "en",
     "content_scripts": [
         {
-            "all_frames": true,
+            "all_frames": false,
             "js": [
                 "fake_verified_loader.js"
             ],
@@ -53,10 +53,15 @@
     "browser_specific_settings": {
         "gecko": {
             "id": "verified_badge_add_on@efaz.dev",
-            "strict_min_version": "113.0"
+            "strict_min_version": "140.0",
+            "data_collection_permissions": {
+                "required": [
+                    "none"
+                ]
+            }
         },
         "gecko_android": {
-            "strict_min_version": "113.0"
+            "strict_min_version": "142.0"
         }
     }
 }

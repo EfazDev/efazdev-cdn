@@ -1,7 +1,7 @@
 {
     "name": "__MSG_dev_efaz_bundled_extension_exName__",
     "description": "__MSG_dev_efaz_bundled_extension_exDescription__",
-    "version": "1.8.9",
+    "version": "1.9.0",
     "manifest_version": 3,
     "author": "EfazDev",
     "homepage_url": "https://www.efaz.dev/roblox-extension",
@@ -19,7 +19,7 @@
     },
     "content_scripts": [
         {
-            "all_frames": true,
+            "all_frames": false,
             "js": [
                 "dev.efaz.communities_renamer/community_rename.js",
                 "dev.efaz.roblox_logo_changer/logo_changer.js",
@@ -85,10 +85,15 @@
     "browser_specific_settings": {
         "gecko": {
             "id": "bundled_extension@efaz.dev",
-            "strict_min_version": "113.0"
+            "strict_min_version": "140.0",
+            "data_collection_permissions": {
+                "required": [
+                    "none"
+                ]
+            }
         },
         "gecko_android": {
-            "strict_min_version": "113.0"
+            "strict_min_version": "142.0"
         }
     }
 }
